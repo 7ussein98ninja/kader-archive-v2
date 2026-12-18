@@ -13,43 +13,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f3f6f8;
-      --card: #ffffff;
-      --text: #17212b;
-      --muted: #5f6c7b;
-      --primary: #0f766e;
-      --primary-dark: #0b5f58;
-      --border: #d5dde5;
-      --danger: #b91c1c;
-      --success: #15803d;
-      --shadow: 0 4px 16px rgba(0,0,0,0.08);
+      --bg: #f3f6f8; --card: #ffffff; --text: #17212b; --muted: #5f6c7b;
+      --primary: #0f766e; --primary-dark: #0b5f58; --border: #d5dde5;
+      --danger: #b91c1c; --success: #15803d; --shadow: 0 4px 16px rgba(0,0,0,0.08);
     }
     body.dark {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --primary: #14b8a6;
-      --primary-dark: #0d9488;
-      --border: #334155;
-      --danger: #f87171;
-      --success: #4ade80;
-      --shadow: 0 4px 18px rgba(0,0,0,0.45);
+      --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8;
+      --primary: #14b8a6; --primary-dark: #0d9488; --border: #334155;
+      --danger: #f87171; --success: #4ade80; --shadow: 0 4px 18px rgba(0,0,0,0.45);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0; padding: 0;
-      font-family: 'Cairo', Tahoma, sans-serif;
-      background: var(--bg); color: var(--text);
-      font-size: 17px; line-height: 1.6; min-height: 100%;
+      margin: 0; padding: 0; font-family: 'Cairo', Tahoma, sans-serif;
+      background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.6; min-height: 100%;
     }
     .hidden { display: none !important; }
 
     .topbar {
-      position: sticky; top: 0; z-index: 40;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: var(--primary); color: #fff;
-      padding: 10px 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+      position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--primary); color: #fff; padding: 10px 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.18);
     }
     .app-title { font-size: 18px; font-weight: 800; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .topbar-right, .topbar-left { display: flex; align-items: center; gap: 8px; }
@@ -62,7 +44,6 @@
       width: 42px; height: 42px; border-radius: 10px; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
     }
-    .icon-btn:active { transform: scale(0.96); }
 
     .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 60; opacity: 0; pointer-events: none; transition: opacity .2s; }
     .drawer-overlay.open { opacity: 1; pointer-events: auto; }
@@ -99,31 +80,25 @@
       border-bottom: 1px solid var(--border); font-weight: 600;
     }
     .settings-pop button:last-child { border-bottom: none; }
-    .settings-pop button:active { background: var(--bg); }
 
     .container { max-width: 1150px; margin: 0 auto; padding: 14px 12px 44px; }
-
     .search-section { background: var(--card); border-radius: 14px; padding: 14px; box-shadow: var(--shadow); margin-bottom: 16px; }
     .search-box { position: relative; display: flex; align-items: center; }
     .search-box input {
       width: 100%; padding: 14px 44px 14px 14px; border: 2px solid var(--border);
       border-radius: 12px; font-family: inherit; font-size: 18px; background: var(--bg); color: var(--text); outline: none;
     }
-    .search-box input:focus { border-color: var(--primary); background: var(--card); }
     .clear-btn {
       position: absolute; left: 8px; background: transparent; border: none;
       font-size: 18px; color: var(--muted); cursor: pointer; width: 36px; height: 36px; border-radius: 50%;
     }
-    .filters-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 8px; margin-top: 10px; }
+    .filters-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px,100%), 1fr)); gap: 8px; margin-top: 10px; }
     .filters-row select, .filters-row input {
-      padding: 10px; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; border: 1px solid var(--border); border-radius: 10px; width: 100%; min-width: 0;
       background: var(--bg); color: var(--text); font-family: inherit; font-size: 15px;
     }
 
-    .empty-state {
-      background: var(--card); border-radius: 14px; padding: 34px 18px; text-align: center;
-      box-shadow: var(--shadow); color: var(--muted);
-    }
+    .empty-state { background: var(--card); border-radius: 14px; padding: 34px 18px; text-align: center; box-shadow: var(--shadow); color: var(--muted); }
     .empty-icon { font-size: 42px; margin-bottom: 8px; }
     .empty-state h2 { margin: 0 0 6px; color: var(--text); font-size: 20px; }
     .empty-state p { margin: 0; font-size: 15px; }
@@ -134,7 +109,6 @@
     .data-table { width: 100%; border-collapse: collapse; min-width: 820px; }
     .data-table th, .data-table td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
     .data-table th { background: var(--primary); color: #fff; font-size: 15px; font-weight: 700; }
-    .data-table tbody tr:active { background: var(--bg); }
     .cell-name { font-weight: 700; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .btn-view, .btn-edit-sm {
       background: var(--primary); color: #fff; border: none; padding: 7px 12px;
@@ -142,10 +116,7 @@
     }
     .btn-edit-sm { background: #0369a1; }
 
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 80;
-      display: flex; align-items: center; justify-content: center; padding: 12px;
-    }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 80; display: flex; align-items: center; justify-content: center; padding: 12px; }
     .modal-card {
       background: var(--card); color: var(--text); border-radius: 16px; width: 100%;
       max-width: 760px; max-height: 92vh; overflow-y: auto;
@@ -156,8 +127,7 @@
     .modal-header {
       display: flex; justify-content: space-between; align-items: center;
       padding: 14px 16px; border-bottom: 1px solid var(--border);
-      background: var(--primary); color: #fff; border-radius: 16px 16px 0 0;
-      position: sticky; top: 0; z-index: 5;
+      background: var(--primary); color: #fff; border-radius: 16px 16px 0 0; position: sticky; top: 0; z-index: 5;
     }
     .modal-header h2 { margin: 0; font-size: 18px; font-weight: 800; }
     .modal-header .icon-btn { background: rgba(255,255,255,0.22); width: 38px; height: 38px; }
@@ -165,12 +135,8 @@
       display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 16px;
       border-top: 1px solid var(--border); justify-content: flex-end; position: sticky; bottom: 0; background: var(--card);
     }
-    .btn {
-      padding: 12px 18px; border-radius: 10px; border: none; font-family: inherit;
-      font-size: 16px; font-weight: 700; cursor: pointer;
-    }
+    .btn { padding: 12px 18px; border-radius: 10px; border: none; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:active { background: var(--primary-dark); }
     .btn-secondary { background: var(--border); color: var(--text); }
     .btn-danger { background: var(--danger); color: #fff; }
     .full-width { width: 100%; margin-top: 10px; }
@@ -179,7 +145,7 @@
     .card-title-block { text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 12px; margin-bottom: 14px; }
     .card-title-block h3 { margin: 0; font-size: 22px; color: var(--primary); }
     .card-title-block span { font-size: 14px; color: var(--muted); }
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px,100%), 1fr)); gap: 10px; }
     .info-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
     .info-item .label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 2px; }
     .info-item .value { font-size: 16px; font-weight: 700; word-break: break-word; }
@@ -187,43 +153,78 @@
 
     .notes-display-section { margin-top: 14px; }
     .notes-display-section h4 { margin: 0 0 8px; color: var(--primary); font-size: 16px; }
-    .note-display-item {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
-      padding: 8px 12px; margin-bottom: 8px;
-    }
+    .note-display-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; }
     .note-display-item .note-title { font-weight: 800; color: var(--primary); margin-bottom: 4px; display: block; }
     .note-display-item .note-text { white-space: pre-wrap; word-break: break-word; }
 
+    /* النموذج */
     .form-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
-    .form-section { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .form-section { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; overflow: hidden; }
     .form-section h3 { margin: 0 0 10px; font-size: 16px; color: var(--primary); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
-    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px,100%), 1fr)); gap: 10px; width: 100%; }
+    .field-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; width: 100%; }
     .field-group.full { grid-column: 1 / -1; }
     .field-group label { font-size: 14px; font-weight: 700; color: var(--text); }
     .field-group input, .field-group select, .field-group textarea {
       padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px;
-      background: var(--card); color: var(--text); font-family: inherit; font-size: 16px; width: 100%;
+      background: var(--card); color: var(--text); font-family: inherit; font-size: 16px;
+      width: 100%; min-width: 0; max-width: 100%;
     }
     .field-group textarea { min-height: 80px; resize: vertical; }
 
-    /* سكن: محلة زقاق دار بسطر واحد */
+    /* ✅ إصلاح مكان السكن الحالي: إطار يشمل المحلة والزقاق والدار بسطر واحد */
     .address-box {
       grid-column: 1 / -1;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px;
+      padding: 10px 12px;
+      overflow: hidden;
     }
-    .address-box-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; display: block; }
+    .address-box-title {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
     .address-row-3 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
     }
-    .address-row-3 .sub-field { display: flex; flex-direction: column; gap: 3px; }
-    .address-row-3 .sub-field label { font-size: 12px; color: var(--muted); font-weight: 700; }
-    .address-row-3 .sub-field input { padding: 9px 8px; font-size: 15px; }
+    .address-row-3 .sub-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      width: 100%;
+    }
+    .address-row-3 .sub-field label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      text-align: center;
+    }
+    .address-row-3 .sub-field input {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      padding: 9px 6px;
+      font-size: 15px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+    }
 
     /* الملاحظات المتعددة */
     .add-note-btn {
@@ -232,18 +233,10 @@
       display: inline-flex; align-items: center; gap: 6px;
     }
     .notes-container { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-    .note-editor-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px; position: relative;
-    }
-    .note-editor-header {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
-    }
+    .note-editor-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .note-editor-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .note-editor-header span { font-size: 13px; font-weight: 700; color: var(--primary); }
-    .remove-note-btn {
-      background: var(--danger); color: #fff; border: none;
-      padding: 5px 10px; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
+    .remove-note-btn { background: var(--danger); color: #fff; border: none; padding: 5px 10px; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
     .note-editor-card .field-group { margin-bottom: 6px; }
     .note-editor-card .field-group:last-child { margin-bottom: 0; }
 
@@ -257,7 +250,7 @@
 
     .login-body { padding: 16px; display: flex; flex-direction: column; gap: 6px; }
     .login-body label { font-size: 14px; font-weight: 700; margin-top: 8px; }
-    .login-body input { padding: 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 16px; background: var(--bg); color: var(--text); }
+    .login-body input { padding: 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 16px; background: var(--bg); color: var(--text); width: 100%; min-width: 0; }
     .login-error { color: var(--danger); font-size: 14px; margin: 8px 0 0; font-weight: 700; word-break: break-word; }
 
     .offline-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.94); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 18px; }
@@ -325,10 +318,6 @@
       </div>
       <hr class="drawer-sep">
       <button class="drawer-item" id="navDarkMode">🌙 تبديل الوضع الليلي</button>
-      <div class="drawer-info">
-        <p>📌 الجدول يظهر عند الكتابة في البحث فقط.</p>
-        <p>📌 البحث يتجاهل الهمزات والتاء المربوطة والتشكيل.</p>
-      </div>
     </nav>
   </aside>
 
@@ -373,14 +362,8 @@
         <table class="data-table">
           <thead>
             <tr>
-              <th>#</th>
-              <th>الاسم الرباعي واللقب</th>
-              <th>الرقم الوظيفي</th>
-              <th>العنوان الوظيفي</th>
-              <th>القسم / الشعبة</th>
-              <th>الحالة الوظيفية</th>
-              <th>الهاتف</th>
-              <th>إجراء</th>
+              <th>#</th><th>الاسم الرباعي واللقب</th><th>الرقم الوظيفي</th><th>العنوان الوظيفي</th>
+              <th>القسم / الشعبة</th><th>الحالة الوظيفية</th><th>الهاتف</th><th>إجراء</th>
             </tr>
           </thead>
           <tbody id="resultsBody"></tbody>
@@ -428,9 +411,7 @@
         <h2>🔍 تشخيص الاتصال</h2>
         <button class="icon-btn" id="closeDiagModal">✕</button>
       </div>
-      <div class="admin-panel" id="diagContent">
-        <p>جاري التشخيص...</p>
-      </div>
+      <div class="admin-panel" id="diagContent"><p>جاري التشخيص...</p></div>
     </div>
   </div>
 
@@ -460,14 +441,7 @@
         <div class="table-wrap hidden" id="adminTableWrap" style="border:1px solid var(--border);border-radius:10px;">
           <table class="data-table" style="min-width:760px;">
             <thead>
-              <tr>
-                <th>#</th>
-                <th>الاسم</th>
-                <th>الرقم الوظيفي</th>
-                <th>القسم</th>
-                <th>الحالة</th>
-                <th>إجراءات</th>
-              </tr>
+              <tr><th>#</th><th>الاسم</th><th>الرقم الوظيفي</th><th>القسم</th><th>الحالة</th><th>إجراءات</th></tr>
             </thead>
             <tbody id="adminRecordsBody"></tbody>
           </table>
@@ -478,7 +452,6 @@
         <form id="staffForm" class="form-body" style="padding:0;">
           <input type="hidden" id="editStaffId" />
 
-          <!-- 1) البيانات الشخصية -->
           <div class="form-section">
             <h3>1) البيانات الشخصية</h3>
             <div class="form-grid">
@@ -531,7 +504,6 @@
             </div>
           </div>
 
-          <!-- 2) البيانات الوظيفية -->
           <div class="form-section">
             <h3>2) البيانات الوظيفية</h3>
             <div class="form-grid">
@@ -573,7 +545,6 @@
             </div>
           </div>
 
-          <!-- 3) بيانات التواصل -->
           <div class="form-section">
             <h3>3) بيانات التواصل</h3>
             <div class="form-grid">
@@ -609,7 +580,6 @@
             </div>
           </div>
 
-          <!-- 4) التحصيل الدراسي -->
           <div class="form-section">
             <h3>4) التحصيل الدراسي</h3>
             <div class="form-grid">
@@ -632,7 +602,6 @@
             </div>
           </div>
 
-          <!-- 5) الملاحظات -->
           <div class="form-section">
             <h3>5) الملاحظات</h3>
             <button type="button" class="add-note-btn" id="addNoteBtn">➕ إضافة ملاحظة</button>
@@ -658,15 +627,13 @@
       </div>
 
       <div class="admin-panel hidden" id="tab-audit">
-        <div id="auditListContainer">
-          <p style="color:var(--muted);">جاري التحميل...</p>
-        </div>
+        <div id="auditListContainer"><p style="color:var(--muted);">جاري التحميل...</p></div>
       </div>
 
       <div class="admin-panel hidden" id="tab-admins">
         <p style="margin-top:0;">الإيميل الحالي: <strong id="currentAdminEmail"></strong></p>
         <div style="background:var(--bg);padding:12px;border-radius:10px;border:1px solid var(--border);margin-bottom:14px;">
-          <label style="font-weight:700;display:block;margin-bottom:6px;">إضافة مدير آخر (يجب أن يكون حسابه منشأ مسبقاً في Authentication):</label>
+          <label style="font-weight:700;display:block;margin-bottom:6px;">إضافة مدير آخر:</label>
           <input type="email" id="newAdminEmailInput" placeholder="newadmin@gmail.com" style="width:100%;padding:11px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:inherit;" />
           <button class="btn btn-primary" id="addAdminBtn" style="margin-top:10px;">➕ إضافة مدير</button>
         </div>
@@ -689,31 +656,13 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
     import {
-      getAuth,
-      signInAnonymously,
-      onAuthStateChanged,
-      signInWithEmailAndPassword,
-      signOut
+      getAuth, signInAnonymously, onAuthStateChanged, signInWithEmailAndPassword, signOut
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
     import {
-      getFirestore,
-      collection,
-      doc,
-      getDoc,
-      getDocs,
-      setDoc,
-      addDoc,
-      updateDoc,
-      deleteDoc,
-      query,
-      where,
-      orderBy,
-      limit,
-      serverTimestamp,
-      increment
+      getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc,
+      query, where, orderBy, limit, serverTimestamp, increment
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-    // ================= إعدادات مشروع الكادر الجديد (v2) =================
     const firebaseConfig = {
       apiKey: "AIzaSyANr73tKMV1mN9c-LAqh4QSimAGucnlZ74",
       authDomain: "kader-archive-v2.firebaseapp.com",
@@ -748,82 +697,35 @@
     const filterStatus = $("filterStatus");
     const sortBy = $("sortBy");
 
-    const menuBtn = $("menuBtn");
-    const drawer = $("drawer");
-    const drawerOverlay = $("drawerOverlay");
-    const closeDrawerBtn = $("closeDrawerBtn");
-    const settingsBtn = $("settingsBtn");
-    const settingsPop = $("settingsPop");
-    const navAdminPanel = $("navAdminPanel");
-    const popAdmin = $("popAdmin");
-    const navDarkMode = $("navDarkMode");
-    const popDarkMode = $("popDarkMode");
-    const popDiagnose = $("popDiagnose");
-    const popRetry = $("popRetry");
-    const adminDrawerGroup = $("adminDrawerGroup");
-    const navAddStaff = $("navAddStaff");
-    const navManageLists = $("navManageLists");
-    const navAudit = $("navAudit");
-    const navAdmins = $("navAdmins");
-    const navLogout = $("navLogout");
+    const menuBtn = $("menuBtn"), drawer = $("drawer"), drawerOverlay = $("drawerOverlay"), closeDrawerBtn = $("closeDrawerBtn");
+    const settingsBtn = $("settingsBtn"), settingsPop = $("settingsPop");
+    const navAdminPanel = $("navAdminPanel"), popAdmin = $("popAdmin"), navDarkMode = $("navDarkMode"), popDarkMode = $("popDarkMode");
+    const popDiagnose = $("popDiagnose"), popRetry = $("popRetry");
+    const adminDrawerGroup = $("adminDrawerGroup"), navAddStaff = $("navAddStaff"), navManageLists = $("navManageLists");
+    const navAudit = $("navAudit"), navAdmins = $("navAdmins"), navLogout = $("navLogout");
 
-    const cardModal = $("cardModal");
-    const cardContent = $("cardContent");
-    const closeCardModal = $("closeCardModal");
-    const closeCardBtn = $("closeCardBtn");
-    const printCardBtn = $("printCardBtn");
-    const editFromCardBtn = $("editFromCardBtn");
-    const deleteFromCardBtn = $("deleteFromCardBtn");
+    const cardModal = $("cardModal"), cardContent = $("cardContent"), closeCardModal = $("closeCardModal"), closeCardBtn = $("closeCardBtn");
+    const printCardBtn = $("printCardBtn"), editFromCardBtn = $("editFromCardBtn"), deleteFromCardBtn = $("deleteFromCardBtn");
 
-    const loginModal = $("loginModal");
-    const closeLoginModal = $("closeLoginModal");
-    const loginEmail = $("loginEmail");
-    const loginPassword = $("loginPassword");
-    const loginError = $("loginError");
-    const loginSubmitBtn = $("loginSubmitBtn");
+    const loginModal = $("loginModal"), closeLoginModal = $("closeLoginModal"), loginEmail = $("loginEmail"), loginPassword = $("loginPassword");
+    const loginError = $("loginError"), loginSubmitBtn = $("loginSubmitBtn");
 
-    const diagModal = $("diagModal");
-    const closeDiagModal = $("closeDiagModal");
-    const diagContent = $("diagContent");
+    const diagModal = $("diagModal"), closeDiagModal = $("closeDiagModal"), diagContent = $("diagContent");
 
-    const adminModal = $("adminModal");
-    const closeAdminModal = $("closeAdminModal");
-    const adminTabs = document.querySelectorAll(".admin-tab");
-    const tabRecords = $("tab-records");
-    const tabAdd = $("tab-add");
-    const tabLists = $("tab-lists");
-    const tabAudit = $("tab-audit");
-    const tabAdmins = $("tab-admins");
+    const adminModal = $("adminModal"), closeAdminModal = $("closeAdminModal"), adminTabs = document.querySelectorAll(".admin-tab");
+    const tabRecords = $("tab-records"), tabAdd = $("tab-add"), tabLists = $("tab-lists"), tabAudit = $("tab-audit"), tabAdmins = $("tab-admins");
 
-    const adminSearchInput = $("adminSearchInput");
-    const adminSearchBtn = $("adminSearchBtn");
-    const adminLoadAllBtn = $("adminLoadAllBtn");
-    const adminRecordsEmpty = $("adminRecordsEmpty");
-    const adminTableWrap = $("adminTableWrap");
-    const adminRecordsBody = $("adminRecordsBody");
+    const adminSearchInput = $("adminSearchInput"), adminSearchBtn = $("adminSearchBtn"), adminLoadAllBtn = $("adminLoadAllBtn");
+    const adminRecordsEmpty = $("adminRecordsEmpty"), adminTableWrap = $("adminTableWrap"), adminRecordsBody = $("adminRecordsBody");
 
-    const staffForm = $("staffForm");
-    const editStaffId = $("editStaffId");
-    const resetFormBtn = $("resetFormBtn");
-    const saveStaffBtn = $("saveStaffBtn");
+    const staffForm = $("staffForm"), editStaffId = $("editStaffId"), resetFormBtn = $("resetFormBtn"), saveStaffBtn = $("saveStaffBtn");
+    const addNoteBtn = $("addNoteBtn"), notesContainer = $("notesContainer");
 
-    const addNoteBtn = $("addNoteBtn");
-    const notesContainer = $("notesContainer");
+    const listDepartments = $("listDepartments"), listJobStatuses = $("listJobStatuses"), listJobTitles = $("listJobTitles"), saveListsBtn = $("saveListsBtn");
+    const auditListContainer = $("auditListContainer"), currentAdminEmail = $("currentAdminEmail");
+    const newAdminEmailInput = $("newAdminEmailInput"), addAdminBtn = $("addAdminBtn"), adminsListContainer = $("adminsListContainer");
 
-    const listDepartments = $("listDepartments");
-    const listJobStatuses = $("listJobStatuses");
-    const listJobTitles = $("listJobTitles");
-    const saveListsBtn = $("saveListsBtn");
-
-    const auditListContainer = $("auditListContainer");
-    const currentAdminEmail = $("currentAdminEmail");
-    const newAdminEmailInput = $("newAdminEmailInput");
-    const addAdminBtn = $("addAdminBtn");
-    const adminsListContainer = $("adminsListContainer");
-
-    const offlineOverlay = $("offlineOverlay");
-    const retryNetworkBtn = $("retryNetworkBtn");
-    const toast = $("toast");
+    const offlineOverlay = $("offlineOverlay"), retryNetworkBtn = $("retryNetworkBtn"), toast = $("toast");
 
     function showToast(msg, duration = 3000) {
       toast.textContent = msg;
@@ -833,27 +735,16 @@
     }
 
     function escapeHtml(str = "") {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function normalizeArabic(input = "") {
-      return String(input ?? "")
-        .toLowerCase()
+      return String(input ?? "").toLowerCase()
         .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
-        .replace(/[أإآٱ]/g, "ا")
-        .replace(/ة/g, "ه")
-        .replace(/ى/g, "ي")
-        .replace(/ؤ/g, "و")
-        .replace(/ئ/g, "ي")
+        .replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
         .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
         .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
-        .replace(/[^\p{L}\p{N}\s]/gu, " ")
-        .replace(/\s+/g, " ")
-        .trim();
+        .replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
     }
 
     function buildAddressString(data) {
@@ -866,9 +757,7 @@
 
     function buildSearchData(data) {
       const notesText = Array.isArray(data.notesList)
-        ? data.notesList.map((n) => `${n.title || ""} ${n.text || ""}`).join(" ")
-        : "";
-
+        ? data.notesList.map((n) => `${n.title || ""} ${n.text || ""}`).join(" ") : "";
       const combined = normalizeArabic([
         data.fullName, data.motherName, data.jobNumber, data.nationalId,
         data.phone, data.phoneAlt, data.jobTitle, data.department,
@@ -876,10 +765,8 @@
         data.specialization, data.university, data.addrMahalla,
         data.addrZaqaq, data.addrDar, notesText
       ].join(" "));
-
       const words = combined.split(/\s+/).filter(Boolean);
       const prefixes = new Set();
-
       for (const w of words) {
         if (/^\d+$/.test(w)) {
           for (let i = 1; i <= Math.min(w.length, 15); i++) prefixes.add(w.slice(0, i));
@@ -887,14 +774,9 @@
           for (let i = 2; i <= Math.min(w.length, 15); i++) prefixes.add(w.slice(0, i));
         }
       }
-
-      return {
-        searchRaw: combined,
-        searchPrefixes: Array.from(prefixes).slice(0, 600)
-      };
+      return { searchRaw: combined, searchPrefixes: Array.from(prefixes).slice(0, 600) };
     }
 
-    // ================= الملاحظات المتعددة =================
     function addNoteEditor(title = "", text = "") {
       const card = document.createElement("div");
       card.className = "note-editor-card";
@@ -916,9 +798,7 @@
       notesContainer.appendChild(card);
     }
 
-    function clearNotesEditors() {
-      notesContainer.innerHTML = "";
-    }
+    function clearNotesEditors() { notesContainer.innerHTML = ""; }
 
     function collectNotesList() {
       const list = [];
@@ -936,71 +816,34 @@
       document.body.classList.toggle("dark", enabled);
       localStorage.setItem("kader_dark", enabled ? "1" : "0");
     }
-    function initDarkMode() {
-      if (localStorage.getItem("kader_dark") === "1") applyDarkMode(true);
-    }
-    function toggleDarkMode() {
-      applyDarkMode(!document.body.classList.contains("dark"));
-      closeAllMenus();
-    }
+    function initDarkMode() { if (localStorage.getItem("kader_dark") === "1") applyDarkMode(true); }
+    function toggleDarkMode() { applyDarkMode(!document.body.classList.contains("dark")); closeAllMenus(); }
 
-    function updateOnlineStatus() {
-      offlineOverlay.classList.toggle("hidden", navigator.onLine);
-    }
-    window.addEventListener("online", () => {
-      updateOnlineStatus();
-      showToast("تم استعادة الاتصال ✅");
-    });
+    function updateOnlineStatus() { offlineOverlay.classList.toggle("hidden", navigator.onLine); }
+    window.addEventListener("online", () => { updateOnlineStatus(); showToast("تم استعادة الاتصال ✅"); });
     window.addEventListener("offline", updateOnlineStatus);
 
     retryNetworkBtn.addEventListener("click", () => {
-      if (navigator.onLine) {
-        offlineOverlay.classList.add("hidden");
-        showToast("الاتصال متوفر ✅");
-      } else {
-        showToast("لا يزال الإنترنت غير متوفر ❌");
-      }
+      if (navigator.onLine) { offlineOverlay.classList.add("hidden"); showToast("الاتصال متوفر ✅"); }
+      else showToast("لا يزال الإنترنت غير متوفر ❌");
     });
 
-    function openDrawer() {
-      drawer.classList.add("open");
-      drawerOverlay.classList.add("open");
-    }
-    function closeDrawer() {
-      drawer.classList.remove("open");
-      drawerOverlay.classList.remove("open");
-    }
-    function closeAllMenus() {
-      closeDrawer();
-      settingsPop.classList.remove("open");
-    }
+    function openDrawer() { drawer.classList.add("open"); drawerOverlay.classList.add("open"); }
+    function closeDrawer() { drawer.classList.remove("open"); drawerOverlay.classList.remove("open"); }
+    function closeAllMenus() { closeDrawer(); settingsPop.classList.remove("open"); }
 
     menuBtn.addEventListener("click", openDrawer);
     closeDrawerBtn.addEventListener("click", closeDrawer);
     drawerOverlay.addEventListener("click", closeDrawer);
 
-    settingsBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      settingsPop.classList.toggle("open");
-    });
-    document.addEventListener("click", (e) => {
-      if (!settingsPop.contains(e.target) && e.target !== settingsBtn) {
-        settingsPop.classList.remove("open");
-      }
-    });
+    settingsBtn.addEventListener("click", (e) => { e.stopPropagation(); settingsPop.classList.toggle("open"); });
+    document.addEventListener("click", (e) => { if (!settingsPop.contains(e.target) && e.target !== settingsBtn) settingsPop.classList.remove("open"); });
 
     navDarkMode.addEventListener("click", toggleDarkMode);
     popDarkMode.addEventListener("click", toggleDarkMode);
-    popRetry.addEventListener("click", () => {
-      settingsPop.classList.remove("open");
-      window.location.reload();
-    });
+    popRetry.addEventListener("click", () => { settingsPop.classList.remove("open"); window.location.reload(); });
 
-    // ================= Diagnose =================
-    popDiagnose.addEventListener("click", () => {
-      settingsPop.classList.remove("open");
-      runDiagnostics();
-    });
+    popDiagnose.addEventListener("click", () => { settingsPop.classList.remove("open"); runDiagnostics(); });
     closeDiagModal.addEventListener("click", () => diagModal.classList.add("hidden"));
 
     async function testEndpoint(url) {
@@ -1010,51 +853,33 @@
         await fetch(url, { mode: 'no-cors', signal: controller.signal });
         clearTimeout(timeout);
         return true;
-      } catch (e) {
-        return false;
-      }
+      } catch { return false; }
     }
 
     async function runDiagnostics() {
       diagModal.classList.remove("hidden");
       diagContent.innerHTML = `<p>جاري التشخيص...</p>`;
-
       const endpoints = [
         { name: "identitytoolkit.googleapis.com", url: "https://identitytoolkit.googleapis.com/" },
         { name: "kader-archive-v2.firebaseapp.com", url: "https://kader-archive-v2.firebaseapp.com/" },
         { name: "firestore.googleapis.com", url: "https://firestore.googleapis.com/" }
       ];
-
-      let html = `<div class="diag-box">`;
-      html += `<p style="margin-top:0;"><strong>نتائج اختبار الاتصال:</strong></p>`;
-
+      let html = `<div class="diag-box"><p style="margin-top:0;"><strong>نتائج اختبار الاتصال:</strong></p>`;
       for (const ep of endpoints) {
         const ok = await testEndpoint(ep.url);
-        html += `
-          <div class="diag-item">
-            <span>${ep.name}</span>
-            <span class="diag-status ${ok ? 'diag-ok' : 'diag-fail'}">${ok ? '✅ متصل' : '❌ محجوب'}</span>
-          </div>
-        `;
+        html += `<div class="diag-item"><span>${ep.name}</span><span class="diag-status ${ok ? 'diag-ok' : 'diag-fail'}">${ok ? '✅ متصل' : '❌ محجوب'}</span></div>`;
       }
-
-      html += `<hr style="border:none;border-top:1px solid var(--border);margin:10px 0;">`;
-      html += `<p style="margin:0;font-size:13px;color:var(--muted);">إذا ظهر <strong>❌</strong> أمام <strong>firebaseapp.com</strong> فهذا يعني حجباً من الشبكة، والحل استخدام VPN أثناء الدخول.</p>`;
       html += `</div>`;
-
       diagContent.innerHTML = html;
     }
 
-    // ================= Auth =================
     async function checkAdminStatus(user) {
       isAdmin = false;
       if (user && user.email) {
         try {
           const adminDoc = await getDoc(doc(db, "admins", user.email.toLowerCase()));
           isAdmin = adminDoc.exists();
-        } catch {
-          isAdmin = false;
-        }
+        } catch { isAdmin = false; }
       }
       updateAdminUI();
     }
@@ -1067,12 +892,8 @@
 
     function openAdminOrLogin(tabName = "records") {
       closeAllMenus();
-      if (isAdmin && currentUser) {
-        openAdminModal(tabName);
-      } else {
-        loginError.classList.add("hidden");
-        loginModal.classList.remove("hidden");
-      }
+      if (isAdmin && currentUser) openAdminModal(tabName);
+      else { loginError.classList.add("hidden"); loginModal.classList.remove("hidden"); }
     }
 
     navAdminPanel.addEventListener("click", () => openAdminOrLogin("records"));
@@ -1082,23 +903,11 @@
     loginSubmitBtn.addEventListener("click", async () => {
       const email = loginEmail.value.trim().toLowerCase();
       const pass = loginPassword.value;
-      if (!email || !pass) {
-        loginError.textContent = "أدخل الإيميل وكلمة المرور";
-        loginError.classList.remove("hidden");
-        return;
-      }
-      loginSubmitBtn.disabled = true;
-      loginSubmitBtn.textContent = "جاري التحقق...";
-
-      const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject({ code: "timeout", message: "انتهت مهلة الاتصال" }), 10000)
-      );
-
+      if (!email || !pass) { loginError.textContent = "أدخل الإيميل وكلمة المرور"; loginError.classList.remove("hidden"); return; }
+      loginSubmitBtn.disabled = true; loginSubmitBtn.textContent = "جاري التحقق...";
+      const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject({ code: "timeout", message: "انتهت مهلة الاتصال" }), 10000));
       try {
-        const cred = await Promise.race([
-          signInWithEmailAndPassword(auth, email, pass),
-          timeoutPromise
-        ]);
+        const cred = await Promise.race([signInWithEmailAndPassword(auth, email, pass), timeoutPromise]);
         await checkAdminStatus(cred.user);
         if (isAdmin) {
           loginModal.classList.add("hidden");
@@ -1114,8 +923,7 @@
         loginError.textContent = "خطأ: " + (err.code || err.message);
         loginError.classList.remove("hidden");
       } finally {
-        loginSubmitBtn.disabled = false;
-        loginSubmitBtn.textContent = "دخول";
+        loginSubmitBtn.disabled = false; loginSubmitBtn.textContent = "دخول";
       }
     });
 
@@ -1125,20 +933,13 @@
         await checkAdminStatus(user);
         await loadMetaAndLists();
       } else {
-        try {
-          await signInAnonymously(auth);
-        } catch (e) {
-          console.error("Anonymous auth error:", e.code, e.message);
-          showToast("خطأ: " + (e.code || e.message), 8000);
-        }
+        try { await signInAnonymously(auth); }
+        catch (e) { console.error("Anonymous auth error:", e.code, e.message); showToast("خطأ: " + (e.code || e.message), 8000); }
       }
     });
 
     navLogout.addEventListener("click", async () => {
-      closeAllMenus();
-      await signOut(auth);
-      showToast("تم تسجيل خروج المدير");
-      adminModal.classList.add("hidden");
+      closeAllMenus(); await signOut(auth); showToast("تم تسجيل خروج المدير"); adminModal.classList.add("hidden");
     });
 
     async function loadMetaAndLists() {
@@ -1146,13 +947,11 @@
         const counterDoc = await getDoc(doc(db, "meta", "counters"));
         if (counterDoc.exists()) totalCounter.textContent = counterDoc.data().staffCount || 0;
       } catch (e) { console.warn(e); }
-
       const defaults = {
         departments: ["الإدارة", "الشؤون الإدارية", "الشؤون المالية", "المتابعة"],
         jobStatuses: ["على الملاك", "عقد", "إجازة", "متقاعد", "منقول", "مفصول"],
         jobTitles: ["مدرس", "معلم", "إداري", "مدير", "معاون مدير", "كاتب"]
       };
-
       try {
         const listsDoc = await getDoc(doc(db, "settings", "lists"));
         if (listsDoc.exists()) {
@@ -1162,13 +961,8 @@
             jobStatuses: Array.isArray(d.jobStatuses) ? d.jobStatuses : defaults.jobStatuses,
             jobTitles: Array.isArray(d.jobTitles) ? d.jobTitles : defaults.jobTitles
           };
-        } else {
-          listsCache = defaults;
-        }
-      } catch {
-        listsCache = defaults;
-      }
-
+        } else listsCache = defaults;
+      } catch { listsCache = defaults; }
       renderListsToUI();
     }
 
@@ -1187,22 +981,17 @@
       selectEl.innerHTML = `<option value="">${defaultText}</option>`;
       items.forEach((item) => {
         const opt = document.createElement("option");
-        opt.value = item;
-        opt.textContent = item;
-        selectEl.appendChild(opt);
+        opt.value = item; opt.textContent = item; selectEl.appendChild(opt);
       });
     }
 
     function fillDatalist(datalistEl, items) {
       datalistEl.innerHTML = "";
       items.forEach((item) => {
-        const opt = document.createElement("option");
-        opt.value = item;
-        datalistEl.appendChild(opt);
+        const opt = document.createElement("option"); opt.value = item; datalistEl.appendChild(opt);
       });
     }
 
-    // ================= Search =================
     searchInput.addEventListener("input", () => {
       clearTimeout(searchDebounceTimer);
       const val = searchInput.value.trim();
@@ -1210,21 +999,10 @@
       searchDebounceTimer = setTimeout(() => performSearch(val), 350);
     });
 
-    clearSearchBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      showInitialState();
-      searchInput.focus();
-    });
-
-    filterDepartment.addEventListener("change", () => {
-      if (searchInput.value.trim()) performSearch(searchInput.value.trim());
-    });
-    filterStatus.addEventListener("change", () => {
-      if (searchInput.value.trim()) performSearch(searchInput.value.trim());
-    });
-    sortBy.addEventListener("change", () => {
-      if (currentResults.length) renderResults(currentResults);
-    });
+    clearSearchBtn.addEventListener("click", () => { searchInput.value = ""; showInitialState(); searchInput.focus(); });
+    filterDepartment.addEventListener("change", () => { if (searchInput.value.trim()) performSearch(searchInput.value.trim()); });
+    filterStatus.addEventListener("change", () => { if (searchInput.value.trim()) performSearch(searchInput.value.trim()); });
+    sortBy.addEventListener("change", () => { if (currentResults.length) renderResults(currentResults); });
 
     function showInitialState() {
       resultsSection.classList.add("hidden");
@@ -1237,62 +1015,41 @@
       const normalized = normalizeArabic(rawText);
       const tokens = normalized.split(" ").filter(Boolean);
       if (!tokens.length) return showInitialState();
-
       const firstToken = tokens[0];
       if (firstToken.length < 2 && !/^\d$/.test(firstToken)) {
         initialState.classList.remove("hidden");
         initialState.querySelector("p").textContent = "اكتب حرفين على الأقل للبحث...";
-        resultsSection.classList.add("hidden");
-        noResultsState.classList.add("hidden");
+        resultsSection.classList.add("hidden"); noResultsState.classList.add("hidden");
         return;
       }
-
       try {
-        const q = query(
-          collection(db, "staff"),
-          where("searchPrefixes", "array-contains", firstToken),
-          limit(100)
-        );
+        const q = query(collection(db, "staff"), where("searchPrefixes", "array-contains", firstToken), limit(100));
         const snap = await getDocs(q);
         let list = [];
-
         snap.forEach((d) => {
           const data = d.data();
           const raw = data.searchRaw || normalizeArabic(data.fullName || "");
           if (tokens.every((t) => raw.includes(t))) list.push({ id: d.id, ...data });
         });
-
-        const dep = filterDepartment.value;
-        const st = filterStatus.value;
+        const dep = filterDepartment.value, st = filterStatus.value;
         if (dep) list = list.filter((x) => x.department === dep);
         if (st) list = list.filter((x) => x.jobStatus === st);
-
         currentResults = list;
         renderResults(currentResults);
       } catch (e) {
-        console.error(e);
-        showToast("خطأ بحث: " + (e.code || e.message), 6000);
+        console.error(e); showToast("خطأ بحث: " + (e.code || e.message), 6000);
       }
     }
 
     function renderResults(list) {
       initialState.classList.add("hidden");
-      if (!list.length) {
-        resultsSection.classList.add("hidden");
-        noResultsState.classList.remove("hidden");
-        return;
-      }
-      noResultsState.classList.add("hidden");
-      resultsSection.classList.remove("hidden");
-
+      if (!list.length) { resultsSection.classList.add("hidden"); noResultsState.classList.remove("hidden"); return; }
+      noResultsState.classList.add("hidden"); resultsSection.classList.remove("hidden");
       const mode = sortBy.value;
       const sorted = [...list].sort((a, b) => {
-        if (mode === "jobNumber") {
-          return String(a.jobNumber || "").localeCompare(String(b.jobNumber || ""), "ar", { numeric: true });
-        }
+        if (mode === "jobNumber") return String(a.jobNumber || "").localeCompare(String(b.jobNumber || ""), "ar", { numeric: true });
         return String(a.fullName || "").localeCompare(String(b.fullName || ""), "ar");
       });
-
       resultsBody.innerHTML = "";
       sorted.forEach((item, idx) => {
         const tr = document.createElement("tr");
@@ -1304,17 +1061,13 @@
           <td>${escapeHtml(item.department || "-")}</td>
           <td>${escapeHtml(item.jobStatus || "-")}</td>
           <td>${escapeHtml(item.phone || "-")}</td>
-          <td>
-            <button class="btn-view">عرض</button>
-            ${isAdmin ? '<button class="btn-edit-sm">تعديل</button>' : ""}
-          </td>
+          <td><button class="btn-view">عرض</button>${isAdmin ? '<button class="btn-edit-sm">تعديل</button>' : ""}</td>
         `;
         tr.querySelector(".btn-view").addEventListener("click", () => openCard(item));
         const editBtn = tr.querySelector(".btn-edit-sm");
         if (editBtn) editBtn.addEventListener("click", () => openEditStaff(item));
         resultsBody.appendChild(tr);
       });
-
       resultsCountText.textContent = `عدد النتائج: ${sorted.length}`;
     }
 
@@ -1349,28 +1102,17 @@
       currentCardItem = item;
       const printDate = new Date().toLocaleDateString("ar-IQ");
       const addressStr = buildAddressString(item);
-
       let notesHtml = "";
       const notesList = Array.isArray(item.notesList) ? item.notesList : [];
       const hasNotes = notesList.length > 0 || (item.notes && String(item.notes).trim() !== "");
-
       if (hasNotes) {
         notesHtml += `<div class="notes-display-section"><h4>الملاحظات</h4>`;
         if (notesList.length > 0) {
           notesList.forEach((n) => {
-            notesHtml += `
-              <div class="note-display-item">
-                ${n.title ? `<span class="note-title">${escapeHtml(n.title)}</span>` : ""}
-                <span class="note-text">${escapeHtml(n.text || "")}</span>
-              </div>
-            `;
+            notesHtml += `<div class="note-display-item">${n.title ? `<span class="note-title">${escapeHtml(n.title)}</span>` : ""}<span class="note-text">${escapeHtml(n.text || "")}</span></div>`;
           });
         } else if (item.notes) {
-          notesHtml += `
-            <div class="note-display-item">
-              <span class="note-text">${escapeHtml(item.notes)}</span>
-            </div>
-          `;
+          notesHtml += `<div class="note-display-item"><span class="note-text">${escapeHtml(item.notes)}</span></div>`;
         }
         notesHtml += `</div>`;
       }
@@ -1388,12 +1130,7 @@
           ${CARD_FIELDS.map(([label, key, full]) => {
             const val = item[key];
             const display = (val !== undefined && val !== null && String(val).trim() !== "") ? val : "—";
-            return `
-              <div class="info-item ${full ? "full" : ""}">
-                <span class="label">${label}</span>
-                <span class="value">${escapeHtml(display)}</span>
-              </div>
-            `;
+            return `<div class="info-item ${full ? "full" : ""}"><span class="label">${label}</span><span class="value">${escapeHtml(display)}</span></div>`;
           }).join("")}
           <div class="info-item full">
             <span class="label">مكان السكن الحالي</span>
@@ -1402,7 +1139,6 @@
         </div>
         ${notesHtml}
       `;
-
       updateAdminUI();
       cardModal.classList.remove("hidden");
     }
@@ -1430,22 +1166,15 @@
         cardModal.classList.add("hidden");
         showToast("تم حذف السجل ✅");
         if (searchInput.value.trim()) performSearch(searchInput.value.trim());
-      } catch (e) {
-        console.error(e);
-        showToast("تعذر الحذف: " + (e.code || e.message));
-      }
+      } catch (e) { showToast("تعذر الحذف: " + (e.code || e.message)); }
     });
 
-    // ================= Admin Panel =================
     function openAdminModal(initialTab = "records") {
       if (!isAdmin) return openAdminOrLogin("records");
       currentAdminEmail.textContent = currentUser?.email || "";
       adminModal.classList.remove("hidden");
       switchAdminTab(initialTab);
-      if (initialTab === "records") {
-        adminRecordsEmpty.classList.remove("hidden");
-        adminTableWrap.classList.add("hidden");
-      }
+      if (initialTab === "records") { adminRecordsEmpty.classList.remove("hidden"); adminTableWrap.classList.add("hidden"); }
       if (initialTab === "lists") renderListsToUI();
       if (initialTab === "audit") loadAuditLog();
       if (initialTab === "admins") loadAdminsList();
@@ -1467,39 +1196,19 @@
 
     adminTabs.forEach((btn) => btn.addEventListener("click", () => switchAdminTab(btn.dataset.tab)));
 
-    navAddStaff.addEventListener("click", () => {
-      closeAllMenus();
-      if (!isAdmin) return openAdminOrLogin("records");
-      openAdminModal("add");
-      resetStaffForm();
-    });
-    navManageLists.addEventListener("click", () => {
-      closeAllMenus();
-      if (!isAdmin) return openAdminOrLogin("records");
-      openAdminModal("lists");
-    });
-    navAudit.addEventListener("click", () => {
-      closeAllMenus();
-      if (!isAdmin) return openAdminOrLogin("records");
-      openAdminModal("audit");
-    });
-    navAdmins.addEventListener("click", () => {
-      closeAllMenus();
-      if (!isAdmin) return openAdminOrLogin("records");
-      openAdminModal("admins");
-    });
+    navAddStaff.addEventListener("click", () => { closeAllMenus(); if (!isAdmin) return openAdminOrLogin("records"); openAdminModal("add"); resetStaffForm(); });
+    navManageLists.addEventListener("click", () => { closeAllMenus(); if (!isAdmin) return openAdminOrLogin("records"); openAdminModal("lists"); });
+    navAudit.addEventListener("click", () => { closeAllMenus(); if (!isAdmin) return openAdminOrLogin("records"); openAdminModal("audit"); });
+    navAdmins.addEventListener("click", () => { closeAllMenus(); if (!isAdmin) return openAdminOrLogin("records"); openAdminModal("admins"); });
 
     function renderAdminRecords(list) {
       if (!list.length) {
-        adminRecordsEmpty.classList.remove("hidden");
-        adminTableWrap.classList.add("hidden");
+        adminRecordsEmpty.classList.remove("hidden"); adminTableWrap.classList.add("hidden");
         adminRecordsEmpty.innerHTML = `<p>لا توجد سجلات مطابقة.</p>`;
         return;
       }
-      adminRecordsEmpty.classList.add("hidden");
-      adminTableWrap.classList.remove("hidden");
+      adminRecordsEmpty.classList.add("hidden"); adminTableWrap.classList.remove("hidden");
       adminRecordsBody.innerHTML = "";
-
       list.forEach((item, idx) => {
         const tr = document.createElement("tr");
         tr.innerHTML = `
@@ -1515,10 +1224,7 @@
           </td>
         `;
         const buttons = tr.querySelectorAll("button");
-        buttons[0].addEventListener("click", () => {
-          adminModal.classList.add("hidden");
-          openCard(item);
-        });
+        buttons[0].addEventListener("click", () => { adminModal.classList.add("hidden"); openCard(item); });
         buttons[1].addEventListener("click", () => openEditStaff(item));
         buttons[2].addEventListener("click", async () => {
           if (!confirm(`تأكيد حذف: ${item.fullName || "بدون اسم"}؟`)) return;
@@ -1530,9 +1236,7 @@
             if (cDoc.exists()) totalCounter.textContent = cDoc.data().staffCount || 0;
             showToast("تم الحذف ✅");
             adminSearchBtn.click();
-          } catch {
-            showToast("تعذر الحذف ❌");
-          }
+          } catch { showToast("تعذر الحذف ❌"); }
         });
         adminRecordsBody.appendChild(tr);
       });
@@ -1545,7 +1249,6 @@
       const tokens = normalized.split(/\s+/).filter(Boolean);
       const firstToken = tokens[0];
       if (firstToken.length < 2 && !/^\d$/.test(firstToken)) return showToast("اكتب حرفين على الأقل");
-
       try {
         const q = query(collection(db, "staff"), where("searchPrefixes", "array-contains", firstToken), limit(100));
         const snap = await getDocs(q);
@@ -1556,10 +1259,7 @@
           if (tokens.every((t) => r.includes(t))) res.push({ id: d.id, ...data });
         });
         renderAdminRecords(res);
-      } catch (e) {
-        console.error(e);
-        showToast("خطأ في البحث");
-      }
+      } catch (e) { console.error(e); showToast("خطأ في البحث"); }
     });
 
     adminLoadAllBtn.addEventListener("click", async () => {
@@ -1569,13 +1269,9 @@
         const res = [];
         snap.forEach((d) => res.push({ id: d.id, ...d.data() }));
         renderAdminRecords(res);
-      } catch (e) {
-        console.error(e);
-        showToast("تعذر تحميل السجلات");
-      }
+      } catch (e) { showToast("تعذر تحميل السجلات"); }
     });
 
-    // ================= Staff Form =================
     function resetStaffForm() {
       staffForm.reset();
       editStaffId.value = "";
@@ -1623,7 +1319,6 @@
       } else if (item.notes && String(item.notes).trim() !== "") {
         addNoteEditor("", item.notes);
       }
-
       saveStaffBtn.textContent = "💾 تحديث البيانات";
       openAdminModal("add");
     }
@@ -1631,9 +1326,7 @@
     staffForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!isAdmin) return showToast("غير مصرح");
-
       const notesList = collectNotesList();
-
       const data = {
         fullName: $("f_fullName").value.trim(),
         motherName: $("f_motherName").value.trim(),
@@ -1664,27 +1357,19 @@
         specialization: $("f_specialization").value.trim(),
         notesList
       };
-
       const searchData = buildSearchData(data);
       const editingId = editStaffId.value;
       saveStaffBtn.disabled = true;
-
       try {
         if (editingId) {
-          await updateDoc(doc(db, "staff", editingId), {
-            ...data, ...searchData,
-            updatedAt: serverTimestamp(),
-            updatedBy: currentUser.email
-          });
+          await updateDoc(doc(db, "staff", editingId), { ...data, ...searchData, updatedAt: serverTimestamp(), updatedBy: currentUser.email });
           await addAudit("edit", editingId, data.fullName || "", "تعديل بيانات الموظف");
           showToast("تم تحديث البيانات ✅");
         } else {
           const ref = await addDoc(collection(db, "staff"), {
             ...data, ...searchData,
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp(),
-            createdBy: currentUser.email,
-            updatedBy: currentUser.email
+            createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
+            createdBy: currentUser.email, updatedBy: currentUser.email
           });
           await addAudit("add", ref.id, data.fullName || "", "إضافة موظف جديد");
           await setDoc(doc(db, "meta", "counters"), { staffCount: increment(1) }, { merge: true });
@@ -1696,11 +1381,8 @@
         switchAdminTab("records");
         adminSearchBtn.click();
       } catch (err) {
-        console.error(err);
-        showToast("تعذر الحفظ: " + (err.code || err.message), 6000);
-      } finally {
-        saveStaffBtn.disabled = false;
-      }
+        console.error(err); showToast("تعذر الحفظ: " + (err.code || err.message), 6000);
+      } finally { saveStaffBtn.disabled = false; }
     });
 
     saveListsBtn.addEventListener("click", async () => {
@@ -1718,21 +1400,13 @@
         renderListsToUI();
         await addAudit("edit", "settings/lists", "القوائم", "تحديث القوائم المنسدلة");
         showToast("تم حفظ القوائم ✅");
-      } catch (e) {
-        console.error(e);
-        showToast("تعذر حفظ القوائم ❌");
-      } finally {
-        saveListsBtn.disabled = false;
-      }
+      } catch (e) { showToast("تعذر حفظ القوائم ❌"); }
+      finally { saveListsBtn.disabled = false; }
     });
 
     async function addAudit(action, staffId, staffName, details) {
       try {
-        await addDoc(collection(db, "auditLog"), {
-          action, staffId, staffName, details,
-          by: currentUser?.email || "",
-          at: serverTimestamp()
-        });
+        await addDoc(collection(db, "auditLog"), { action, staffId, staffName, details, by: currentUser?.email || "", at: serverTimestamp() });
       } catch (e) { console.warn("audit:", e); }
     }
 
@@ -1741,10 +1415,7 @@
       try {
         const q = query(collection(db, "auditLog"), orderBy("at", "desc"), limit(100));
         const snap = await getDocs(q);
-        if (snap.empty) {
-          auditListContainer.innerHTML = `<p style="color:var(--muted);">لا توجد عمليات مسجلة بعد.</p>`;
-          return;
-        }
+        if (snap.empty) { auditListContainer.innerHTML = `<p style="color:var(--muted);">لا توجد عمليات مسجلة بعد.</p>`; return; }
         const actionLabel = { add: "إضافة", edit: "تعديل", delete: "حذف" };
         auditListContainer.innerHTML = "";
         snap.forEach((d) => {
@@ -1752,17 +1423,10 @@
           const dt = x.at?.toDate ? x.at.toDate().toLocaleString("ar-IQ") : "";
           const div = document.createElement("div");
           div.className = "audit-item";
-          div.innerHTML = `
-            <strong>${escapeHtml(actionLabel[x.action] || x.action || "")}</strong> — ${escapeHtml(x.staffName || "")}
-            <br><span>${escapeHtml(x.details || "")}</span>
-            <br><small style="color:var(--muted);">بواسطة: ${escapeHtml(x.by || "-")} | ${escapeHtml(dt)}</small>
-          `;
+          div.innerHTML = `<strong>${escapeHtml(actionLabel[x.action] || x.action || "")}</strong> — ${escapeHtml(x.staffName || "")}<br><span>${escapeHtml(x.details || "")}</span><br><small style="color:var(--muted);">بواسطة: ${escapeHtml(x.by || "-")} | ${escapeHtml(dt)}</small>`;
           auditListContainer.appendChild(div);
         });
-      } catch (e) {
-        console.error(e);
-        auditListContainer.innerHTML = `<p style="color:var(--danger);">تعذر تحميل السجل.</p>`;
-      }
+      } catch (e) { auditListContainer.innerHTML = `<p style="color:var(--danger);">تعذر تحميل السجل.</p>`; }
     }
 
     async function loadAdminsList() {
@@ -1776,9 +1440,7 @@
           div.innerHTML = `<strong>👤 ${escapeHtml(d.id)}</strong>`;
           adminsListContainer.appendChild(div);
         });
-      } catch (e) {
-        adminsListContainer.innerHTML = `<p style="color:var(--danger);">تعذر تحميل المدراء.</p>`;
-      }
+      } catch (e) { adminsListContainer.innerHTML = `<p style="color:var(--danger);">تعذر تحميل المدراء.</p>`; }
     }
 
     addAdminBtn.addEventListener("click", async () => {
@@ -1790,10 +1452,7 @@
         newAdminEmailInput.value = "";
         showToast("تمت إضافة المدير ✅");
         loadAdminsList();
-      } catch (e) {
-        console.error(e);
-        showToast("تعذر إضافة المدير ❌");
-      }
+      } catch (e) { showToast("تعذر إضافة المدير ❌"); }
     });
 
     initDarkMode();
