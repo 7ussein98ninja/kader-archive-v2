@@ -38,7 +38,9 @@
     .counter-badge {
       background: rgba(255,255,255,0.22); color: #fff; font-weight: 800;
       padding: 4px 12px; border-radius: 999px; font-size: 15px; min-width: 42px; text-align: center;
+      cursor: pointer; user-select: none;
     }
+    .counter-badge:active { transform: scale(0.96); }
     .icon-btn {
       background: rgba(255,255,255,0.18); border: none; color: #fff; font-size: 20px;
       width: 42px; height: 42px; border-radius: 10px; cursor: pointer;
@@ -157,7 +159,6 @@
     .note-display-item .note-title { font-weight: 800; color: var(--primary); margin-bottom: 4px; display: block; }
     .note-display-item .note-text { white-space: pre-wrap; word-break: break-word; }
 
-    /* النموذج */
     .form-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
     .form-section { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; overflow: hidden; }
     .form-section h3 { margin: 0 0 10px; font-size: 16px; color: var(--primary); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
@@ -172,61 +173,28 @@
     }
     .field-group textarea { min-height: 80px; resize: vertical; }
 
-    /* ✅ إصلاح مكان السكن الحالي: إطار يشمل المحلة والزقاق والدار بسطر واحد */
     .address-box {
       grid-column: 1 / -1;
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      overflow: hidden;
+      width: 100%; max-width: 100%; min-width: 0;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; overflow: hidden;
     }
-    .address-box-title {
-      display: block;
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
+    .address-box-title { display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    .address-general { margin-bottom: 10px; }
+    .address-general label { font-size: 13px; color: var(--muted); font-weight: 700; display: block; margin-bottom: 3px; }
+    .address-general input { width: 100%; padding: 10px 10px; font-size: 15px; text-align: right; }
     .address-row-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px; width: 100%; max-width: 100%; min-width: 0;
     }
-    .address-row-3 .sub-field {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      min-width: 0;
-      width: 100%;
-    }
-    .address-row-3 .sub-field label {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 700;
-      text-align: center;
-    }
+    .address-row-3 .sub-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; width: 100%; }
+    .address-row-3 .sub-field label { font-size: 12px; color: var(--muted); font-weight: 700; text-align: center; }
     .address-row-3 .sub-field input {
-      width: 100%;
-      min-width: 0;
-      max-width: 100%;
-      padding: 9px 6px;
-      font-size: 15px;
-      text-align: center;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: inherit;
+      width: 100%; min-width: 0; max-width: 100%; padding: 9px 6px;
+      font-size: 15px; text-align: center; border: 1px solid var(--border);
+      border-radius: 8px; background: var(--bg); color: var(--text); font-family: inherit;
     }
 
-    /* الملاحظات المتعددة */
     .add-note-btn {
       background: #0369a1; color: #fff; border: none; padding: 10px 16px;
       border-radius: 10px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
@@ -291,7 +259,7 @@
 
   <header class="topbar">
     <div class="topbar-right">
-      <div class="counter-badge" id="totalCounter" title="عدد السجلات">0</div>
+      <div class="counter-badge" id="totalCounter" title="اضغط لعرض كل السجلات">0</div>
       <button class="icon-btn" id="settingsBtn" title="الإعدادات">⚙️</button>
     </div>
     <h1 class="app-title">أرشيف بيانات الكادر</h1>
@@ -372,6 +340,7 @@
     </section>
   </main>
 
+  <!-- بطاقة الموظف -->
   <div class="modal-overlay hidden" id="cardModal">
     <div class="modal-card printable-card" id="printableCard">
       <div class="modal-header no-print">
@@ -388,6 +357,7 @@
     </div>
   </div>
 
+  <!-- دخول المدير -->
   <div class="modal-overlay hidden" id="loginModal">
     <div class="modal-card small-card">
       <div class="modal-header">
@@ -405,6 +375,7 @@
     </div>
   </div>
 
+  <!-- تشخيص -->
   <div class="modal-overlay hidden" id="diagModal">
     <div class="modal-card small-card">
       <div class="modal-header">
@@ -415,6 +386,34 @@
     </div>
   </div>
 
+  <!-- جميع السجلات (عند الضغط على العداد) -->
+  <div class="modal-overlay hidden" id="allStaffModal">
+    <div class="modal-card wide-card">
+      <div class="modal-header">
+        <h2>جميع السجلات</h2>
+        <button class="icon-btn" id="closeAllStaffModal">✕</button>
+      </div>
+      <div class="admin-panel">
+        <div class="filters-row" style="margin-bottom:10px;">
+          <input type="text" id="allStaffSearchInput" placeholder="ابحث بالاسم أو الرقم الوظيفي..." />
+          <button class="btn btn-primary" id="allStaffSearchBtn">بحث</button>
+          <button class="btn btn-secondary" id="allStaffReloadBtn">إعادة تحميل الكل</button>
+        </div>
+        <div id="allStaffLoading" class="empty-state" style="padding:18px;"><p>جاري التحميل...</p></div>
+        <div id="allStaffEmpty" class="empty-state hidden" style="padding:18px;"><p>لا توجد سجلات.</p></div>
+        <div class="table-wrap hidden" id="allStaffTableWrap" style="border:1px solid var(--border);border-radius:10px; max-height:60vh; overflow:auto;">
+          <table class="data-table" style="min-width:760px;">
+            <thead>
+              <tr><th>#</th><th>الاسم</th><th>الرقم الوظيفي</th><th>القسم</th><th>الحالة</th><th>إجراءات</th></tr>
+            </thead>
+            <tbody id="allStaffBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- لوحة المدير -->
   <div class="modal-overlay hidden" id="adminModal">
     <div class="modal-card wide-card">
       <div class="modal-header">
@@ -550,6 +549,10 @@
             <div class="form-grid">
               <div class="address-box">
                 <span class="address-box-title">مكان السكن الحالي</span>
+                <div class="address-general">
+                  <label>عنوان السكن الحالي</label>
+                  <input type="text" id="f_addrGeneral" placeholder="اكتب عنوان السكن الحالي..." />
+                </div>
                 <div class="address-row-3">
                   <div class="sub-field">
                     <label>محلة</label>
@@ -682,6 +685,7 @@
     let currentCardItem = null;
     let listsCache = { departments: [], jobStatuses: [], jobTitles: [] };
     let searchDebounceTimer = null;
+    let allStaffCache = [];
 
     const $ = (id) => document.getElementById(id);
 
@@ -711,6 +715,11 @@
     const loginError = $("loginError"), loginSubmitBtn = $("loginSubmitBtn");
 
     const diagModal = $("diagModal"), closeDiagModal = $("closeDiagModal"), diagContent = $("diagContent");
+
+    // جميع السجلات
+    const allStaffModal = $("allStaffModal"), closeAllStaffModal = $("closeAllStaffModal");
+    const allStaffSearchInput = $("allStaffSearchInput"), allStaffSearchBtn = $("allStaffSearchBtn"), allStaffReloadBtn = $("allStaffReloadBtn");
+    const allStaffLoading = $("allStaffLoading"), allStaffEmpty = $("allStaffEmpty"), allStaffTableWrap = $("allStaffTableWrap"), allStaffBody = $("allStaffBody");
 
     const adminModal = $("adminModal"), closeAdminModal = $("closeAdminModal"), adminTabs = document.querySelectorAll(".admin-tab");
     const tabRecords = $("tab-records"), tabAdd = $("tab-add"), tabLists = $("tab-lists"), tabAudit = $("tab-audit"), tabAdmins = $("tab-admins");
@@ -749,10 +758,13 @@
 
     function buildAddressString(data) {
       const parts = [];
-      if (data.addrMahalla) parts.push("محلة: " + data.addrMahalla);
-      if (data.addrZaqaq) parts.push("زقاق: " + data.addrZaqaq);
-      if (data.addrDar) parts.push("دار: " + data.addrDar);
-      return parts.join(" | ");
+      if (data.addressGeneral) parts.push(data.addressGeneral);
+      const sub = [];
+      if (data.addrMahalla) sub.push("محلة: " + data.addrMahalla);
+      if (data.addrZaqaq) sub.push("زقاق: " + data.addrZaqaq);
+      if (data.addrDar) sub.push("دار: " + data.addrDar);
+      if (sub.length) parts.push(sub.join(" | "));
+      return parts.join(" - ");
     }
 
     function buildSearchData(data) {
@@ -762,8 +774,8 @@
         data.fullName, data.motherName, data.jobNumber, data.nationalId,
         data.phone, data.phoneAlt, data.jobTitle, data.department,
         data.workplace, data.jobStatus, data.qualification,
-        data.specialization, data.university, data.addrMahalla,
-        data.addrZaqaq, data.addrDar, notesText
+        data.specialization, data.university, data.addressGeneral,
+        data.addrMahalla, data.addrZaqaq, data.addrDar, notesText
       ].join(" "));
       const words = combined.split(/\s+/).filter(Boolean);
       const prefixes = new Set();
@@ -992,6 +1004,103 @@
       });
     }
 
+    // ================= جميع السجلات (الضغط على العداد) =================
+    totalCounter.addEventListener("click", openAllStaffModal);
+    closeAllStaffModal.addEventListener("click", () => allStaffModal.classList.add("hidden"));
+    allStaffReloadBtn.addEventListener("click", () => reloadAllStaff());
+
+    async function openAllStaffModal() {
+      allStaffModal.classList.remove("hidden");
+      allStaffSearchInput.value = "";
+      await reloadAllStaff();
+    }
+
+    async function reloadAllStaff() {
+      allStaffLoading.classList.remove("hidden");
+      allStaffEmpty.classList.add("hidden");
+      allStaffTableWrap.classList.add("hidden");
+      try {
+        const snap = await getDocs(query(collection(db, "staff"), limit(500)));
+        const arr = [];
+        snap.forEach((d) => arr.push({ id: d.id, ...d.data() }));
+        arr.sort((a, b) => String(a.fullName || "").localeCompare(String(b.fullName || ""), "ar"));
+        allStaffCache = arr;
+        renderAllStaffList(allStaffCache);
+      } catch (e) {
+        console.error(e);
+        allStaffLoading.classList.add("hidden");
+        allStaffEmpty.classList.remove("hidden");
+        allStaffEmpty.innerHTML = `<p>تعذر تحميل السجلات: ${escapeHtml(e.code || e.message)}</p>`;
+      }
+    }
+
+    function renderAllStaffList(list) {
+      allStaffLoading.classList.add("hidden");
+      if (!list.length) {
+        allStaffEmpty.classList.remove("hidden");
+        allStaffTableWrap.classList.add("hidden");
+        return;
+      }
+      allStaffEmpty.classList.add("hidden");
+      allStaffTableWrap.classList.remove("hidden");
+      allStaffBody.innerHTML = "";
+
+      list.forEach((item, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td class="cell-name">${escapeHtml(item.fullName || "-")}</td>
+          <td>${escapeHtml(item.jobNumber || "-")}</td>
+          <td>${escapeHtml(item.department || "-")}</td>
+          <td>${escapeHtml(item.jobStatus || "-")}</td>
+          <td>
+            <button class="btn-view">عرض</button>
+            ${isAdmin ? '<button class="btn-edit-sm">تعديل</button><button class="btn-danger btn-view" style="background:var(--danger);">حذف</button>' : ''}
+          </td>
+        `;
+        const btns = tr.querySelectorAll("button");
+        btns[0].addEventListener("click", () => {
+          allStaffModal.classList.add("hidden");
+          openCard(item);
+        });
+        if (isAdmin) {
+          btns[1].addEventListener("click", () => {
+            allStaffModal.classList.add("hidden");
+            openEditStaff(item);
+          });
+          btns[2].addEventListener("click", async () => {
+            if (!confirm(`تأكيد حذف: ${item.fullName || "بدون اسم"}؟`)) return;
+            try {
+              await deleteDoc(doc(db, "staff", item.id));
+              await addAudit("delete", item.id, item.fullName || "", "حذف من قائمة الكل");
+              await setDoc(doc(db, "meta", "counters"), { staffCount: increment(-1) }, { merge: true });
+              const cDoc = await getDoc(doc(db, "meta", "counters"));
+              if (cDoc.exists()) totalCounter.textContent = cDoc.data().staffCount || 0;
+              showToast("تم الحذف ✅");
+              await reloadAllStaff();
+            } catch { showToast("تعذر الحذف ❌"); }
+          });
+        }
+        allStaffBody.appendChild(tr);
+      });
+    }
+
+    allStaffSearchBtn.addEventListener("click", () => {
+      const q = normalizeArabic(allStaffSearchInput.value.trim());
+      if (!q) return renderAllStaffList(allStaffCache);
+      const tokens = q.split(" ").filter(Boolean);
+      const filtered = allStaffCache.filter((item) => {
+        const raw = item.searchRaw || normalizeArabic(item.fullName || "");
+        return tokens.every((t) => raw.includes(t));
+      });
+      renderAllStaffList(filtered);
+    });
+
+    allStaffSearchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") allStaffSearchBtn.click();
+    });
+
+    // ================= البحث العام =================
     searchInput.addEventListener("input", () => {
       clearTimeout(searchDebounceTimer);
       const val = searchInput.value.trim();
@@ -1169,6 +1278,7 @@
       } catch (e) { showToast("تعذر الحذف: " + (e.code || e.message)); }
     });
 
+    // ================= لوحة المدير =================
     function openAdminModal(initialTab = "records") {
       if (!isAdmin) return openAdminOrLogin("records");
       currentAdminEmail.textContent = currentUser?.email || "";
@@ -1272,6 +1382,7 @@
       } catch (e) { showToast("تعذر تحميل السجلات"); }
     });
 
+    // ================= نموذج الكادر =================
     function resetStaffForm() {
       staffForm.reset();
       editStaffId.value = "";
@@ -1302,6 +1413,7 @@
       $("f_startDate").value = item.startDate || "";
       $("f_jobStatus").value = item.jobStatus || "";
       $("f_grade").value = item.grade || "";
+      $("f_addrGeneral").value = item.addressGeneral || "";
       $("f_addrMahalla").value = item.addrMahalla || "";
       $("f_addrZaqaq").value = item.addrZaqaq || "";
       $("f_addrDar").value = item.addrDar || "";
@@ -1345,6 +1457,7 @@
         startDate: $("f_startDate").value,
         jobStatus: $("f_jobStatus").value.trim(),
         grade: $("f_grade").value.trim(),
+        addressGeneral: $("f_addrGeneral").value.trim(),
         addrMahalla: $("f_addrMahalla").value.trim(),
         addrZaqaq: $("f_addrZaqaq").value.trim(),
         addrDar: $("f_addrDar").value.trim(),
