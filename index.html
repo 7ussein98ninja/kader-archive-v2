@@ -8,452 +8,279 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>أرشيف بيانات الكادر</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #eef4f7;
+      --bg: #f4f6f9;
       --card: #ffffff;
-      --card-soft: #f7fbfc;
-      --text: #12212e;
+      --card-soft: #f8fafc;
+      --text: #0f172a;
       --muted: #64748b;
       --primary: #0f766e;
       --primary-2: #0d9488;
-      --accent: #0284c7;
-      --border: #dbe5ec;
+      --accent: #0369a1;
+      --border: #e2e8f0;
       --danger: #dc2626;
       --success: #16a34a;
-      --shadow: 0 14px 40px rgba(15, 76, 76, 0.10);
-      --shadow-sm: 0 6px 18px rgba(15, 76, 76, 0.08);
+      --shadow-sm: 0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
+      --shadow-md: 0 6px 18px rgba(15,23,42,0.08);
+      --shadow-lg: 0 24px 60px rgba(15,23,42,0.18);
     }
     body.dark {
       --bg: #0a1220;
-      --card: #111c2e;
-      --card-soft: #0f1829;
-      --text: #eef5fb;
-      --muted: #94a3b8;
+      --card: #121c30;
+      --card-soft: #0f1828;
+      --text: #e6edf5;
+      --muted: #8b9bb1;
       --primary: #2dd4bf;
       --primary-2: #14b8a6;
       --accent: #38bdf8;
-      --border: #243247;
+      --border: #1f2b40;
       --danger: #f87171;
       --success: #4ade80;
-      --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
-      --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.35);
+      --shadow-md: 0 8px 22px rgba(0,0,0,0.45);
+      --shadow-lg: 0 28px 70px rgba(0,0,0,0.6);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0;
       font-family: 'Cairo', Tahoma, sans-serif;
-      background:
-        radial-gradient(900px 500px at 100% -5%, rgba(45, 212, 191, 0.18), transparent 60%),
-        radial-gradient(800px 500px at -10% 15%, rgba(56, 189, 248, 0.14), transparent 55%),
-        var(--bg);
-      background-attachment: fixed;
-      color: var(--text);
-      font-size: 17px; line-height: 1.6; min-height: 100%;
+      background: var(--bg); color: var(--text);
+      font-size: 15px; line-height: 1.55; min-height: 100%;
     }
     .hidden { display: none !important; }
 
-    /* الشريط العلوي */
     .topbar {
       position: sticky; top: 0; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: linear-gradient(135deg, #0f766e, #0d9488 55%, #0ea5a4);
-      color: #fff; padding: 12px 14px;
-      box-shadow: 0 10px 30px rgba(13, 148, 136, 0.25);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #fff; padding: 10px 14px;
+      box-shadow: 0 4px 14px rgba(15,118,110,0.25);
     }
-    .app-title { font-size: 19px; font-weight: 800; margin: 0; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-title { font-size: 16.5px; font-weight: 800; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .topbar-right, .topbar-left { display: flex; align-items: center; gap: 8px; }
     .counter-badge {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      backdrop-filter: blur(8px);
-      color: #fff; font-weight: 800;
-      padding: 6px 14px; border-radius: 999px; font-size: 16px;
-      min-width: 46px; text-align: center; cursor: pointer; user-select: none;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      transition: transform 0.15s;
+      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28);
+      color: #fff; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      font-size: 14px; min-width: 42px; text-align: center; cursor: pointer; user-select: none;
     }
     .counter-badge:active { transform: scale(0.95); }
     .icon-btn {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(8px);
-      color: #fff; font-size: 20px;
-      width: 44px; height: 44px; border-radius: 12px; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
-      transition: transform 0.15s, background 0.15s;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.2);
+      color: #fff; font-size: 18px; width: 40px; height: 40px; border-radius: 11px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
     .icon-btn:active { transform: scale(0.95); }
 
-    /* القائمة الجانبية */
-    .drawer-overlay { position: fixed; inset: 0; background: rgba(5, 15, 25, 0.5); backdrop-filter: blur(4px); z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .drawer-overlay { position: fixed; inset: 0; background: rgba(5,15,25,0.5); backdrop-filter: blur(3px); z-index: 60; opacity: 0; pointer-events: none; transition: opacity .2s; }
     .drawer-overlay.open { opacity: 1; pointer-events: auto; }
     .drawer {
-      position: fixed; top: 0; left: 0; height: 100%; width: 300px; max-width: 86%;
+      position: fixed; top: 0; left: 0; height: 100%; width: 280px; max-width: 85%;
       background: var(--card); color: var(--text); z-index: 70;
-      transform: translateX(-105%); transition: transform 0.28s ease;
-      border-radius: 0 24px 24px 0;
-      box-shadow: 10px 0 40px rgba(0, 0, 0, 0.25);
+      transform: translateX(-105%); transition: transform .25s ease;
+      border-radius: 0 20px 20px 0; box-shadow: var(--shadow-lg);
       display: flex; flex-direction: column;
     }
     .drawer.open { transform: translateX(0); }
     .drawer-header {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 18px 16px; background: linear-gradient(135deg, #0f766e, #0d9488);
-      color: #fff; font-weight: 800; font-size: 18px;
+      padding: 14px 16px; background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #fff; font-weight: 800; font-size: 16px;
     }
-    .drawer-nav { padding: 14px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+    .drawer-nav { padding: 12px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
     .drawer-item {
       background: var(--card-soft); border: 1px solid var(--border); color: var(--text);
-      padding: 13px 14px; border-radius: 14px; text-align: right;
-      font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
-      transition: 0.18s;
+      padding: 11px 13px; border-radius: 11px; text-align: right;
+      font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
     }
-    .drawer-item:hover { border-color: var(--primary); }
-    .drawer-item.active { background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; border-color: transparent; }
-    .drawer-sep { border: none; border-top: 1px dashed var(--border); margin: 6px 0; }
-    .drawer-info { color: var(--muted); font-size: 13px; padding: 0 6px; }
+    .drawer-item:active { transform: scale(0.98); }
+    .drawer-item.active { background: var(--primary); color: #fff; border-color: transparent; }
+    .drawer-sep { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
+    .drawer-info { color: var(--muted); font-size: 12px; padding: 0 6px; line-height: 1.7; }
 
-    /* قائمة الإعدادات */
-    .settings-pop {
-      position: fixed; top: 64px; right: 12px; background: var(--card);
-      border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow);
-      z-index: 50; display: none; flex-direction: column; overflow: hidden; min-width: 220px;
-    }
-    .settings-pop.open { display: flex; }
-    .settings-pop button {
-      background: transparent; border: none; padding: 13px 16px; text-align: right;
-      font-family: inherit; font-size: 15px; color: var(--text); cursor: pointer;
-      border-bottom: 1px solid var(--border); font-weight: 700;
-    }
-    .settings-pop button:last-child { border-bottom: none; }
-    .settings-pop button:active { background: var(--card-soft); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 14px 12px 48px; }
 
-    .container { max-width: 1150px; margin: 0 auto; padding: 16px 12px 48px; }
-
-    /* قسم البحث */
     .search-section {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 22px; padding: 16px; box-shadow: var(--shadow); margin-bottom: 18px;
+      border-radius: 18px; padding: 12px; box-shadow: var(--shadow-md); margin-bottom: 14px;
     }
     .search-box { position: relative; display: flex; align-items: center; }
     .search-box input {
-      width: 100%; padding: 16px 48px 16px 16px;
-      border: 1.6px solid var(--border); border-radius: 16px;
-      font-family: inherit; font-size: 18px; font-weight: 600;
+      width: 100%; padding: 13px 42px 13px 14px;
+      border: 1.6px solid var(--border); border-radius: 13px;
+      font-family: inherit; font-size: 15.5px; font-weight: 600;
       background: var(--card-soft); color: var(--text); outline: none;
-      transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
     }
-    .search-box input:focus {
-      border-color: var(--primary); background: var(--card);
-      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.15);
-    }
-    .clear-btn {
-      position: absolute; left: 10px; background: transparent; border: none;
-      font-size: 18px; color: var(--muted); cursor: pointer;
-      width: 36px; height: 36px; border-radius: 50%;
-    }
-    .filters-row {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
-      gap: 10px; margin-top: 12px;
-    }
-    .filters-row select, .filters-row input {
-      padding: 12px; border: 1.5px solid var(--border); border-radius: 14px;
-      background: var(--card-soft); color: var(--text);
-      font-family: inherit; font-size: 15px; font-weight: 600;
-      width: 100%; min-width: 0; box-shadow: var(--shadow-sm); outline: none;
-    }
+    .search-box input:focus { border-color: var(--primary); background: var(--card); box-shadow: 0 0 0 3px rgba(15,118,110,0.12); }
+    .clear-btn { position: absolute; left: 8px; background: transparent; border: none; font-size: 16px; color: var(--muted); cursor: pointer; width: 32px; height: 32px; border-radius: 50%; }
 
-    /* حالات فارغة */
     .empty-state {
-      background: linear-gradient(180deg, var(--card), var(--card-soft));
-      border: 1px dashed var(--border);
-      border-radius: 22px; padding: 38px 18px; text-align: center;
-      box-shadow: var(--shadow-sm); color: var(--muted);
+      background: var(--card); border: 1px dashed var(--border); border-radius: 18px;
+      padding: 30px 16px; text-align: center; box-shadow: var(--shadow-sm); color: var(--muted);
     }
-    .empty-icon {
-      width: 78px; height: 78px; margin: 0 auto 12px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center; font-size: 36px;
-      background: rgba(13, 148, 136, 0.12);
-    }
-    .empty-state h2 { margin: 0 0 6px; color: var(--text); font-size: 21px; font-weight: 800; }
-    .empty-state p { margin: 0; font-size: 15px; }
+    .empty-icon { width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; background: rgba(15,118,110,0.1); }
+    .empty-state h2 { margin: 0 0 5px; color: var(--text); font-size: 17px; font-weight: 800; }
+    .empty-state p { margin: 0; font-size: 13.5px; }
 
-    /* النتائج */
-    .results-section {
-      background: var(--card); border-radius: 22px; box-shadow: var(--shadow);
-      border: 1px solid var(--border); overflow: hidden;
-    }
-    .results-header {
-      padding: 12px 16px; background: var(--card-soft);
-      border-bottom: 1px solid var(--border); font-size: 14px;
-      color: var(--muted); font-weight: 700;
-    }
+    .results-section { background: var(--card); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-md); overflow: hidden; }
+    .results-header { padding: 9px 14px; background: var(--card-soft); border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--muted); font-weight: 700; }
     .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .data-table { width: 100%; border-collapse: collapse; min-width: 820px; }
-    .data-table th, .data-table td {
-      padding: 13px 12px; border-bottom: 1px solid var(--border);
-      text-align: right; white-space: nowrap;
-    }
-    .data-table th {
-      background: linear-gradient(135deg, #0f766e, #0d9488);
-      color: #fff; font-size: 14.5px; font-weight: 800;
-    }
-    .data-table tbody tr:nth-child(even) { background: rgba(13, 148, 136, 0.03); }
-    .cell-name { font-weight: 800; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .data-table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    .data-table th, .data-table td { padding: 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; font-size: 13.5px; }
+    .data-table th { background: var(--card-soft); color: var(--muted); font-weight: 800; font-size: 12.5px; border-bottom: 2px solid var(--border); }
+    .cell-name { font-weight: 800; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .btn-view, .btn-edit-sm {
-      background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; border: none;
-      padding: 8px 13px; border-radius: 10px; font-family: inherit;
-      font-size: 13.5px; font-weight: 700; cursor: pointer; margin-left: 4px;
-      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.22);
+      background: var(--primary); color: #fff; border: none; padding: 6px 11px;
+      border-radius: 8px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; margin-left: 4px;
     }
-    .btn-edit-sm { background: linear-gradient(135deg, #0369a1, #0284c7); box-shadow: 0 6px 16px rgba(2, 132, 199, 0.22); }
+    .btn-edit-sm { background: var(--accent); }
 
-    /* النوافذ */
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(5, 15, 25, 0.55);
-      backdrop-filter: blur(6px); z-index: 80;
-      display: flex; align-items: center; justify-content: center; padding: 12px;
+      position: fixed; inset: 0; background: rgba(5,15,25,0.55); backdrop-filter: blur(4px);
+      z-index: 80; display: flex; align-items: center; justify-content: center; padding: 12px;
     }
     .modal-card {
-      background: var(--card); color: var(--text); border-radius: 24px; width: 100%;
-      max-width: 760px; max-height: 92vh; overflow-y: auto;
-      border: 1px solid var(--border);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
-      display: flex; flex-direction: column;
-      animation: popIn 0.22s ease;
+      background: var(--card); color: var(--text); border-radius: 20px; width: 100%;
+      max-width: 720px; max-height: 92vh; overflow-y: auto;
+      border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+      display: flex; flex-direction: column; animation: popIn 0.2s ease;
     }
-    @keyframes popIn {
-      from { transform: translateY(14px) scale(0.98); opacity: 0.5; }
-      to { transform: translateY(0) scale(1); opacity: 1; }
-    }
-    .small-card { max-width: 430px; }
-    .wide-card { max-width: 900px; }
+    @keyframes popIn { from { transform: translateY(10px); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
+    .small-card { max-width: 400px; }
+    .wide-card { max-width: 880px; }
     .modal-header {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 16px 18px; border-bottom: none;
-      background: linear-gradient(135deg, #0f766e, #0d9488);
-      color: #fff; border-radius: 24px 24px 0 0;
-      position: sticky; top: 0; z-index: 5;
+      padding: 13px 16px; background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #fff; border-radius: 20px 20px 0 0; position: sticky; top: 0; z-index: 5;
     }
-    .modal-header h2 { margin: 0; font-size: 19px; font-weight: 800; }
-    .modal-header .icon-btn { background: rgba(255, 255, 255, 0.22); border: none; width: 38px; height: 38px; }
+    .modal-header h2 { margin: 0; font-size: 16px; font-weight: 800; }
+    .modal-header .icon-btn { background: rgba(255,255,255,0.2); border: none; width: 34px; height: 34px; font-size: 16px; }
     .modal-footer {
-      display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 16px;
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px;
       border-top: 1px solid var(--border); justify-content: flex-end;
       position: sticky; bottom: 0; background: var(--card); z-index: 4;
     }
 
-    /* الأزرار */
-    .btn {
-      padding: 13px 18px; border-radius: 14px; border: none;
-      font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.18s;
-    }
+    .btn { padding: 11px 16px; border-radius: 11px; border: none; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
     .btn:active { transform: translateY(1px); }
-    .btn-primary {
-      background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff;
-      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.28);
-    }
-    .btn-secondary {
-      background: var(--card-soft); border: 1.5px solid var(--border); color: var(--text);
-    }
-    .btn-danger {
-      background: linear-gradient(135deg, #dc2626, #b91c1c); color: #fff;
-      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.25);
-    }
-    .full-width { width: 100%; margin-top: 10px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--card-soft); border: 1.4px solid var(--border); color: var(--text); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .full-width { width: 100%; margin-top: 8px; }
 
-    /* بطاقة الموظف */
-    .card-content { padding: 18px; }
-    .card-title-block { text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 14px; margin-bottom: 16px; }
-    .card-title-block h3 { margin: 0; font-size: 23px; color: var(--primary); }
-    .card-title-block span { font-size: 14px; color: var(--muted); }
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr)); gap: 10px; }
-    .info-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; }
-    .info-item .label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 2px; font-weight: 700; }
-    .info-item .value { font-size: 16px; font-weight: 800; word-break: break-word; }
+    .card-content { padding: 16px; }
+    .card-title-block { text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 12px; margin-bottom: 14px; }
+    .card-title-block h3 { margin: 0; font-size: 19px; color: var(--primary); }
+    .card-title-block span { font-size: 12.5px; color: var(--muted); }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px,100%), 1fr)); gap: 8px; }
+    .info-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 12px; padding: 8px 11px; }
+    .info-item .label { font-size: 11px; color: var(--muted); display: block; margin-bottom: 2px; font-weight: 700; }
+    .info-item .value { font-size: 13.5px; font-weight: 800; word-break: break-word; }
     .info-item.full { grid-column: 1 / -1; }
 
-    .notes-display-section { margin-top: 16px; }
-    .notes-display-section h4 { margin: 0 0 10px; color: var(--primary); font-size: 16px; }
-    .note-display-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; margin-bottom: 8px; }
-    .note-display-item .note-title { font-weight: 800; color: var(--primary); margin-bottom: 4px; display: block; }
-    .note-display-item .note-text { white-space: pre-wrap; word-break: break-word; }
+    .notes-display-section { margin-top: 14px; }
+    .notes-display-section h4 { margin: 0 0 8px; color: var(--primary); font-size: 14px; }
+    .note-display-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 12px; padding: 8px 11px; margin-bottom: 7px; }
+    .note-display-item .note-title { font-weight: 800; color: var(--primary); margin-bottom: 3px; display: block; font-size: 13px; }
+    .note-display-item .note-text { white-space: pre-wrap; word-break: break-word; font-size: 13.5px; }
 
-    /* النموذج */
-    .form-body { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
-    .form-section {
-      background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 18px; padding: 14px; box-shadow: var(--shadow-sm); overflow: hidden;
-    }
-    .form-section h3 {
-      display: flex; align-items: center; gap: 8px;
-      margin: 0 0 12px; font-size: 16px; color: var(--primary);
-      padding-bottom: 10px; border-bottom: 1px dashed var(--border);
-    }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px; width: 100%; }
-    .field-group { display: flex; flex-direction: column; gap: 5px; min-width: 0; width: 100%; }
+    .form-body { padding: 14px; display: flex; flex-direction: column; gap: 13px; }
+    .form-section { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px; overflow: hidden; }
+    .form-section h3 { margin: 0 0 10px; font-size: 14px; color: var(--primary); padding-bottom: 8px; border-bottom: 1px solid var(--border); font-weight: 800; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px,100%), 1fr)); gap: 10px; width: 100%; }
+    .field-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; width: 100%; }
     .field-group.full { grid-column: 1 / -1; }
-    .field-group label { font-size: 13.5px; font-weight: 800; color: var(--muted); }
-    .field-group input, .field-group select, .field-group textarea,
-    .address-general input, .login-body input, .lists-textarea {
-      padding: 13px 14px; border: 1.6px solid var(--border); border-radius: 14px;
-      background: var(--card); color: var(--text); font-family: inherit; font-size: 16px;
+    .field-group label { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+    .field-group input, .field-group textarea, .address-general input, .login-body input {
+      padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 11px;
+      background: var(--card); color: var(--text); font-family: inherit; font-size: 14.5px;
       width: 100%; min-width: 0; max-width: 100%; outline: none;
-      transition: border-color 0.18s, box-shadow 0.18s;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .field-group input:focus, .field-group select:focus, .field-group textarea:focus,
-    .address-general input:focus, .login-body input:focus, .lists-textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.13);
+    .field-group input:focus, .field-group textarea:focus, .address-general input:focus, .login-body input:focus {
+      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,118,110,0.1);
     }
-    .field-group textarea { min-height: 86px; resize: vertical; }
+    .field-group textarea { min-height: 76px; resize: vertical; }
 
-    /* مكان السكن الحالي */
     .address-box {
       grid-column: 1 / -1; width: 100%; max-width: 100%; min-width: 0;
-      background: linear-gradient(180deg, var(--card), var(--card-soft));
-      border: 1px solid var(--border); border-radius: 18px;
-      padding: 14px; box-shadow: var(--shadow-sm); overflow: hidden;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; overflow: hidden;
     }
-    .address-box-title { display: block; font-size: 15px; font-weight: 800; margin-bottom: 10px; color: var(--primary); }
-    .address-general { margin-bottom: 12px; }
-    .address-general label { font-size: 13.5px; color: var(--muted); font-weight: 800; display: block; margin-bottom: 6px; }
-    .address-row-3 {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px; width: 100%; max-width: 100%; min-width: 0;
-    }
-    .address-row-3 .sub-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; width: 100%; }
-    .address-row-3 .sub-field label { font-size: 12.5px; color: var(--muted); font-weight: 800; text-align: center; }
+    .address-box-title { display: block; font-size: 13px; font-weight: 800; margin-bottom: 8px; color: var(--primary); }
+    .address-general { margin-bottom: 10px; }
+    .address-general label { font-size: 12.5px; color: var(--muted); font-weight: 800; display: block; margin-bottom: 4px; }
+    .address-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; width: 100%; max-width: 100%; min-width: 0; }
+    .address-row-3 .sub-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; width: 100%; }
+    .address-row-3 .sub-field label { font-size: 11.5px; color: var(--muted); font-weight: 800; text-align: center; }
     .address-row-3 .sub-field input {
-      width: 100%; min-width: 0; max-width: 100%; padding: 11px 6px;
-      font-size: 15px; text-align: center; border: 1.6px solid var(--border);
-      border-radius: 12px; background: var(--card); color: var(--text);
-      font-family: inherit; outline: none; transition: border-color 0.18s, box-shadow 0.18s;
-    }
-    .address-row-3 .sub-field input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.13);
+      width: 100%; min-width: 0; max-width: 100%; padding: 9px 5px;
+      font-size: 14px; text-align: center; border: 1.5px solid var(--border);
+      border-radius: 10px; background: var(--card-soft); color: var(--text);
+      font-family: inherit; outline: none;
     }
 
-    /* الملاحظات */
     .add-note-btn {
-      background: linear-gradient(135deg, #0369a1, #0284c7); color: #fff; border: none;
-      padding: 11px 16px; border-radius: 12px; font-family: inherit; font-size: 15px;
-      font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
+      background: var(--accent); color: #fff; border: none;
+      padding: 9px 14px; border-radius: 10px; font-family: inherit; font-size: 13.5px;
+      font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
     }
-    .notes-container { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-    .note-editor-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
-    .note-editor-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .note-editor-header span { font-size: 13px; font-weight: 800; color: var(--primary); }
-    .remove-note-btn {
-      background: linear-gradient(135deg, #dc2626, #b91c1c); color: #fff; border: none;
-      padding: 6px 11px; border-radius: 9px; font-family: inherit; font-size: 13px;
-      font-weight: 800; cursor: pointer;
-    }
-    .note-editor-card .field-group { margin-bottom: 8px; }
+    .notes-container { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+    .note-editor-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+    .note-editor-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+    .note-editor-header span { font-size: 12px; font-weight: 800; color: var(--primary); }
+    .remove-note-btn { background: var(--danger); color: #fff; border: none; padding: 5px 10px; border-radius: 8px; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .note-editor-card .field-group { margin-bottom: 7px; }
     .note-editor-card .field-group:last-child { margin-bottom: 0; }
 
-    /* لوحة المدير */
-    .admin-tabs {
-      display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px;
-      background: var(--card-soft); border-bottom: 1px solid var(--border);
-    }
-    .admin-tab {
-      padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--border);
-      background: var(--card); color: var(--text); font-family: inherit;
-      font-size: 14px; font-weight: 800; cursor: pointer; transition: 0.18s;
-    }
-    .admin-tab.active {
-      background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff;
-      border-color: transparent; box-shadow: 0 6px 16px rgba(13, 148, 136, 0.25);
-    }
-    .admin-panel { padding: 16px; }
-    .lists-textarea { min-height: 100px; margin-bottom: 12px; }
-    .audit-item {
-      background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; font-size: 14px;
-    }
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; background: var(--card-soft); border-bottom: 1px solid var(--border); }
+    .admin-tab { padding: 8px 14px; border-radius: 999px; border: 1.4px solid var(--border); background: var(--card); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .admin-tab.active { background: var(--primary); color: #fff; border-color: transparent; }
+    .admin-panel { padding: 14px; }
+    .audit-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 13px; }
     .audit-item strong { color: var(--primary); }
 
-    /* دخول المدير */
-    .login-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; }
-    .login-body label { font-size: 13.5px; font-weight: 800; margin-top: 8px; color: var(--muted); }
-    .login-error { color: var(--danger); font-size: 14px; margin: 8px 0 0; font-weight: 800; word-break: break-word; }
+    .login-body { padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+    .login-body label { font-size: 12.5px; font-weight: 800; margin-top: 6px; color: var(--muted); }
+    .login-error { color: var(--danger); font-size: 13px; margin: 7px 0 0; font-weight: 800; word-break: break-word; }
 
-    /* نافذة التأكيد التحذيرية */
     .confirm-card {
-      max-width: 420px; width: 100%; padding: 28px 22px 22px;
-      text-align: center; border-radius: 24px; background: var(--card);
-      border: 1px solid var(--border); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
-      animation: popIn 0.2s ease;
+      max-width: 380px; width: 100%; padding: 24px 20px 20px;
+      text-align: center; border-radius: 20px; background: var(--card);
+      border: 1px solid var(--border); box-shadow: var(--shadow-lg); animation: popIn 0.2s ease;
     }
-    .confirm-icon {
-      width: 70px; height: 70px; margin: 0 auto 14px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center; font-size: 32px;
-      background: rgba(13, 148, 136, 0.12);
-    }
-    .confirm-icon.danger { background: rgba(220, 38, 38, 0.12); }
-    .confirm-card h3 { margin: 0 0 8px; font-size: 20px; font-weight: 800; }
-    .confirm-card p { margin: 0 0 20px; color: var(--muted); font-size: 15.5px; white-space: pre-line; line-height: 1.7; }
-    .confirm-actions { display: flex; gap: 10px; justify-content: center; }
+    .confirm-icon { width: 60px; height: 60px; margin: 0 auto 12px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; background: rgba(15,118,110,0.1); }
+    .confirm-icon.danger { background: rgba(220,38,38,0.12); }
+    .confirm-card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+    .confirm-card p { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; white-space: pre-line; line-height: 1.65; }
+    .confirm-actions { display: flex; gap: 8px; justify-content: center; }
     .confirm-actions .btn { flex: 1; }
 
-    /* شاشة لا يوجد إنترنت */
-    .offline-overlay {
-      position: fixed; inset: 0; background: rgba(5, 15, 25, 0.75);
-      backdrop-filter: blur(8px); z-index: 100;
-      display: flex; align-items: center; justify-content: center; padding: 18px;
-    }
-    .offline-box {
-      background: var(--card); color: var(--text); border-radius: 24px;
-      padding: 32px 24px; text-align: center; max-width: 360px; width: 100%;
-      border: 1px solid var(--border); box-shadow: var(--shadow);
-    }
-    .offline-icon {
-      width: 78px; height: 78px; margin: 0 auto 12px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center; font-size: 38px;
-      background: rgba(220, 38, 38, 0.12);
-    }
-    .offline-box h2 { margin: 0 0 8px; color: var(--danger); font-size: 22px; }
-    .offline-box p { margin: 0 0 20px; color: var(--muted); font-size: 15px; }
+    .offline-overlay { position: fixed; inset: 0; background: rgba(5,15,25,0.75); backdrop-filter: blur(6px); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .offline-box { background: var(--card); color: var(--text); border-radius: 20px; padding: 28px 22px; text-align: center; max-width: 340px; width: 100%; border: 1px solid var(--border); box-shadow: var(--shadow-lg); }
+    .offline-icon { width: 66px; height: 66px; margin: 0 auto 12px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; background: rgba(220,38,38,0.12); }
+    .offline-box h2 { margin: 0 0 6px; color: var(--danger); font-size: 18px; }
+    .offline-box p { margin: 0 0 18px; color: var(--muted); font-size: 13.5px; }
 
-    /* إشعار */
     .toast {
-      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
-      background: #111827; color: #fff; padding: 13px 22px; border-radius: 999px;
-      font-size: 15px; font-weight: 600; z-index: 120;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 11px 18px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 600; z-index: 120; box-shadow: 0 10px 28px rgba(0,0,0,0.4);
       max-width: 92%; text-align: center; direction: ltr; word-break: break-word;
     }
 
-    /* التشخيص */
-    .diag-box { background: var(--card-soft); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-top: 14px; font-size: 14px; direction: rtl; }
-    .diag-item { margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-    .diag-status { font-weight: 800; padding: 4px 11px; border-radius: 999px; font-size: 12px; }
+    .diag-box { background: var(--card-soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 13px; direction: rtl; }
+    .diag-item { margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .diag-status { font-weight: 800; padding: 3px 9px; border-radius: 999px; font-size: 11px; }
     .diag-ok { background: #dcfce7; color: #166534; }
     .diag-fail { background: #fee2e2; color: #991b1b; }
     body.dark .diag-ok { background: #166534; color: #dcfce7; }
     body.dark .diag-fail { background: #991b1b; color: #fee2e2; }
-
-    /* الطباعة */
-    .print-only { display: none; }
-    @media print {
-      body * { visibility: hidden !important; }
-      #cardModal, #cardModal * { visibility: visible !important; }
-      #cardModal { position: absolute !important; inset: 0 !important; background: #fff !important; padding: 0 !important; display: block !important; }
-      .modal-card { max-width: 100% !important; max-height: none !important; box-shadow: none !important; border-radius: 0 !important; background: #fff !important; color: #000 !important; overflow: visible !important; border: none !important; }
-      .no-print { display: none !important; }
-      .print-only { display: block !important; text-align: center; margin-bottom: 10px; border-bottom: 2px solid #000; padding-bottom: 8px; }
-      .info-item, .note-display-item { border: 1px solid #666 !important; background: #fff !important; color: #000 !important; }
-      .info-item .label { color: #333 !important; }
-    }
   </style>
 </head>
 <body>
@@ -461,7 +288,6 @@
   <header class="topbar">
     <div class="topbar-right">
       <div class="counter-badge" id="totalCounter" title="اضغط لعرض كل السجلات">0</div>
-      <button class="icon-btn" id="settingsBtn" title="الإعدادات">⚙️</button>
     </div>
     <h1 class="app-title">أرشيف بيانات الكادر</h1>
     <div class="topbar-left">
@@ -478,42 +304,27 @@
     <nav class="drawer-nav">
       <button class="drawer-item active" id="navSearch">🔍 البحث العام</button>
       <button class="drawer-item" id="navAdminPanel">🔐 لوحة المدير</button>
-      <div id="adminDrawerGroup" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+      <div id="adminDrawerGroup" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
         <button class="drawer-item" id="navAddStaff">➕ إضافة كادر جديد</button>
-        <button class="drawer-item" id="navManageLists">📋 إدارة القوائم</button>
         <button class="drawer-item" id="navAudit">📜 سجل التلاعب</button>
-        <button class="drawer-item" id="navAdmins">👥 إدارة المدراء</button>
         <button class="drawer-item" id="navLogout" style="color:var(--danger);">🚪 تسجيل خروج المدير</button>
       </div>
       <hr class="drawer-sep">
       <button class="drawer-item" id="navDarkMode">🌙 تبديل الوضع الليلي</button>
+      <button class="drawer-item" id="navReload">🔄 إعادة تحميل التطبيق</button>
+      <button class="drawer-item" id="navDiagnose">🩺 تشخيص الاتصال</button>
       <div class="drawer-info">
         <p>📌 الجدول يظهر عند الكتابة في البحث فقط.</p>
-        <p>📌 اضغط على العداد بالأعلى لعرض جميع السجلات.</p>
+        <p>📌 اضغط على العداد بالأعلى لعرض كل السجلات.</p>
       </div>
     </nav>
   </aside>
-
-  <div class="settings-pop" id="settingsPop">
-    <button id="popDarkMode">🌙 الوضع الليلي</button>
-    <button id="popAdmin">🔐 لوحة المدير</button>
-    <button id="popDiagnose">🔍 تشخيص الاتصال</button>
-    <button id="popRetry">🔄 إعادة المحاولة</button>
-  </div>
 
   <main class="container">
     <section class="search-section">
       <div class="search-box">
         <input type="text" id="searchInput" placeholder="اكتب الاسم أو الرقم الوظيفي أو رقم الهوية..." autocomplete="off" />
         <button id="clearSearchBtn" class="clear-btn" title="مسح">✕</button>
-      </div>
-      <div class="filters-row">
-        <select id="filterDepartment"><option value="">كل الأقسام</option></select>
-        <select id="filterStatus"><option value="">كل الحالات الوظيفية</option></select>
-        <select id="sortBy">
-          <option value="name">ترتيب: أبجدي بالاسم</option>
-          <option value="jobNumber">ترتيب: الرقم الوظيفي</option>
-        </select>
       </div>
     </section>
 
@@ -536,7 +347,7 @@
           <thead>
             <tr>
               <th>#</th><th>الاسم الرباعي واللقب</th><th>الرقم الوظيفي</th><th>العنوان الوظيفي</th>
-              <th>القسم / الشعبة</th><th>الحالة الوظيفية</th><th>الهاتف</th><th>إجراء</th>
+              <th>القسم / الشعبة</th><th>نوع التعيين</th><th>الهاتف</th><th>إجراء</th>
             </tr>
           </thead>
           <tbody id="resultsBody"></tbody>
@@ -545,24 +356,22 @@
     </section>
   </main>
 
-  <!-- بطاقة الموظف -->
   <div class="modal-overlay hidden" id="cardModal">
     <div class="modal-card printable-card" id="printableCard">
-      <div class="modal-header no-print">
+      <div class="modal-header">
         <h2>بطاقة بيانات الكادر</h2>
         <button class="icon-btn" id="closeCardModal">✕</button>
       </div>
       <div class="card-content" id="cardContent"></div>
-      <div class="modal-footer no-print">
+      <div class="modal-footer">
         <button class="btn btn-primary" id="printCardBtn">🖨️ طباعة البطاقة</button>
-        <button class="btn btn-primary hidden" id="editFromCardBtn" style="background:linear-gradient(135deg,#0369a1,#0284c7);">✏️ تعديل</button>
+        <button class="btn btn-primary hidden" id="editFromCardBtn" style="background:var(--accent);">✏️ تعديل</button>
         <button class="btn btn-danger hidden" id="deleteFromCardBtn">🗑️ حذف</button>
         <button class="btn btn-secondary" id="closeCardBtn">إغلاق</button>
       </div>
     </div>
   </div>
 
-  <!-- دخول المدير -->
   <div class="modal-overlay hidden" id="loginModal">
     <div class="modal-card small-card">
       <div class="modal-header">
@@ -580,18 +389,16 @@
     </div>
   </div>
 
-  <!-- تشخيص -->
   <div class="modal-overlay hidden" id="diagModal">
     <div class="modal-card small-card">
       <div class="modal-header">
-        <h2>🔍 تشخيص الاتصال</h2>
+        <h2>🩺 تشخيص الاتصال</h2>
         <button class="icon-btn" id="closeDiagModal">✕</button>
       </div>
       <div class="admin-panel" id="diagContent"><p>جاري التشخيص...</p></div>
     </div>
   </div>
 
-  <!-- جميع السجلات -->
   <div class="modal-overlay hidden" id="allStaffModal">
     <div class="modal-card wide-card">
       <div class="modal-header">
@@ -599,18 +406,16 @@
         <button class="icon-btn" id="closeAllStaffModal">✕</button>
       </div>
       <div class="admin-panel">
-        <div class="filters-row" style="margin-bottom:12px;">
-          <input type="text" id="allStaffSearchInput" placeholder="ابحث بالاسم أو الرقم الوظيفي..." />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <input type="text" id="allStaffSearchInput" placeholder="ابحث بالاسم أو الرقم الوظيفي..." style="flex:1;min-width:160px;padding:10px 12px;border:1.5px solid var(--border);border-radius:11px;background:var(--card);color:var(--text);font-family:inherit;font-size:14.5px;outline:none;" />
           <button class="btn btn-primary" id="allStaffSearchBtn">بحث</button>
-          <button class="btn btn-secondary" id="allStaffReloadBtn">إعادة تحميل الكل</button>
+          <button class="btn btn-secondary" id="allStaffReloadBtn">🔄 إعادة تحميل</button>
         </div>
         <div id="allStaffLoading" class="empty-state" style="padding:20px;"><p>جاري التحميل...</p></div>
         <div id="allStaffEmpty" class="empty-state hidden" style="padding:20px;"><p>لا توجد سجلات.</p></div>
-        <div class="table-wrap hidden" id="allStaffTableWrap" style="border:1px solid var(--border);border-radius:16px; max-height:60vh; overflow:auto;">
-          <table class="data-table" style="min-width:760px;">
-            <thead>
-              <tr><th>#</th><th>الاسم</th><th>الرقم الوظيفي</th><th>القسم</th><th>الحالة</th><th>إجراءات</th></tr>
-            </thead>
+        <div class="table-wrap hidden" id="allStaffTableWrap" style="border:1px solid var(--border);border-radius:14px;max-height:60vh;overflow:auto;">
+          <table class="data-table" style="min-width:720px;">
+            <thead><tr><th>#</th><th>الاسم</th><th>الرقم الوظيفي</th><th>القسم</th><th>نوع التعيين</th><th>إجراءات</th></tr></thead>
             <tbody id="allStaffBody"></tbody>
           </table>
         </div>
@@ -618,7 +423,6 @@
     </div>
   </div>
 
-  <!-- لوحة المدير -->
   <div class="modal-overlay hidden" id="adminModal">
     <div class="modal-card wide-card">
       <div class="modal-header">
@@ -628,25 +432,21 @@
       <div class="admin-tabs">
         <button class="admin-tab active" data-tab="records">📁 السجلات</button>
         <button class="admin-tab" data-tab="add">➕ إضافة كادر</button>
-        <button class="admin-tab" data-tab="lists">📋 القوائم</button>
         <button class="admin-tab" data-tab="audit">📜 سجل التلاعب</button>
-        <button class="admin-tab" data-tab="admins">👥 المدراء</button>
       </div>
 
       <div class="admin-panel" id="tab-records">
-        <div class="filters-row" style="margin-bottom:12px;">
-          <input type="text" id="adminSearchInput" placeholder="ابحث بالاسم أو الرقم الوظيفي أو الهوية..." />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <input type="text" id="adminSearchInput" placeholder="ابحث بالاسم أو الرقم الوظيفي أو الهوية..." style="flex:1;min-width:160px;padding:10px 12px;border:1.5px solid var(--border);border-radius:11px;background:var(--card);color:var(--text);font-family:inherit;font-size:14.5px;outline:none;" />
           <button class="btn btn-primary" id="adminSearchBtn">بحث</button>
-          <button class="btn btn-secondary" id="adminLoadAllBtn">عرض الكل (حتى 100)</button>
+          <button class="btn btn-secondary" id="adminLoadAllBtn">عرض الكل</button>
         </div>
         <div id="adminRecordsEmpty" class="empty-state" style="padding:20px;">
           <p>اكتب للبحث أو اضغط «عرض الكل» لإدارة السجلات.</p>
         </div>
-        <div class="table-wrap hidden" id="adminTableWrap" style="border:1px solid var(--border);border-radius:16px;">
-          <table class="data-table" style="min-width:760px;">
-            <thead>
-              <tr><th>#</th><th>الاسم</th><th>الرقم الوظيفي</th><th>القسم</th><th>الحالة</th><th>إجراءات</th></tr>
-            </thead>
+        <div class="table-wrap hidden" id="adminTableWrap" style="border:1px solid var(--border);border-radius:14px;">
+          <table class="data-table" style="min-width:720px;">
+            <thead><tr><th>#</th><th>الاسم</th><th>الرقم الوظيفي</th><th>القسم</th><th>نوع التعيين</th><th>إجراءات</th></tr></thead>
             <tbody id="adminRecordsBody"></tbody>
           </table>
         </div>
@@ -677,11 +477,7 @@
               </div>
               <div class="field-group">
                 <label>الجنس</label>
-                <select id="f_gender">
-                  <option value="">غير محدد</option>
-                  <option value="ذكر">ذكر</option>
-                  <option value="أنثى">أنثى</option>
-                </select>
+                <input type="text" id="f_gender" placeholder="ذكر / أنثى" />
               </div>
               <div class="field-group">
                 <label>مكان الميلاد / المحافظة</label>
@@ -689,13 +485,7 @@
               </div>
               <div class="field-group">
                 <label>الحالة الزوجية</label>
-                <select id="f_maritalStatus">
-                  <option value="">غير محدد</option>
-                  <option value="أعزب">أعزب</option>
-                  <option value="متزوج">متزوج</option>
-                  <option value="مطلق">مطلق</option>
-                  <option value="أرمل">أرمل</option>
-                </select>
+                <input type="text" id="f_maritalStatus" placeholder="أعزب / متزوج / مطلق / أرمل" />
               </div>
               <div class="field-group">
                 <label>عدد الأولاد</label>
@@ -717,13 +507,11 @@
               </div>
               <div class="field-group">
                 <label>العنوان الوظيفي</label>
-                <input type="text" id="f_jobTitle" list="jobTitlesList" />
-                <datalist id="jobTitlesList"></datalist>
+                <input type="text" id="f_jobTitle" />
               </div>
               <div class="field-group">
                 <label>القسم / الشعبة</label>
-                <input type="text" id="f_department" list="departmentsList" />
-                <datalist id="departmentsList"></datalist>
+                <input type="text" id="f_department" />
               </div>
               <div class="field-group">
                 <label>مكان العمل</label>
@@ -738,9 +526,12 @@
                 <input type="text" id="f_startDate" placeholder="مثال: 2015/09/10" inputmode="numeric" />
               </div>
               <div class="field-group">
+                <label>نوع التعيين</label>
+                <input type="text" id="f_jobStatus" placeholder="مثال: عقد، ملاك، ..." />
+              </div>
+              <div class="field-group">
                 <label>الحالة الوظيفية</label>
-                <input type="text" id="f_jobStatus" list="jobStatusesList" />
-                <datalist id="jobStatusesList"></datalist>
+                <input type="text" id="f_employmentStatus" placeholder="مثال: مستمر، إجازة، منقول..." />
               </div>
               <div class="field-group">
                 <label>الدرجة / المرحلة</label>
@@ -759,18 +550,9 @@
                   <input type="text" id="f_addrGeneral" placeholder="اكتب عنوان السكن الحالي..." />
                 </div>
                 <div class="address-row-3">
-                  <div class="sub-field">
-                    <label>محلة</label>
-                    <input type="text" id="f_addrMahalla" />
-                  </div>
-                  <div class="sub-field">
-                    <label>زقاق</label>
-                    <input type="text" id="f_addrZaqaq" />
-                  </div>
-                  <div class="sub-field">
-                    <label>دار</label>
-                    <input type="text" id="f_addrDar" />
-                  </div>
+                  <div class="sub-field"><label>محلة</label><input type="text" id="f_addrMahalla" /></div>
+                  <div class="sub-field"><label>زقاق</label><input type="text" id="f_addrZaqaq" /></div>
+                  <div class="sub-field"><label>دار</label><input type="text" id="f_addrDar" /></div>
                 </div>
               </div>
               <div class="field-group">
@@ -816,41 +598,19 @@
             <div class="notes-container" id="notesContainer"></div>
           </div>
 
-          <div style="display:flex;gap:10px;justify-content:flex-end;padding-bottom:10px;">
+          <div style="display:flex;gap:8px;justify-content:flex-end;padding-bottom:8px;">
             <button type="button" class="btn btn-secondary" id="resetFormBtn">تفريغ الحقول</button>
             <button type="submit" class="btn btn-primary" id="saveStaffBtn">💾 حفظ البيانات</button>
           </div>
         </form>
       </div>
 
-      <div class="admin-panel hidden" id="tab-lists">
-        <p style="margin-top:0;color:var(--muted);font-weight:600;">اكتب كل عنصر في سطر منفصل:</p>
-        <label style="font-weight:800;">الأقسام / الشعب:</label>
-        <textarea class="lists-textarea" id="listDepartments"></textarea>
-        <label style="font-weight:800;">الحالات الوظيفية:</label>
-        <textarea class="lists-textarea" id="listJobStatuses"></textarea>
-        <label style="font-weight:800;">العناوين الوظيفية:</label>
-        <textarea class="lists-textarea" id="listJobTitles"></textarea>
-        <button class="btn btn-primary" id="saveListsBtn">💾 حفظ القوائم</button>
-      </div>
-
       <div class="admin-panel hidden" id="tab-audit">
         <div id="auditListContainer"><p style="color:var(--muted);">جاري التحميل...</p></div>
-      </div>
-
-      <div class="admin-panel hidden" id="tab-admins">
-        <p style="margin-top:0;">الإيميل الحالي: <strong id="currentAdminEmail"></strong></p>
-        <div style="background:var(--card-soft);padding:14px;border-radius:16px;border:1px solid var(--border);margin-bottom:14px;">
-          <label style="font-weight:800;display:block;margin-bottom:8px;">إضافة مدير آخر:</label>
-          <input type="email" id="newAdminEmailInput" placeholder="newadmin@gmail.com" style="width:100%;padding:12px;border-radius:14px;border:1.6px solid var(--border);background:var(--card);color:var(--text);font-family:inherit;font-size:16px;outline:none;" />
-          <button class="btn btn-primary" id="addAdminBtn" style="margin-top:12px;">➕ إضافة مدير</button>
-        </div>
-        <div id="adminsListContainer"></div>
       </div>
     </div>
   </div>
 
-  <!-- نافذة التأكيد التحذيرية -->
   <div class="modal-overlay hidden" id="confirmModal">
     <div class="confirm-card">
       <div class="confirm-icon" id="confirmIcon">⚠️</div>
@@ -863,7 +623,6 @@
     </div>
   </div>
 
-  <!-- شاشة انقطاع الإنترنت -->
   <div class="offline-overlay hidden" id="offlineOverlay">
     <div class="offline-box">
       <div class="offline-icon">📶</div>
@@ -902,7 +661,6 @@
     let isAdmin = false;
     let currentResults = [];
     let currentCardItem = null;
-    let listsCache = { departments: [], jobStatuses: [], jobTitles: [] };
     let searchDebounceTimer = null;
     let allStaffCache = [];
     let confirmResolver = null;
@@ -917,16 +675,17 @@
     const resultsBody = $("resultsBody");
     const resultsCountText = $("resultsCountText");
     const totalCounter = $("totalCounter");
-    const filterDepartment = $("filterDepartment");
-    const filterStatus = $("filterStatus");
-    const sortBy = $("sortBy");
 
     const menuBtn = $("menuBtn"), drawer = $("drawer"), drawerOverlay = $("drawerOverlay"), closeDrawerBtn = $("closeDrawerBtn");
-    const settingsBtn = $("settingsBtn"), settingsPop = $("settingsPop");
-    const navAdminPanel = $("navAdminPanel"), popAdmin = $("popAdmin"), navDarkMode = $("navDarkMode"), popDarkMode = $("popDarkMode");
-    const popDiagnose = $("popDiagnose"), popRetry = $("popRetry");
-    const adminDrawerGroup = $("adminDrawerGroup"), navAddStaff = $("navAddStaff"), navManageLists = $("navManageLists");
-    const navAudit = $("navAudit"), navAdmins = $("navAdmins"), navLogout = $("navLogout");
+    const navSearch = $("navSearch");
+    const navAdminPanel = $("navAdminPanel");
+    const navDarkMode = $("navDarkMode");
+    const navReload = $("navReload");
+    const navDiagnose = $("navDiagnose");
+    const adminDrawerGroup = $("adminDrawerGroup");
+    const navAddStaff = $("navAddStaff");
+    const navAudit = $("navAudit");
+    const navLogout = $("navLogout");
 
     const cardModal = $("cardModal"), cardContent = $("cardContent"), closeCardModal = $("closeCardModal"), closeCardBtn = $("closeCardBtn");
     const printCardBtn = $("printCardBtn"), editFromCardBtn = $("editFromCardBtn"), deleteFromCardBtn = $("deleteFromCardBtn");
@@ -941,7 +700,7 @@
     const allStaffLoading = $("allStaffLoading"), allStaffEmpty = $("allStaffEmpty"), allStaffTableWrap = $("allStaffTableWrap"), allStaffBody = $("allStaffBody");
 
     const adminModal = $("adminModal"), closeAdminModal = $("closeAdminModal"), adminTabs = document.querySelectorAll(".admin-tab");
-    const tabRecords = $("tab-records"), tabAdd = $("tab-add"), tabLists = $("tab-lists"), tabAudit = $("tab-audit"), tabAdmins = $("tab-admins");
+    const tabRecords = $("tab-records"), tabAdd = $("tab-add"), tabAudit = $("tab-audit");
 
     const adminSearchInput = $("adminSearchInput"), adminSearchBtn = $("adminSearchBtn"), adminLoadAllBtn = $("adminLoadAllBtn");
     const adminRecordsEmpty = $("adminRecordsEmpty"), adminTableWrap = $("adminTableWrap"), adminRecordsBody = $("adminRecordsBody");
@@ -949,13 +708,9 @@
     const staffForm = $("staffForm"), editStaffId = $("editStaffId"), resetFormBtn = $("resetFormBtn"), saveStaffBtn = $("saveStaffBtn");
     const addNoteBtn = $("addNoteBtn"), notesContainer = $("notesContainer");
 
-    const listDepartments = $("listDepartments"), listJobStatuses = $("listJobStatuses"), listJobTitles = $("listJobTitles"), saveListsBtn = $("saveListsBtn");
-    const auditListContainer = $("auditListContainer"), currentAdminEmail = $("currentAdminEmail");
-    const newAdminEmailInput = $("newAdminEmailInput"), addAdminBtn = $("addAdminBtn"), adminsListContainer = $("adminsListContainer");
-
+    const auditListContainer = $("auditListContainer");
     const offlineOverlay = $("offlineOverlay"), retryNetworkBtn = $("retryNetworkBtn"), toast = $("toast");
 
-    // نافذة التأكيد
     const confirmModal = $("confirmModal"), confirmIcon = $("confirmIcon"), confirmTitle = $("confirmTitle");
     const confirmMessage = $("confirmMessage"), confirmCancelBtn = $("confirmCancelBtn"), confirmOkBtn = $("confirmOkBtn");
 
@@ -979,16 +734,10 @@
         confirmModal.classList.remove("hidden");
       });
     }
-
     function closeConfirm(result) {
       confirmModal.classList.add("hidden");
-      if (confirmResolver) {
-        const r = confirmResolver;
-        confirmResolver = null;
-        r(result);
-      }
+      if (confirmResolver) { const r = confirmResolver; confirmResolver = null; r(result); }
     }
-
     confirmCancelBtn.addEventListener("click", () => closeConfirm(false));
     confirmOkBtn.addEventListener("click", () => closeConfirm(true));
 
@@ -1022,7 +771,7 @@
       const combined = normalizeArabic([
         data.fullName, data.motherName, data.jobNumber, data.nationalId,
         data.phone, data.phoneAlt, data.jobTitle, data.department,
-        data.workplace, data.jobStatus, data.qualification,
+        data.workplace, data.jobStatus, data.employmentStatus, data.qualification,
         data.specialization, data.university, data.addressGeneral,
         data.addrMahalla, data.addrZaqaq, data.addrDar, notesText
       ].join(" "));
@@ -1058,9 +807,7 @@
       card.querySelector(".remove-note-btn").addEventListener("click", () => card.remove());
       notesContainer.appendChild(card);
     }
-
     function clearNotesEditors() { notesContainer.innerHTML = ""; }
-
     function collectNotesList() {
       const list = [];
       notesContainer.querySelectorAll(".note-editor-card").forEach((card) => {
@@ -1070,7 +817,6 @@
       });
       return list;
     }
-
     addNoteBtn.addEventListener("click", () => addNoteEditor());
 
     function applyDarkMode(enabled) {
@@ -1083,7 +829,6 @@
     function updateOnlineStatus() { offlineOverlay.classList.toggle("hidden", navigator.onLine); }
     window.addEventListener("online", () => { updateOnlineStatus(); showToast("تم استعادة الاتصال ✅"); });
     window.addEventListener("offline", updateOnlineStatus);
-
     retryNetworkBtn.addEventListener("click", () => {
       if (navigator.onLine) { offlineOverlay.classList.add("hidden"); showToast("الاتصال متوفر ✅"); }
       else showToast("لا يزال الإنترنت غير متوفر ❌");
@@ -1091,20 +836,16 @@
 
     function openDrawer() { drawer.classList.add("open"); drawerOverlay.classList.add("open"); }
     function closeDrawer() { drawer.classList.remove("open"); drawerOverlay.classList.remove("open"); }
-    function closeAllMenus() { closeDrawer(); settingsPop.classList.remove("open"); }
+    function closeAllMenus() { closeDrawer(); }
 
     menuBtn.addEventListener("click", openDrawer);
     closeDrawerBtn.addEventListener("click", closeDrawer);
     drawerOverlay.addEventListener("click", closeDrawer);
 
-    settingsBtn.addEventListener("click", (e) => { e.stopPropagation(); settingsPop.classList.toggle("open"); });
-    document.addEventListener("click", (e) => { if (!settingsPop.contains(e.target) && e.target !== settingsBtn) settingsPop.classList.remove("open"); });
-
+    navSearch.addEventListener("click", () => { closeDrawer(); searchInput.focus(); });
     navDarkMode.addEventListener("click", toggleDarkMode);
-    popDarkMode.addEventListener("click", toggleDarkMode);
-    popRetry.addEventListener("click", () => { settingsPop.classList.remove("open"); window.location.reload(); });
-
-    popDiagnose.addEventListener("click", () => { settingsPop.classList.remove("open"); runDiagnostics(); });
+    navReload.addEventListener("click", () => window.location.reload());
+    navDiagnose.addEventListener("click", () => { closeDrawer(); runDiagnostics(); });
     closeDiagModal.addEventListener("click", () => diagModal.classList.add("hidden"));
 
     async function testEndpoint(url) {
@@ -1144,7 +885,6 @@
       }
       updateAdminUI();
     }
-
     function updateAdminUI() {
       adminDrawerGroup.classList.toggle("hidden", !isAdmin);
       editFromCardBtn.classList.toggle("hidden", !isAdmin);
@@ -1156,9 +896,7 @@
       if (isAdmin && currentUser) openAdminModal(tabName);
       else { loginError.classList.add("hidden"); loginModal.classList.remove("hidden"); }
     }
-
     navAdminPanel.addEventListener("click", () => openAdminOrLogin("records"));
-    popAdmin.addEventListener("click", () => openAdminOrLogin("records"));
     closeLoginModal.addEventListener("click", () => loginModal.classList.add("hidden"));
 
     loginSubmitBtn.addEventListener("click", async () => {
@@ -1192,7 +930,7 @@
       if (user) {
         currentUser = user;
         await checkAdminStatus(user);
-        await loadMetaAndLists();
+        await loadCounter();
       } else {
         try { await signInAnonymously(auth); }
         catch (e) { console.error("Anonymous auth error:", e.code, e.message); showToast("خطأ: " + (e.code || e.message), 8000); }
@@ -1203,54 +941,11 @@
       closeAllMenus(); await signOut(auth); showToast("تم تسجيل خروج المدير"); adminModal.classList.add("hidden");
     });
 
-    async function loadMetaAndLists() {
+    async function loadCounter() {
       try {
         const counterDoc = await getDoc(doc(db, "meta", "counters"));
         if (counterDoc.exists()) totalCounter.textContent = counterDoc.data().staffCount || 0;
       } catch (e) { console.warn(e); }
-      const defaults = {
-        departments: ["الإدارة", "الشؤون الإدارية", "الشؤون المالية", "المتابعة"],
-        jobStatuses: ["على الملاك", "عقد", "إجازة", "متقاعد", "منقول", "مفصول"],
-        jobTitles: ["مدرس", "معلم", "إداري", "مدير", "معاون مدير", "كاتب"]
-      };
-      try {
-        const listsDoc = await getDoc(doc(db, "settings", "lists"));
-        if (listsDoc.exists()) {
-          const d = listsDoc.data();
-          listsCache = {
-            departments: Array.isArray(d.departments) ? d.departments : defaults.departments,
-            jobStatuses: Array.isArray(d.jobStatuses) ? d.jobStatuses : defaults.jobStatuses,
-            jobTitles: Array.isArray(d.jobTitles) ? d.jobTitles : defaults.jobTitles
-          };
-        } else listsCache = defaults;
-      } catch { listsCache = defaults; }
-      renderListsToUI();
-    }
-
-    function renderListsToUI() {
-      fillSelect(filterDepartment, listsCache.departments, "كل الأقسام");
-      fillSelect(filterStatus, listsCache.jobStatuses, "كل الحالات الوظيفية");
-      fillDatalist($("departmentsList"), listsCache.departments);
-      fillDatalist($("jobStatusesList"), listsCache.jobStatuses);
-      fillDatalist($("jobTitlesList"), listsCache.jobTitles);
-      listDepartments.value = listsCache.departments.join("\n");
-      listJobStatuses.value = listsCache.jobStatuses.join("\n");
-      listJobTitles.value = listsCache.jobTitles.join("\n");
-    }
-
-    function fillSelect(selectEl, items, defaultText) {
-      selectEl.innerHTML = `<option value="">${defaultText}</option>`;
-      items.forEach((item) => {
-        const opt = document.createElement("option");
-        opt.value = item; opt.textContent = item; selectEl.appendChild(opt);
-      });
-    }
-
-    function fillDatalist(datalistEl, items) {
-      datalistEl.innerHTML = "";
-      items.forEach((item) => {
-        const opt = document.createElement("option"); opt.value = item; datalistEl.appendChild(opt);
-      });
     }
 
     // ================= جميع السجلات =================
@@ -1293,7 +988,6 @@
       allStaffEmpty.classList.add("hidden");
       allStaffTableWrap.classList.remove("hidden");
       allStaffBody.innerHTML = "";
-
       list.forEach((item, idx) => {
         const tr = document.createElement("tr");
         tr.innerHTML = `
@@ -1304,14 +998,11 @@
           <td>${escapeHtml(item.jobStatus || "-")}</td>
           <td>
             <button class="btn-view">عرض</button>
-            ${isAdmin ? '<button class="btn-edit-sm">تعديل</button><button class="btn-danger btn-view" style="background:linear-gradient(135deg,#dc2626,#b91c1c);">حذف</button>' : ''}
+            ${isAdmin ? '<button class="btn-edit-sm">تعديل</button><button class="btn-danger btn-view" style="background:var(--danger);">حذف</button>' : ''}
           </td>
         `;
         const btns = tr.querySelectorAll("button");
-        btns[0].addEventListener("click", () => {
-          allStaffModal.classList.add("hidden");
-          openCard(item);
-        });
+        btns[0].addEventListener("click", () => { allStaffModal.classList.add("hidden"); openCard(item); });
         if (isAdmin) {
           btns[1].addEventListener("click", () => requestEditStaff(item, [allStaffModal]));
           btns[2].addEventListener("click", () => confirmAndDeleteStaff(item, () => reloadAllStaff()));
@@ -1330,10 +1021,7 @@
       });
       renderAllStaffList(filtered);
     });
-
-    allStaffSearchInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") allStaffSearchBtn.click();
-    });
+    allStaffSearchInput.addEventListener("keydown", (e) => { if (e.key === "Enter") allStaffSearchBtn.click(); });
 
     // ================= البحث العام =================
     searchInput.addEventListener("input", () => {
@@ -1342,11 +1030,7 @@
       if (!val) return showInitialState();
       searchDebounceTimer = setTimeout(() => performSearch(val), 350);
     });
-
     clearSearchBtn.addEventListener("click", () => { searchInput.value = ""; showInitialState(); searchInput.focus(); });
-    filterDepartment.addEventListener("change", () => { if (searchInput.value.trim()) performSearch(searchInput.value.trim()); });
-    filterStatus.addEventListener("change", () => { if (searchInput.value.trim()) performSearch(searchInput.value.trim()); });
-    sortBy.addEventListener("change", () => { if (currentResults.length) renderResults(currentResults); });
 
     function showInitialState() {
       resultsSection.classList.add("hidden");
@@ -1369,15 +1053,12 @@
       try {
         const q = query(collection(db, "staff"), where("searchPrefixes", "array-contains", firstToken), limit(100));
         const snap = await getDocs(q);
-        let list = [];
+        const list = [];
         snap.forEach((d) => {
           const data = d.data();
           const raw = data.searchRaw || normalizeArabic(data.fullName || "");
           if (tokens.every((t) => raw.includes(t))) list.push({ id: d.id, ...data });
         });
-        const dep = filterDepartment.value, st = filterStatus.value;
-        if (dep) list = list.filter((x) => x.department === dep);
-        if (st) list = list.filter((x) => x.jobStatus === st);
         currentResults = list;
         renderResults(currentResults);
       } catch (e) {
@@ -1389,11 +1070,9 @@
       initialState.classList.add("hidden");
       if (!list.length) { resultsSection.classList.add("hidden"); noResultsState.classList.remove("hidden"); return; }
       noResultsState.classList.add("hidden"); resultsSection.classList.remove("hidden");
-      const mode = sortBy.value;
-      const sorted = [...list].sort((a, b) => {
-        if (mode === "jobNumber") return String(a.jobNumber || "").localeCompare(String(b.jobNumber || ""), "ar", { numeric: true });
-        return String(a.fullName || "").localeCompare(String(b.fullName || ""), "ar");
-      });
+      const sorted = [...list].sort((a, b) =>
+        String(a.fullName || "").localeCompare(String(b.fullName || ""), "ar")
+      );
       resultsBody.innerHTML = "";
       sorted.forEach((item, idx) => {
         const tr = document.createElement("tr");
@@ -1431,7 +1110,8 @@
       ["مكان العمل", "workplace"],
       ["تاريخ التعيين", "hireDate"],
       ["تاريخ المباشرة", "startDate"],
-      ["الحالة الوظيفية", "jobStatus"],
+      ["نوع التعيين", "jobStatus"],
+      ["الحالة الوظيفية", "employmentStatus"],
       ["الدرجة / المرحلة", "grade"],
       ["رقم الهاتف", "phone"],
       ["هاتف بديل", "phoneAlt"],
@@ -1442,44 +1122,57 @@
       ["التخصص", "specialization"]
     ];
 
+    function buildCardRows(item) {
+      const rows = CARD_FIELDS.map(([label, key, full]) => {
+        const val = item[key];
+        const display = (val !== undefined && val !== null && String(val).trim() !== "") ? String(val) : "—";
+        return { label, display, full: !!full };
+      });
+      const addressStr = buildAddressString(item);
+      rows.push({ label: "مكان السكن الحالي", display: addressStr || "—", full: true });
+      return rows;
+    }
+
+    function buildNotesHtml(item, mode) {
+      const notesList = Array.isArray(item.notesList) ? item.notesList : [];
+      const legacy = item.notes && String(item.notes).trim() !== "" ? item.notes : "";
+      const hasNotes = notesList.length > 0 || legacy;
+      if (!hasNotes) return "";
+      if (mode === "print") {
+        let h = `<div class="notes-section"><h4>الملاحظات</h4>`;
+        if (notesList.length) {
+          notesList.forEach((n) => {
+            h += `<div class="note-item">${n.title ? `<div class="note-title">${escapeHtml(n.title)}</div>` : ""}<div class="note-text">${escapeHtml(n.text || "")}</div></div>`;
+          });
+        } else if (legacy) {
+          h += `<div class="note-item"><div class="note-text">${escapeHtml(legacy)}</div></div>`;
+        }
+        h += `</div>`;
+        return h;
+      }
+      let h = `<div class="notes-display-section"><h4>الملاحظات</h4>`;
+      if (notesList.length) {
+        notesList.forEach((n) => {
+          h += `<div class="note-display-item">${n.title ? `<span class="note-title">${escapeHtml(n.title)}</span>` : ""}<span class="note-text">${escapeHtml(n.text || "")}</span></div>`;
+        });
+      } else if (legacy) {
+        h += `<div class="note-display-item"><span class="note-text">${escapeHtml(legacy)}</span></div>`;
+      }
+      h += `</div>`;
+      return h;
+    }
+
     function openCard(item) {
       currentCardItem = item;
-      const printDate = new Date().toLocaleDateString("ar-IQ");
-      const addressStr = buildAddressString(item);
-      let notesHtml = "";
-      const notesList = Array.isArray(item.notesList) ? item.notesList : [];
-      const hasNotes = notesList.length > 0 || (item.notes && String(item.notes).trim() !== "");
-      if (hasNotes) {
-        notesHtml += `<div class="notes-display-section"><h4>الملاحظات</h4>`;
-        if (notesList.length > 0) {
-          notesList.forEach((n) => {
-            notesHtml += `<div class="note-display-item">${n.title ? `<span class="note-title">${escapeHtml(n.title)}</span>` : ""}<span class="note-text">${escapeHtml(n.text || "")}</span></div>`;
-          });
-        } else if (item.notes) {
-          notesHtml += `<div class="note-display-item"><span class="note-text">${escapeHtml(item.notes)}</span></div>`;
-        }
-        notesHtml += `</div>`;
-      }
-
+      const rows = buildCardRows(item);
+      const notesHtml = buildNotesHtml(item, "screen");
       cardContent.innerHTML = `
-        <div class="print-only">
-          <h2 style="margin:0;">أرشيف بيانات الكادر - بطاقة بيانات الموظف</h2>
-          <p style="margin:4px 0 0;font-size:13px;">تاريخ الطباعة: ${escapeHtml(printDate)}</p>
-        </div>
         <div class="card-title-block">
           <h3>${escapeHtml(item.fullName || "بدون اسم")}</h3>
           <span>${escapeHtml(item.jobTitle || "")} ${item.department ? "- " + escapeHtml(item.department) : ""}</span>
         </div>
         <div class="info-grid">
-          ${CARD_FIELDS.map(([label, key, full]) => {
-            const val = item[key];
-            const display = (val !== undefined && val !== null && String(val).trim() !== "") ? val : "—";
-            return `<div class="info-item ${full ? "full" : ""}"><span class="label">${label}</span><span class="value">${escapeHtml(display)}</span></div>`;
-          }).join("")}
-          <div class="info-item full">
-            <span class="label">مكان السكن الحالي</span>
-            <span class="value">${escapeHtml(addressStr || "—")}</span>
-          </div>
+          ${rows.map((r) => `<div class="info-item ${r.full ? "full" : ""}"><span class="label">${r.label}</span><span class="value">${escapeHtml(r.display)}</span></div>`).join("")}
         </div>
         ${notesHtml}
       `;
@@ -1489,7 +1182,85 @@
 
     closeCardModal.addEventListener("click", () => cardModal.classList.add("hidden"));
     closeCardBtn.addEventListener("click", () => cardModal.classList.add("hidden"));
-    printCardBtn.addEventListener("click", () => window.print());
+
+    function buildPrintHTML(item) {
+      const rows = buildCardRows(item);
+      const notesHtml = buildNotesHtml(item, "print");
+      const printDate = new Date().toLocaleDateString("ar-IQ");
+      return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>بطاقة بيانات الكادر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;}
+    body{font-family:'Cairo',Tahoma,sans-serif;padding:22px;color:#000;background:#fff;margin:0;font-size:14px;}
+    .header{text-align:center;border-bottom:2px solid #0f766e;padding-bottom:10px;margin-bottom:14px;}
+    .header h1{margin:0 0 4px;font-size:19px;color:#0f766e;}
+    .header .meta{font-size:12px;color:#444;}
+    .title{text-align:center;padding:8px 0 12px;margin-bottom:14px;border-bottom:1px dashed #999;}
+    .title h2{margin:0 0 4px;font-size:21px;}
+    .title span{font-size:13px;color:#555;}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+    .item{background:#f7fbfc;border:1px solid #d5dde5;border-radius:10px;padding:8px 12px;}
+    .item.full{grid-column:1/-1;}
+    .label{font-size:11px;color:#555;display:block;margin-bottom:2px;}
+    .value{font-size:14.5px;font-weight:700;word-break:break-word;}
+    .notes-section{margin-top:14px;}
+    .notes-section h4{margin:0 0 8px;font-size:15px;color:#0f766e;}
+    .note-item{background:#f7fbfc;border:1px solid #d5dde5;border-radius:10px;padding:8px 12px;margin-bottom:8px;}
+    .note-title{font-weight:800;color:#0f766e;margin-bottom:4px;}
+    .note-text{white-space:pre-wrap;word-break:break-word;}
+    @media print{body{padding:12px;}@page{margin:12mm;}}
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>أرشيف بيانات الكادر</h1>
+    <div class="meta">بطاقة بيانات الموظف - تاريخ الطباعة: ${escapeHtml(printDate)}</div>
+  </div>
+  <div class="title">
+    <h2>${escapeHtml(item.fullName || "بدون اسم")}</h2>
+    <span>${escapeHtml(item.jobTitle || "")} ${item.department ? "- " + escapeHtml(item.department) : ""}</span>
+  </div>
+  <div class="grid">
+    ${rows.map((r) => `<div class="item ${r.full ? "full" : ""}"><span class="label">${r.label}</span><span class="value">${escapeHtml(r.display)}</span></div>`).join("")}
+  </div>
+  ${notesHtml}
+</body>
+</html>`;
+    }
+
+    function printCurrentCard() {
+      if (!currentCardItem) return showToast("لم يتم تحديد سجل");
+      try {
+        const html = buildPrintHTML(currentCardItem);
+        const iframe = document.createElement('iframe');
+        iframe.setAttribute('aria-hidden', 'true');
+        iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+        document.body.appendChild(iframe);
+        const doc = iframe.contentWindow.document;
+        doc.open();
+        doc.write(html);
+        doc.close();
+        setTimeout(() => {
+          try {
+            iframe.contentWindow.focus();
+            iframe.contentWindow.print();
+          } catch (e) {
+            showToast("تعذر الطباعة: " + (e.message || e));
+          }
+          setTimeout(() => { try { iframe.remove(); } catch {} }, 2500);
+        }, 600);
+      } catch (e) {
+        showToast("تعذر الطباعة: " + (e.message || e));
+      }
+    }
+
+    printCardBtn.addEventListener("click", printCurrentCard);
 
     editFromCardBtn.addEventListener("click", () => {
       if (!isAdmin || !currentCardItem) return;
@@ -1509,10 +1280,7 @@
       const ok = await showConfirm({
         title: "تعديل بيانات موظف",
         message: `هل تريد تعديل بيانات:\n${item.fullName || "بدون اسم"}؟`,
-        okText: "متابعة التعديل",
-        cancelText: "إلغاء",
-        danger: false,
-        icon: "✏️"
+        okText: "متابعة التعديل", cancelText: "إلغاء", danger: false, icon: "✏️"
       });
       if (!ok) return;
       (hideElements || []).forEach((el) => el && el.classList.add("hidden"));
@@ -1523,10 +1291,7 @@
       const ok = await showConfirm({
         title: "تحذير قبل الحذف",
         message: `سيتم حذف سجل:\n${item.fullName || "بدون اسم"}\nنهائياً ولا يمكن التراجع. هل أنت متأكد؟`,
-        okText: "نعم، احذف نهائياً",
-        cancelText: "إلغاء",
-        danger: true,
-        icon: "🗑️"
+        okText: "نعم، احذف نهائياً", cancelText: "إلغاء", danger: true, icon: "🗑️"
       });
       if (!ok) return;
       try {
@@ -1546,35 +1311,24 @@
     // ================= لوحة المدير =================
     function openAdminModal(initialTab = "records") {
       if (!isAdmin) return openAdminOrLogin("records");
-      currentAdminEmail.textContent = currentUser?.email || "";
       adminModal.classList.remove("hidden");
       switchAdminTab(initialTab);
       if (initialTab === "records") { adminRecordsEmpty.classList.remove("hidden"); adminTableWrap.classList.add("hidden"); }
-      if (initialTab === "lists") renderListsToUI();
       if (initialTab === "audit") loadAuditLog();
-      if (initialTab === "admins") loadAdminsList();
     }
-
     closeAdminModal.addEventListener("click", () => adminModal.classList.add("hidden"));
 
     function switchAdminTab(tabName) {
       adminTabs.forEach((t) => t.classList.toggle("active", t.dataset.tab === tabName));
       tabRecords.classList.toggle("hidden", tabName !== "records");
       tabAdd.classList.toggle("hidden", tabName !== "add");
-      tabLists.classList.toggle("hidden", tabName !== "lists");
       tabAudit.classList.toggle("hidden", tabName !== "audit");
-      tabAdmins.classList.toggle("hidden", tabName !== "admins");
       if (tabName === "audit") loadAuditLog();
-      if (tabName === "admins") loadAdminsList();
-      if (tabName === "lists") renderListsToUI();
     }
-
     adminTabs.forEach((btn) => btn.addEventListener("click", () => switchAdminTab(btn.dataset.tab)));
 
     navAddStaff.addEventListener("click", () => { closeAllMenus(); if (!isAdmin) return openAdminOrLogin("records"); openAdminModal("add"); resetStaffForm(); });
-    navManageLists.addEventListener("click", () => { closeAllMenus(); if (!isAdmin) return openAdminOrLogin("records"); openAdminModal("lists"); });
     navAudit.addEventListener("click", () => { closeAllMenus(); if (!isAdmin) return openAdminOrLogin("records"); openAdminModal("audit"); });
-    navAdmins.addEventListener("click", () => { closeAllMenus(); if (!isAdmin) return openAdminOrLogin("records"); openAdminModal("admins"); });
 
     function renderAdminRecords(list) {
       if (!list.length) {
@@ -1595,7 +1349,7 @@
           <td>
             <button class="btn-view">عرض</button>
             <button class="btn-edit-sm">تعديل</button>
-            <button class="btn-danger btn-view" style="background:linear-gradient(135deg,#dc2626,#b91c1c);">حذف</button>
+            <button class="btn-danger btn-view" style="background:var(--danger);">حذف</button>
           </td>
         `;
         const buttons = tr.querySelectorAll("button");
@@ -1643,7 +1397,6 @@
       clearNotesEditors();
       saveStaffBtn.textContent = "💾 حفظ البيانات";
     }
-
     resetFormBtn.addEventListener("click", resetStaffForm);
 
     function openEditStaff(item) {
@@ -1666,6 +1419,7 @@
       $("f_hireDate").value = item.hireDate || "";
       $("f_startDate").value = item.startDate || "";
       $("f_jobStatus").value = item.jobStatus || "";
+      $("f_employmentStatus").value = item.employmentStatus || "";
       $("f_grade").value = item.grade || "";
       $("f_addrGeneral").value = item.addressGeneral || "";
       $("f_addrMahalla").value = item.addrMahalla || "";
@@ -1698,9 +1452,9 @@
         motherName: $("f_motherName").value.trim(),
         birthDate: $("f_birthDate").value.trim(),
         nationalId: $("f_nationalId").value.trim(),
-        gender: $("f_gender").value,
+        gender: $("f_gender").value.trim(),
         birthPlace: $("f_birthPlace").value.trim(),
-        maritalStatus: $("f_maritalStatus").value,
+        maritalStatus: $("f_maritalStatus").value.trim(),
         childrenCount: $("f_childrenCount").value !== "" ? Number($("f_childrenCount").value) : "",
         wifeName: $("f_wifeName").value.trim(),
         jobNumber: $("f_jobNumber").value.trim(),
@@ -1710,6 +1464,7 @@
         hireDate: $("f_hireDate").value.trim(),
         startDate: $("f_startDate").value.trim(),
         jobStatus: $("f_jobStatus").value.trim(),
+        employmentStatus: $("f_employmentStatus").value.trim(),
         grade: $("f_grade").value.trim(),
         addressGeneral: $("f_addrGeneral").value.trim(),
         addrMahalla: $("f_addrMahalla").value.trim(),
@@ -1752,25 +1507,6 @@
       } finally { saveStaffBtn.disabled = false; }
     });
 
-    saveListsBtn.addEventListener("click", async () => {
-      if (!isAdmin) return;
-      const splitLines = (txt) => txt.split("\n").map((s) => s.trim()).filter(Boolean);
-      const newLists = {
-        departments: splitLines(listDepartments.value),
-        jobStatuses: splitLines(listJobStatuses.value),
-        jobTitles: splitLines(listJobTitles.value)
-      };
-      saveListsBtn.disabled = true;
-      try {
-        await setDoc(doc(db, "settings", "lists"), newLists, { merge: true });
-        listsCache = newLists;
-        renderListsToUI();
-        await addAudit("edit", "settings/lists", "القوائم", "تحديث القوائم المنسدلة");
-        showToast("تم حفظ القوائم ✅");
-      } catch (e) { showToast("تعذر حفظ القوائم ❌"); }
-      finally { saveListsBtn.disabled = false; }
-    });
-
     async function addAudit(action, staffId, staffName, details) {
       try {
         await addDoc(collection(db, "auditLog"), { action, staffId, staffName, details, by: currentUser?.email || "", at: serverTimestamp() });
@@ -1795,32 +1531,6 @@
         });
       } catch (e) { auditListContainer.innerHTML = `<p style="color:var(--danger);">تعذر تحميل السجل.</p>`; }
     }
-
-    async function loadAdminsList() {
-      adminsListContainer.innerHTML = `<p style="color:var(--muted);">جاري تحميل المدراء...</p>`;
-      try {
-        const snap = await getDocs(collection(db, "admins"));
-        adminsListContainer.innerHTML = "";
-        snap.forEach((d) => {
-          const div = document.createElement("div");
-          div.className = "audit-item";
-          div.innerHTML = `<strong>👤 ${escapeHtml(d.id)}</strong>`;
-          adminsListContainer.appendChild(div);
-        });
-      } catch (e) { adminsListContainer.innerHTML = `<p style="color:var(--danger);">تعذر تحميل المدراء.</p>`; }
-    }
-
-    addAdminBtn.addEventListener("click", async () => {
-      if (!isAdmin) return;
-      const email = newAdminEmailInput.value.trim().toLowerCase();
-      if (!email || !email.includes("@")) return showToast("أدخل إيميل صحيح");
-      try {
-        await setDoc(doc(db, "admins", email), { addedAt: serverTimestamp() });
-        newAdminEmailInput.value = "";
-        showToast("تمت إضافة المدير ✅");
-        loadAdminsList();
-      } catch (e) { showToast("تعذر إضافة المدير ❌"); }
-    });
 
     initDarkMode();
     updateOnlineStatus();
