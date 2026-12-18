@@ -185,6 +185,15 @@
     .info-item .value { font-size: 16px; font-weight: 700; word-break: break-word; }
     .info-item.full { grid-column: 1 / -1; }
 
+    .notes-display-section { margin-top: 14px; }
+    .notes-display-section h4 { margin: 0 0 8px; color: var(--primary); font-size: 16px; }
+    .note-display-item {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 12px; margin-bottom: 8px;
+    }
+    .note-display-item .note-title { font-weight: 800; color: var(--primary); margin-bottom: 4px; display: block; }
+    .note-display-item .note-text { white-space: pre-wrap; word-break: break-word; }
+
     .form-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
     .form-section { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
     .form-section h3 { margin: 0 0 10px; font-size: 16px; color: var(--primary); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
@@ -197,6 +206,46 @@
       background: var(--card); color: var(--text); font-family: inherit; font-size: 16px; width: 100%;
     }
     .field-group textarea { min-height: 80px; resize: vertical; }
+
+    /* سكن: محلة زقاق دار بسطر واحد */
+    .address-box {
+      grid-column: 1 / -1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .address-box-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; display: block; }
+    .address-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .address-row-3 .sub-field { display: flex; flex-direction: column; gap: 3px; }
+    .address-row-3 .sub-field label { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .address-row-3 .sub-field input { padding: 9px 8px; font-size: 15px; }
+
+    /* الملاحظات المتعددة */
+    .add-note-btn {
+      background: #0369a1; color: #fff; border: none; padding: 10px 16px;
+      border-radius: 10px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .notes-container { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .note-editor-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px; position: relative;
+    }
+    .note-editor-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+    }
+    .note-editor-header span { font-size: 13px; font-weight: 700; color: var(--primary); }
+    .remove-note-btn {
+      background: var(--danger); color: #fff; border: none;
+      padding: 5px 10px; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .note-editor-card .field-group { margin-bottom: 6px; }
+    .note-editor-card .field-group:last-child { margin-bottom: 0; }
 
     .admin-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; background: var(--bg); border-bottom: 1px solid var(--border); }
     .admin-tab { padding: 9px 13px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
@@ -240,7 +289,7 @@
       .modal-card { max-width: 100% !important; max-height: none !important; box-shadow: none !important; border-radius: 0 !important; background: #fff !important; color: #000 !important; overflow: visible !important; }
       .no-print { display: none !important; }
       .print-only { display: block !important; text-align: center; margin-bottom: 10px; border-bottom: 2px solid #000; padding-bottom: 8px; }
-      .info-item { border: 1px solid #666 !important; background: #fff !important; color: #000 !important; }
+      .info-item, .note-display-item { border: 1px solid #666 !important; background: #fff !important; color: #000 !important; }
       .info-item .label { color: #333 !important; }
     }
   </style>
@@ -429,12 +478,21 @@
         <form id="staffForm" class="form-body" style="padding:0;">
           <input type="hidden" id="editStaffId" />
 
+          <!-- 1) البيانات الشخصية -->
           <div class="form-section">
             <h3>1) البيانات الشخصية</h3>
             <div class="form-grid">
               <div class="field-group full">
                 <label>الاسم الرباعي واللقب</label>
                 <input type="text" id="f_fullName" placeholder="مثال: محمد علي حسين العبيدي" />
+              </div>
+              <div class="field-group">
+                <label>اسم الأم الثلاثي</label>
+                <input type="text" id="f_motherName" />
+              </div>
+              <div class="field-group">
+                <label>تاريخ التولد</label>
+                <input type="date" id="f_birthDate" />
               </div>
               <div class="field-group">
                 <label>رقم الهوية / البطاقة</label>
@@ -447,10 +505,6 @@
                   <option value="ذكر">ذكر</option>
                   <option value="أنثى">أنثى</option>
                 </select>
-              </div>
-              <div class="field-group">
-                <label>تاريخ الميلاد</label>
-                <input type="date" id="f_birthDate" />
               </div>
               <div class="field-group">
                 <label>مكان الميلاد / المحافظة</label>
@@ -474,13 +528,10 @@
                 <label>اسم الزوجة</label>
                 <input type="text" id="f_wifeName" />
               </div>
-              <div class="field-group">
-                <label>اسم الأم الثلاثي</label>
-                <input type="text" id="f_motherName" />
-              </div>
             </div>
           </div>
 
+          <!-- 2) البيانات الوظيفية -->
           <div class="form-section">
             <h3>2) البيانات الوظيفية</h3>
             <div class="form-grid">
@@ -522,9 +573,27 @@
             </div>
           </div>
 
+          <!-- 3) بيانات التواصل -->
           <div class="form-section">
             <h3>3) بيانات التواصل</h3>
             <div class="form-grid">
+              <div class="address-box">
+                <span class="address-box-title">مكان السكن الحالي</span>
+                <div class="address-row-3">
+                  <div class="sub-field">
+                    <label>محلة</label>
+                    <input type="text" id="f_addrMahalla" />
+                  </div>
+                  <div class="sub-field">
+                    <label>زقاق</label>
+                    <input type="text" id="f_addrZaqaq" />
+                  </div>
+                  <div class="sub-field">
+                    <label>دار</label>
+                    <input type="text" id="f_addrDar" />
+                  </div>
+                </div>
+              </div>
               <div class="field-group">
                 <label>رقم الهاتف</label>
                 <input type="tel" id="f_phone" />
@@ -537,40 +606,37 @@
                 <label>البريد الإلكتروني</label>
                 <input type="text" id="f_email" />
               </div>
-              <div class="field-group full">
-                <label>العنوان السكني</label>
-                <input type="text" id="f_address" />
-              </div>
             </div>
           </div>
 
+          <!-- 4) التحصيل الدراسي -->
           <div class="form-section">
-            <h3>4) المؤهل العلمي</h3>
+            <h3>4) التحصيل الدراسي</h3>
             <div class="form-grid">
               <div class="field-group">
-                <label>المؤهل العلمي</label>
+                <label>التحصيل الدراسي</label>
                 <input type="text" id="f_qualification" />
-              </div>
-              <div class="field-group">
-                <label>التخصص</label>
-                <input type="text" id="f_specialization" />
-              </div>
-              <div class="field-group">
-                <label>سنة التخرج</label>
-                <input type="number" id="f_graduationYear" />
               </div>
               <div class="field-group">
                 <label>الجامعة / المعهد</label>
                 <input type="text" id="f_university" />
               </div>
+              <div class="field-group">
+                <label>سنة التخرج</label>
+                <input type="text" id="f_graduationYear" placeholder="مثال: 2020 / 2021" />
+              </div>
+              <div class="field-group">
+                <label>التخصص</label>
+                <input type="text" id="f_specialization" />
+              </div>
             </div>
           </div>
 
+          <!-- 5) الملاحظات -->
           <div class="form-section">
             <h3>5) الملاحظات</h3>
-            <div class="field-group full">
-              <textarea id="f_notes" placeholder="أي ملاحظات إضافية..."></textarea>
-            </div>
+            <button type="button" class="add-note-btn" id="addNoteBtn">➕ إضافة ملاحظة</button>
+            <div class="notes-container" id="notesContainer"></div>
           </div>
 
           <div style="display:flex;gap:10px;justify-content:flex-end;padding-bottom:10px;">
@@ -741,6 +807,9 @@
     const resetFormBtn = $("resetFormBtn");
     const saveStaffBtn = $("saveStaffBtn");
 
+    const addNoteBtn = $("addNoteBtn");
+    const notesContainer = $("notesContainer");
+
     const listDepartments = $("listDepartments");
     const listJobStatuses = $("listJobStatuses");
     const listJobTitles = $("listJobTitles");
@@ -787,11 +856,25 @@
         .trim();
     }
 
+    function buildAddressString(data) {
+      const parts = [];
+      if (data.addrMahalla) parts.push("محلة: " + data.addrMahalla);
+      if (data.addrZaqaq) parts.push("زقاق: " + data.addrZaqaq);
+      if (data.addrDar) parts.push("دار: " + data.addrDar);
+      return parts.join(" | ");
+    }
+
     function buildSearchData(data) {
+      const notesText = Array.isArray(data.notesList)
+        ? data.notesList.map((n) => `${n.title || ""} ${n.text || ""}`).join(" ")
+        : "";
+
       const combined = normalizeArabic([
-        data.fullName, data.jobNumber, data.nationalId, data.phone, data.phoneAlt,
-        data.jobTitle, data.department, data.workplace, data.jobStatus,
-        data.qualification, data.specialization
+        data.fullName, data.motherName, data.jobNumber, data.nationalId,
+        data.phone, data.phoneAlt, data.jobTitle, data.department,
+        data.workplace, data.jobStatus, data.qualification,
+        data.specialization, data.university, data.addrMahalla,
+        data.addrZaqaq, data.addrDar, notesText
       ].join(" "));
 
       const words = combined.split(/\s+/).filter(Boolean);
@@ -810,6 +893,44 @@
         searchPrefixes: Array.from(prefixes).slice(0, 600)
       };
     }
+
+    // ================= الملاحظات المتعددة =================
+    function addNoteEditor(title = "", text = "") {
+      const card = document.createElement("div");
+      card.className = "note-editor-card";
+      card.innerHTML = `
+        <div class="note-editor-header">
+          <span>ملاحظة</span>
+          <button type="button" class="remove-note-btn">🗑️ حذف</button>
+        </div>
+        <div class="field-group">
+          <label>عنوان الملاحظة</label>
+          <input type="text" class="note-title-input" value="${escapeHtml(title)}" placeholder="عنوان الملاحظة" />
+        </div>
+        <div class="field-group">
+          <label>نص الملاحظة</label>
+          <textarea class="note-text-input" placeholder="اكتب نص الملاحظة...">${escapeHtml(text)}</textarea>
+        </div>
+      `;
+      card.querySelector(".remove-note-btn").addEventListener("click", () => card.remove());
+      notesContainer.appendChild(card);
+    }
+
+    function clearNotesEditors() {
+      notesContainer.innerHTML = "";
+    }
+
+    function collectNotesList() {
+      const list = [];
+      notesContainer.querySelectorAll(".note-editor-card").forEach((card) => {
+        const title = card.querySelector(".note-title-input").value.trim();
+        const text = card.querySelector(".note-text-input").value.trim();
+        if (title || text) list.push({ title, text });
+      });
+      return list;
+    }
+
+    addNoteBtn.addEventListener("click", () => addNoteEditor());
 
     function applyDarkMode(enabled) {
       document.body.classList.toggle("dark", enabled);
@@ -1199,14 +1320,14 @@
 
     const CARD_FIELDS = [
       ["الاسم الرباعي واللقب", "fullName", true],
+      ["اسم الأم الثلاثي", "motherName"],
+      ["تاريخ التولد", "birthDate"],
       ["رقم الهوية / البطاقة", "nationalId"],
       ["الجنس", "gender"],
-      ["تاريخ الميلاد", "birthDate"],
       ["مكان الميلاد / المحافظة", "birthPlace"],
       ["الحالة الزوجية", "maritalStatus"],
       ["عدد الأولاد", "childrenCount"],
       ["اسم الزوجة", "wifeName"],
-      ["اسم الأم الثلاثي", "motherName"],
       ["الرقم الوظيفي", "jobNumber"],
       ["العنوان الوظيفي", "jobTitle"],
       ["القسم / الشعبة", "department"],
@@ -1218,17 +1339,41 @@
       ["رقم الهاتف", "phone"],
       ["هاتف بديل", "phoneAlt"],
       ["البريد الإلكتروني", "email"],
-      ["العنوان السكني", "address"],
-      ["المؤهل العلمي", "qualification"],
-      ["التخصص", "specialization"],
-      ["سنة التخرج", "graduationYear"],
+      ["التحصيل الدراسي", "qualification"],
       ["الجامعة / المعهد", "university"],
-      ["الملاحظات", "notes", true]
+      ["سنة التخرج", "graduationYear"],
+      ["التخصص", "specialization"]
     ];
 
     function openCard(item) {
       currentCardItem = item;
       const printDate = new Date().toLocaleDateString("ar-IQ");
+      const addressStr = buildAddressString(item);
+
+      let notesHtml = "";
+      const notesList = Array.isArray(item.notesList) ? item.notesList : [];
+      const hasNotes = notesList.length > 0 || (item.notes && String(item.notes).trim() !== "");
+
+      if (hasNotes) {
+        notesHtml += `<div class="notes-display-section"><h4>الملاحظات</h4>`;
+        if (notesList.length > 0) {
+          notesList.forEach((n) => {
+            notesHtml += `
+              <div class="note-display-item">
+                ${n.title ? `<span class="note-title">${escapeHtml(n.title)}</span>` : ""}
+                <span class="note-text">${escapeHtml(n.text || "")}</span>
+              </div>
+            `;
+          });
+        } else if (item.notes) {
+          notesHtml += `
+            <div class="note-display-item">
+              <span class="note-text">${escapeHtml(item.notes)}</span>
+            </div>
+          `;
+        }
+        notesHtml += `</div>`;
+      }
 
       cardContent.innerHTML = `
         <div class="print-only">
@@ -1250,7 +1395,12 @@
               </div>
             `;
           }).join("")}
+          <div class="info-item full">
+            <span class="label">مكان السكن الحالي</span>
+            <span class="value">${escapeHtml(addressStr || "—")}</span>
+          </div>
         </div>
+        ${notesHtml}
       `;
 
       updateAdminUI();
@@ -1429,6 +1579,7 @@
     function resetStaffForm() {
       staffForm.reset();
       editStaffId.value = "";
+      clearNotesEditors();
       saveStaffBtn.textContent = "💾 حفظ البيانات";
     }
 
@@ -1439,14 +1590,14 @@
       resetStaffForm();
       editStaffId.value = item.id;
       $("f_fullName").value = item.fullName || "";
+      $("f_motherName").value = item.motherName || "";
+      $("f_birthDate").value = item.birthDate || "";
       $("f_nationalId").value = item.nationalId || "";
       $("f_gender").value = item.gender || "";
-      $("f_birthDate").value = item.birthDate || "";
       $("f_birthPlace").value = item.birthPlace || "";
       $("f_maritalStatus").value = item.maritalStatus || "";
       $("f_childrenCount").value = item.childrenCount ?? "";
       $("f_wifeName").value = item.wifeName || "";
-      $("f_motherName").value = item.motherName || "";
       $("f_jobNumber").value = item.jobNumber || "";
       $("f_jobTitle").value = item.jobTitle || "";
       $("f_department").value = item.department || "";
@@ -1455,15 +1606,23 @@
       $("f_startDate").value = item.startDate || "";
       $("f_jobStatus").value = item.jobStatus || "";
       $("f_grade").value = item.grade || "";
+      $("f_addrMahalla").value = item.addrMahalla || "";
+      $("f_addrZaqaq").value = item.addrZaqaq || "";
+      $("f_addrDar").value = item.addrDar || "";
       $("f_phone").value = item.phone || "";
       $("f_phoneAlt").value = item.phoneAlt || "";
       $("f_email").value = item.email || "";
-      $("f_address").value = item.address || "";
       $("f_qualification").value = item.qualification || "";
-      $("f_specialization").value = item.specialization || "";
-      $("f_graduationYear").value = item.graduationYear ?? "";
       $("f_university").value = item.university || "";
-      $("f_notes").value = item.notes || "";
+      $("f_graduationYear").value = item.graduationYear ?? "";
+      $("f_specialization").value = item.specialization || "";
+
+      clearNotesEditors();
+      if (Array.isArray(item.notesList) && item.notesList.length > 0) {
+        item.notesList.forEach((n) => addNoteEditor(n.title || "", n.text || ""));
+      } else if (item.notes && String(item.notes).trim() !== "") {
+        addNoteEditor("", item.notes);
+      }
 
       saveStaffBtn.textContent = "💾 تحديث البيانات";
       openAdminModal("add");
@@ -1473,16 +1632,18 @@
       e.preventDefault();
       if (!isAdmin) return showToast("غير مصرح");
 
+      const notesList = collectNotesList();
+
       const data = {
         fullName: $("f_fullName").value.trim(),
+        motherName: $("f_motherName").value.trim(),
+        birthDate: $("f_birthDate").value,
         nationalId: $("f_nationalId").value.trim(),
         gender: $("f_gender").value,
-        birthDate: $("f_birthDate").value,
         birthPlace: $("f_birthPlace").value.trim(),
         maritalStatus: $("f_maritalStatus").value,
         childrenCount: $("f_childrenCount").value !== "" ? Number($("f_childrenCount").value) : "",
         wifeName: $("f_wifeName").value.trim(),
-        motherName: $("f_motherName").value.trim(),
         jobNumber: $("f_jobNumber").value.trim(),
         jobTitle: $("f_jobTitle").value.trim(),
         department: $("f_department").value.trim(),
@@ -1491,15 +1652,17 @@
         startDate: $("f_startDate").value,
         jobStatus: $("f_jobStatus").value.trim(),
         grade: $("f_grade").value.trim(),
+        addrMahalla: $("f_addrMahalla").value.trim(),
+        addrZaqaq: $("f_addrZaqaq").value.trim(),
+        addrDar: $("f_addrDar").value.trim(),
         phone: $("f_phone").value.trim(),
         phoneAlt: $("f_phoneAlt").value.trim(),
         email: $("f_email").value.trim(),
-        address: $("f_address").value.trim(),
         qualification: $("f_qualification").value.trim(),
-        specialization: $("f_specialization").value.trim(),
-        graduationYear: $("f_graduationYear").value !== "" ? Number($("f_graduationYear").value) : "",
         university: $("f_university").value.trim(),
-        notes: $("f_notes").value.trim()
+        graduationYear: $("f_graduationYear").value.trim(),
+        specialization: $("f_specialization").value.trim(),
+        notesList
       };
 
       const searchData = buildSearchData(data);
