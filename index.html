@@ -8,39 +8,26 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>أرشيف بيانات الكادر</title>
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230f766e'/%3E%3Cstop offset='1' stop-color='%2314b8a6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='96' y='128' width='320' height='256' rx='32' fill='%23fff'/%3E%3Ccircle cx='196' cy='228' r='46' fill='%230f766e'/%3E%3Cpath d='M120 336C120 286 150 260 196 260C242 260 272 286 272 336Z' fill='%230f766e'/%3E%3Crect x='298' y='196' width='96' height='18' rx='9' fill='%230f766e'/%3E%3Crect x='298' y='232' width='76' height='14' rx='7' fill='%230f766e' opacity='.7'/%3E%3Crect x='298' y='262' width='88' height='14' rx='7' fill='%230f766e' opacity='.55'/%3E%3Crect x='298' y='292' width='64' height='14' rx='7' fill='%230f766e' opacity='.4'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --card-soft: #f8fafc;
-      --text: #0f172a;
-      --muted: #64748b;
-      --primary: #0f766e;
-      --primary-2: #0d9488;
-      --accent: #0369a1;
-      --border: #e2e8f0;
-      --danger: #dc2626;
-      --success: #16a34a;
+      --bg: #f4f6f9; --card: #ffffff; --card-soft: #f8fafc;
+      --text: #0f172a; --muted: #64748b;
+      --primary: #0f766e; --primary-2: #0d9488; --accent: #0369a1;
+      --border: #e2e8f0; --danger: #dc2626; --success: #16a34a;
       --shadow-sm: 0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
       --shadow-md: 0 6px 18px rgba(15,23,42,0.08);
       --shadow-lg: 0 24px 60px rgba(15,23,42,0.18);
     }
     body.dark {
-      --bg: #0a1220;
-      --card: #121c30;
-      --card-soft: #0f1828;
-      --text: #e6edf5;
-      --muted: #8b9bb1;
-      --primary: #2dd4bf;
-      --primary-2: #14b8a6;
-      --accent: #38bdf8;
-      --border: #1f2b40;
-      --danger: #f87171;
-      --success: #4ade80;
+      --bg: #0a1220; --card: #121c30; --card-soft: #0f1828;
+      --text: #e6edf5; --muted: #8b9bb1;
+      --primary: #2dd4bf; --primary-2: #14b8a6; --accent: #38bdf8;
+      --border: #1f2b40; --danger: #f87171; --success: #4ade80;
       --shadow-sm: 0 1px 3px rgba(0,0,0,0.35);
       --shadow-md: 0 8px 22px rgba(0,0,0,0.45);
       --shadow-lg: 0 28px 70px rgba(0,0,0,0.6);
@@ -261,11 +248,11 @@
     .confirm-actions { display: flex; gap: 8px; justify-content: center; }
     .confirm-actions .btn { flex: 1; }
 
-    .offline-overlay { position: fixed; inset: 0; background: rgba(5,15,25,0.75); backdrop-filter: blur(6px); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 18px; }
-    .offline-box { background: var(--card); color: var(--text); border-radius: 20px; padding: 28px 22px; text-align: center; max-width: 340px; width: 100%; border: 1px solid var(--border); box-shadow: var(--shadow-lg); }
-    .offline-icon { width: 66px; height: 66px; margin: 0 auto 12px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; background: rgba(220,38,38,0.12); }
-    .offline-box h2 { margin: 0 0 6px; color: var(--danger); font-size: 18px; }
-    .offline-box p { margin: 0 0 18px; color: var(--muted); font-size: 13.5px; }
+    .offline-overlay { position: fixed; inset: 0; background: rgba(5,15,25,0.78); backdrop-filter: blur(6px); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .offline-box { background: var(--card); color: var(--text); border-radius: 22px; padding: 30px 22px; text-align: center; max-width: 340px; width: 100%; border: 1px solid var(--border); box-shadow: var(--shadow-lg); }
+    .offline-icon { width: 74px; height: 74px; margin: 0 auto 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; background: rgba(220,38,38,0.12); }
+    .offline-box h2 { margin: 0 0 8px; color: var(--danger); font-size: 19px; font-weight: 800; }
+    .offline-box p { margin: 0 0 20px; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
 
     .toast {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
@@ -357,14 +344,14 @@
   </main>
 
   <div class="modal-overlay hidden" id="cardModal">
-    <div class="modal-card printable-card" id="printableCard">
+    <div class="modal-card" id="printableCard">
       <div class="modal-header">
         <h2>بطاقة بيانات الكادر</h2>
         <button class="icon-btn" id="closeCardModal">✕</button>
       </div>
       <div class="card-content" id="cardContent"></div>
       <div class="modal-footer">
-        <button class="btn btn-primary" id="printCardBtn">🖨️ طباعة البطاقة</button>
+        <button class="btn btn-primary" id="exportPdfBtn">💾 حفظ كـ PDF</button>
         <button class="btn btn-primary hidden" id="editFromCardBtn" style="background:var(--accent);">✏️ تعديل</button>
         <button class="btn btn-danger hidden" id="deleteFromCardBtn">🗑️ حذف</button>
         <button class="btn btn-secondary" id="closeCardBtn">إغلاق</button>
@@ -626,9 +613,9 @@
   <div class="offline-overlay hidden" id="offlineOverlay">
     <div class="offline-box">
       <div class="offline-icon">📶</div>
-      <h2>لا يوجد إنترنت</h2>
-      <p>تأكد من اتصالك بالإنترنت ثم عاود المحاولة</p>
-      <button class="btn btn-primary" id="retryNetworkBtn">إعادة المحاولة</button>
+      <h2>انقطع الاتصال بالإنترنت</h2>
+      <p>يرجى التحقق من اتصالك بالشبكة، ثم اضغط «إعادة المحاولة».</p>
+      <button class="btn btn-primary" id="retryNetworkBtn">🔄 إعادة المحاولة</button>
     </div>
   </div>
 
@@ -688,7 +675,7 @@
     const navLogout = $("navLogout");
 
     const cardModal = $("cardModal"), cardContent = $("cardContent"), closeCardModal = $("closeCardModal"), closeCardBtn = $("closeCardBtn");
-    const printCardBtn = $("printCardBtn"), editFromCardBtn = $("editFromCardBtn"), deleteFromCardBtn = $("deleteFromCardBtn");
+    const exportPdfBtn = $("exportPdfBtn"), editFromCardBtn = $("editFromCardBtn"), deleteFromCardBtn = $("deleteFromCardBtn");
 
     const loginModal = $("loginModal"), closeLoginModal = $("closeLoginModal"), loginEmail = $("loginEmail"), loginPassword = $("loginPassword");
     const loginError = $("loginError"), loginSubmitBtn = $("loginSubmitBtn");
@@ -831,7 +818,7 @@
     window.addEventListener("offline", updateOnlineStatus);
     retryNetworkBtn.addEventListener("click", () => {
       if (navigator.onLine) { offlineOverlay.classList.add("hidden"); showToast("الاتصال متوفر ✅"); }
-      else showToast("لا يزال الإنترنت غير متوفر ❌");
+      else showToast("لا يزال الاتصال غير متوفر ❌");
     });
 
     function openDrawer() { drawer.classList.add("open"); drawerOverlay.classList.add("open"); }
@@ -1138,18 +1125,22 @@
       const legacy = item.notes && String(item.notes).trim() !== "" ? item.notes : "";
       const hasNotes = notesList.length > 0 || legacy;
       if (!hasNotes) return "";
-      if (mode === "print") {
-        let h = `<div class="notes-section"><h4>الملاحظات</h4>`;
+
+      if (mode === "pdf") {
+        let h = `<div style="margin-top:14px;"><h4 style="margin:0 0 8px;font-size:15px;color:#0f766e;font-weight:800;">الملاحظات</h4>`;
         if (notesList.length) {
           notesList.forEach((n) => {
-            h += `<div class="note-item">${n.title ? `<div class="note-title">${escapeHtml(n.title)}</div>` : ""}<div class="note-text">${escapeHtml(n.text || "")}</div></div>`;
+            h += `<div style="background:#f7fbfc;border:1px solid #d5dde5;border-radius:10px;padding:8px 12px;margin-bottom:8px;">`;
+            if (n.title) h += `<div style="font-weight:800;color:#0f766e;margin-bottom:4px;font-size:13.5px;">${escapeHtml(n.title)}</div>`;
+            h += `<div style="white-space:pre-wrap;word-break:break-word;font-size:13.5px;">${escapeHtml(n.text || "")}</div></div>`;
           });
         } else if (legacy) {
-          h += `<div class="note-item"><div class="note-text">${escapeHtml(legacy)}</div></div>`;
+          h += `<div style="background:#f7fbfc;border:1px solid #d5dde5;border-radius:10px;padding:8px 12px;margin-bottom:8px;"><div style="white-space:pre-wrap;word-break:break-word;font-size:13.5px;">${escapeHtml(legacy)}</div></div>`;
         }
         h += `</div>`;
         return h;
       }
+
       let h = `<div class="notes-display-section"><h4>الملاحظات</h4>`;
       if (notesList.length) {
         notesList.forEach((n) => {
@@ -1183,84 +1174,125 @@
     closeCardModal.addEventListener("click", () => cardModal.classList.add("hidden"));
     closeCardBtn.addEventListener("click", () => cardModal.classList.add("hidden"));
 
-    function buildPrintHTML(item) {
+    // ================= تصدير PDF =================
+    function buildPdfHTML(item) {
       const rows = buildCardRows(item);
-      const notesHtml = buildNotesHtml(item, "print");
+      const notesHtml = buildNotesHtml(item, "pdf");
       const printDate = new Date().toLocaleDateString("ar-IQ");
-      return `<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <title>بطاقة بيانات الكادر</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    *{box-sizing:border-box;}
-    body{font-family:'Cairo',Tahoma,sans-serif;padding:22px;color:#000;background:#fff;margin:0;font-size:14px;}
-    .header{text-align:center;border-bottom:2px solid #0f766e;padding-bottom:10px;margin-bottom:14px;}
-    .header h1{margin:0 0 4px;font-size:19px;color:#0f766e;}
-    .header .meta{font-size:12px;color:#444;}
-    .title{text-align:center;padding:8px 0 12px;margin-bottom:14px;border-bottom:1px dashed #999;}
-    .title h2{margin:0 0 4px;font-size:21px;}
-    .title span{font-size:13px;color:#555;}
-    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
-    .item{background:#f7fbfc;border:1px solid #d5dde5;border-radius:10px;padding:8px 12px;}
-    .item.full{grid-column:1/-1;}
-    .label{font-size:11px;color:#555;display:block;margin-bottom:2px;}
-    .value{font-size:14.5px;font-weight:700;word-break:break-word;}
-    .notes-section{margin-top:14px;}
-    .notes-section h4{margin:0 0 8px;font-size:15px;color:#0f766e;}
-    .note-item{background:#f7fbfc;border:1px solid #d5dde5;border-radius:10px;padding:8px 12px;margin-bottom:8px;}
-    .note-title{font-weight:800;color:#0f766e;margin-bottom:4px;}
-    .note-text{white-space:pre-wrap;word-break:break-word;}
-    @media print{body{padding:12px;}@page{margin:12mm;}}
-  </style>
-</head>
-<body>
-  <div class="header">
-    <h1>أرشيف بيانات الكادر</h1>
-    <div class="meta">بطاقة بيانات الموظف - تاريخ الطباعة: ${escapeHtml(printDate)}</div>
-  </div>
-  <div class="title">
-    <h2>${escapeHtml(item.fullName || "بدون اسم")}</h2>
-    <span>${escapeHtml(item.jobTitle || "")} ${item.department ? "- " + escapeHtml(item.department) : ""}</span>
-  </div>
-  <div class="grid">
-    ${rows.map((r) => `<div class="item ${r.full ? "full" : ""}"><span class="label">${r.label}</span><span class="value">${escapeHtml(r.display)}</span></div>`).join("")}
-  </div>
-  ${notesHtml}
-</body>
-</html>`;
+      return `
+        <div style="font-family:'Cairo',Tahoma,sans-serif;direction:rtl;color:#000;background:#ffffff;padding:14px;">
+          <div style="text-align:center;border-bottom:2px solid #0f766e;padding-bottom:10px;margin-bottom:14px;">
+            <h1 style="margin:0 0 4px;font-size:19px;color:#0f766e;font-weight:800;">أرشيف بيانات الكادر</h1>
+            <div style="font-size:12px;color:#444;">بطاقة بيانات الموظف - تاريخ التصدير: ${escapeHtml(printDate)}</div>
+          </div>
+          <div style="text-align:center;padding:8px 0 12px;margin-bottom:14px;border-bottom:1px dashed #999;">
+            <h2 style="margin:0 0 4px;font-size:21px;font-weight:800;">${escapeHtml(item.fullName || "بدون اسم")}</h2>
+            <span style="font-size:13px;color:#555;">${escapeHtml(item.jobTitle || "")} ${item.department ? "- " + escapeHtml(item.department) : ""}</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            ${rows.map((r) => {
+              const style = `box-sizing:border-box;${r.full ? "flex:1 1 100%;max-width:100%;" : "flex:1 1 calc(50% - 4px);max-width:calc(50% - 4px);min-width:calc(50% - 4px);"}background:#f7fbfc;border:1px solid #d5dde5;border-radius:10px;padding:8px 12px;`;
+              return `<div style="${style}">
+                <div style="font-size:11px;color:#555;margin-bottom:2px;font-weight:700;">${r.label}</div>
+                <div style="font-size:14px;font-weight:800;word-break:break-word;">${escapeHtml(r.display)}</div>
+              </div>`;
+            }).join("")}
+          </div>
+          ${notesHtml}
+        </div>
+      `;
     }
 
-    function printCurrentCard() {
-      if (!currentCardItem) return showToast("لم يتم تحديد سجل");
-      try {
-        const html = buildPrintHTML(currentCardItem);
-        const iframe = document.createElement('iframe');
-        iframe.setAttribute('aria-hidden', 'true');
-        iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
-        document.body.appendChild(iframe);
-        const doc = iframe.contentWindow.document;
-        doc.open();
-        doc.write(html);
-        doc.close();
-        setTimeout(() => {
-          try {
-            iframe.contentWindow.focus();
-            iframe.contentWindow.print();
-          } catch (e) {
-            showToast("تعذر الطباعة: " + (e.message || e));
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function saveOrSharePdf(blob, filename) {
+      const cap = window.Capacitor;
+      const isNative = cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform();
+
+      if (isNative && cap.Plugins) {
+        try {
+          const Filesystem = cap.Plugins.Filesystem;
+          const Share = cap.Plugins.Share;
+          if (Filesystem && Share) {
+            const base64 = await blobToBase64(blob);
+            const dataOnly = String(base64).split(",")[1] || "";
+            const res = await Filesystem.writeFile({
+              path: filename,
+              data: dataOnly,
+              directory: "CACHE",
+              recursive: true
+            });
+            await Share.share({
+              title: "بطاقة بيانات الكادر",
+              dialogTitle: "حفظ أو مشاركة PDF",
+              files: [res.uri]
+            });
+            return;
           }
-          setTimeout(() => { try { iframe.remove(); } catch {} }, 2500);
-        }, 600);
-      } catch (e) {
-        showToast("تعذر الطباعة: " + (e.message || e));
+        } catch (e) {
+          console.warn("Capacitor PDF save failed, fallback to browser:", e);
+        }
+      }
+
+      // Fallback: browser download
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        try { a.remove(); } catch {}
+        URL.revokeObjectURL(url);
+      }, 1500);
+    }
+
+    async function exportCardToPDF() {
+      if (!currentCardItem) return showToast("لم يتم تحديد سجل");
+      if (typeof window.html2pdf !== "function") {
+        return showToast("مكتبة PDF لم تُحمّل بعد، تحقق من الإنترنت وحاول مرة أخرى");
+      }
+
+      const item = currentCardItem;
+      showToast("جاري إنشاء ملف PDF...", 5000);
+
+      const holder = document.createElement("div");
+      holder.style.cssText = "position:absolute;left:-9999px;top:0;width:794px;background:#ffffff;color:#000000;direction:rtl;font-family:'Cairo',Tahoma,sans-serif;";
+      holder.innerHTML = buildPdfHTML(item);
+      document.body.appendChild(holder);
+
+      const safeName = String(item.fullName || "كادر").replace(/[\\/:*?"<>|]/g, "_").trim() || "كادر";
+      const filename = `بطاقة_${safeName}.pdf`;
+
+      const opt = {
+        margin: [6, 6, 6, 6],
+        filename,
+        image: { type: "jpeg", quality: 0.95 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff", windowWidth: 794 },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+      };
+
+      try {
+        const pdfBlob = await window.html2pdf().set(opt).from(holder).outputPdf("blob");
+        await saveOrSharePdf(pdfBlob, filename);
+        showToast("تم إنشاء PDF ✅");
+      } catch (err) {
+        console.error("PDF error:", err);
+        showToast("تعذر إنشاء PDF: " + (err && err.message ? err.message : err), 6000);
+      } finally {
+        holder.remove();
       }
     }
 
-    printCardBtn.addEventListener("click", printCurrentCard);
+    exportPdfBtn.addEventListener("click", exportCardToPDF);
 
     editFromCardBtn.addEventListener("click", () => {
       if (!isAdmin || !currentCardItem) return;
