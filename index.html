@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f766e" />
+  <meta name="theme-color" content="#4f46e5" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>أرشيف بيانات الكادر</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230f766e'/%3E%3Cstop offset='1' stop-color='%2314b8a6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='96' y='128' width='320' height='256' rx='32' fill='%23fff'/%3E%3Ccircle cx='196' cy='228' r='46' fill='%230f766e'/%3E%3Cpath d='M120 336C120 286 150 260 196 260C242 260 272 286 272 336Z' fill='%230f766e'/%3E%3Crect x='298' y='196' width='96' height='18' rx='9' fill='%230f766e'/%3E%3Crect x='298' y='232' width='76' height='14' rx='7' fill='%230f766e' opacity='.7'/%3E%3Crect x='298' y='262' width='88' height='14' rx='7' fill='%230f766e' opacity='.55'/%3E%3Crect x='298' y='292' width='64' height='14' rx='7' fill='%230f766e' opacity='.4'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='.55' stop-color='%236d28d9'/%3E%3Cstop offset='1' stop-color='%239333ea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='116' fill='url(%23g)'/%3E%3Crect x='96' y='122' width='320' height='268' rx='34' fill='%23fff'/%3E%3Ccircle cx='196' cy='230' r='48' fill='%234f46e5'/%3E%3Cpath d='M118 342C118 290 148 264 196 264C244 264 274 290 274 342Z' fill='%234f46e5'/%3E%3Crect x='298' y='196' width='98' height='18' rx='9' fill='%236d28d9'/%3E%3Crect x='298' y='232' width='76' height='14' rx='7' fill='%236d28d9' opacity='.72'/%3E%3Crect x='298' y='262' width='88' height='14' rx='7' fill='%236d28d9' opacity='.56'/%3E%3Crect x='298' y='292' width='64' height='14' rx='7' fill='%236d28d9' opacity='.42'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,48 +16,44 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
-      --bg: #edf2f7;
-      --bg-grad: radial-gradient(circle at top right, rgba(20,184,166,0.18), transparent 42%), radial-gradient(circle at bottom left, rgba(14,165,233,0.14), transparent 40%), #edf2f7;
+      --bg: #f5f3ff;
+      --bg-grad: radial-gradient(900px 500px at 100% -10%, rgba(124,58,237,0.20), transparent 60%), radial-gradient(800px 500px at -10% 20%, rgba(236,72,153,0.13), transparent 55%), #f5f3ff;
       --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --surface-glass: rgba(255,255,255,0.86);
-      --text: #0f172a;
-      --muted: #64748b;
-      --primary: #0f766e;
-      --primary-2: #0d9488;
-      --primary-3: #14b8a6;
-      --accent: #0284c7;
-      --border: rgba(15, 118, 110, 0.14);
-      --border-strong: #cbd5e1;
-      --danger: #dc2626;
-      --success: #16a34a;
-      --shadow-sm: 0 4px 14px -4px rgba(15, 23, 42, 0.08);
-      --shadow-md: 0 12px 32px -10px rgba(15, 23, 42, 0.14);
-      --shadow-lg: 0 28px 70px -18px rgba(15, 23, 42, 0.30);
-      --radius-xl: 26px;
-      --radius-lg: 20px;
-      --radius-md: 15px;
-      --radius-sm: 12px;
+      --surface-2: #f8f6ff;
+      --surface-glass: rgba(255,255,255,0.88);
+      --text: #1e1b4b;
+      --muted: #6b6a8f;
+      --primary: #4f46e5;
+      --primary-2: #7c3aed;
+      --primary-3: #a855f7;
+      --accent: #ec4899;
+      --border: rgba(79,70,229,0.16);
+      --border-strong: #dcd6fb;
+      --danger: #e11d48;
+      --success: #059669;
+      --shadow-sm: 0 4px 14px -4px rgba(79,70,229,0.14);
+      --shadow-md: 0 14px 34px -12px rgba(79,70,229,0.25);
+      --shadow-lg: 0 30px 70px -20px rgba(49,46,129,0.45);
     }
     body.dark {
-      --bg: #070d18;
-      --bg-grad: radial-gradient(circle at top right, rgba(45,212,191,0.14), transparent 40%), radial-gradient(circle at bottom left, rgba(56,189,248,0.10), transparent 40%), #070d18;
-      --surface: #101a2e;
-      --surface-2: #0c1424;
-      --surface-glass: rgba(16,26,46,0.88);
-      --text: #eaf2fb;
-      --muted: #8da2bc;
-      --primary: #2dd4bf;
-      --primary-2: #14b8a6;
-      --primary-3: #5eead4;
-      --accent: #38bdf8;
-      --border: rgba(94, 234, 212, 0.12);
-      --border-strong: #24344d;
-      --danger: #f87171;
-      --success: #4ade80;
-      --shadow-sm: 0 4px 14px -4px rgba(0, 0, 0, 0.5);
-      --shadow-md: 0 14px 36px -10px rgba(0, 0, 0, 0.65);
-      --shadow-lg: 0 30px 80px -18px rgba(0, 0, 0, 0.8);
+      --bg: #0a0718;
+      --bg-grad: radial-gradient(900px 500px at 100% -10%, rgba(167,139,250,0.16), transparent 60%), radial-gradient(800px 500px at -10% 20%, rgba(244,114,182,0.10), transparent 55%), #0a0718;
+      --surface: #14102a;
+      --surface-2: #0f0b22;
+      --surface-glass: rgba(20,16,42,0.9);
+      --text: #f1eeff;
+      --muted: #a5a1c4;
+      --primary: #a78bfa;
+      --primary-2: #8b5cf6;
+      --primary-3: #c4b5fd;
+      --accent: #f472b6;
+      --border: rgba(167,139,250,0.18);
+      --border-strong: #2b2550;
+      --danger: #fb7185;
+      --success: #34d399;
+      --shadow-sm: 0 4px 14px -4px rgba(0,0,0,0.55);
+      --shadow-md: 0 16px 40px -12px rgba(0,0,0,0.7);
+      --shadow-lg: 0 32px 80px -20px rgba(0,0,0,0.85);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -71,30 +67,26 @@
     }
     .hidden { display: none !important; }
 
-    /* ===== شاشة البداية: دائرة تحميل فقط ===== */
+    /* ===== شاشة البداية: دائرة تحميل فقط (مطابقة لـ splash أندرويد) ===== */
     #bootLoader {
       position: fixed; inset: 0; z-index: 9999;
-      background: linear-gradient(135deg, #063c3b 0%, #0f766e 48%, #14b8a6 100%);
+      background: #4f46e5;
       display: flex; align-items: center; justify-content: center;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
     #bootLoader.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
-    .boot-spinner-wrap {
-      position: relative; width: 88px; height: 88px;
-      display: flex; align-items: center; justify-content: center;
-    }
+    .boot-spinner-wrap { position: relative; width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; }
     .boot-ring {
       position: absolute; inset: 0; border-radius: 50%;
-      border: 5px solid rgba(255,255,255,0.18);
+      border: 6px solid rgba(255,255,255,0.22);
       border-top-color: #ffffff;
-      border-right-color: rgba(255,255,255,0.85);
+      border-right-color: #ffffff;
       animation: spin 0.9s linear infinite;
-      box-shadow: 0 0 28px rgba(94,234,212,0.35);
     }
     .boot-core {
-      width: 34px; height: 34px; border-radius: 50%;
-      background: rgba(255,255,255,0.16);
-      border: 2px solid rgba(255,255,255,0.45);
+      width: 26px; height: 26px; border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      border: 2px solid rgba(255,255,255,0.35);
       animation: pulseCore 1.4s ease-in-out infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -104,27 +96,25 @@
     .topbar {
       position: sticky; top: 0; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: linear-gradient(135deg, rgba(15,118,110,0.96), rgba(13,148,136,0.96) 55%, rgba(20,184,166,0.96));
-      backdrop-filter: blur(14px);
-      color: #fff; padding: 11px 14px;
-      border-bottom: 1px solid rgba(255,255,255,0.16);
-      box-shadow: 0 8px 24px -10px rgba(15, 118, 110, 0.55);
+      background: linear-gradient(135deg, #4338ca 0%, #6d28d9 55%, #9333ea 100%);
+      color: #fff; padding: 12px 14px;
+      border-radius: 0 0 24px 24px;
+      box-shadow: 0 12px 30px -12px rgba(79,70,229,0.65);
+      border-bottom: 1px solid rgba(255,255,255,0.14);
     }
     .topbar-right, .topbar-left { display: flex; align-items: center; gap: 8px; }
     .brand-wrap { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .brand-logo {
-      width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0;
-      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28);
+      width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
       display: flex; align-items: center; justify-content: center;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
     }
-    .app-title { font-size: 16px; font-weight: 800; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.1px; }
+    .app-title { font-size: 15.5px; font-weight: 800; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .counter-badge {
       background: rgba(255,255,255,0.16);
       border: 1px solid rgba(255,255,255,0.30);
-      backdrop-filter: blur(8px);
       color: #fff; font-weight: 800; padding: 5px 13px; border-radius: 999px;
-      font-size: 13.5px; min-width: 44px; text-align: center; cursor: pointer; user-select: none;
+      font-size: 13.5px; min-width: 48px; text-align: center; cursor: pointer; user-select: none;
       display: inline-flex; align-items: center; gap: 5px;
       transition: transform 0.15s, background 0.15s;
     }
@@ -139,7 +129,7 @@
 
     /* ===== القائمة الجانبية ===== */
     .drawer-overlay {
-      position: fixed; inset: 0; background: rgba(3, 10, 20, 0.55);
+      position: fixed; inset: 0; background: rgba(10, 6, 24, 0.55);
       backdrop-filter: blur(5px); z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.22s;
     }
     .drawer-overlay.open { opacity: 1; pointer-events: auto; }
@@ -154,20 +144,20 @@
     .drawer-header {
       display: flex; justify-content: space-between; align-items: center;
       padding: 18px 16px;
-      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
-      color: #fff; font-weight: 800; font-size: 16px;
+      background: linear-gradient(135deg, #4338ca 0%, #6d28d9 55%, #9333ea 100%);
+      color: #fff; font-weight: 800; font-size: 15.5px;
     }
     .drawer-nav { padding: 14px; display: flex; flex-direction: column; gap: 9px; overflow-y: auto; }
     .drawer-item {
       background: var(--surface-2); border: 1px solid var(--border);
       color: var(--text); padding: 12px 14px; border-radius: 14px; text-align: right;
-      font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+      font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
       display: flex; align-items: center; gap: 9px; transition: 0.16s;
     }
     .drawer-item:active { transform: scale(0.98); }
     .drawer-item.active {
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #fff; border-color: transparent; box-shadow: 0 8px 20px -6px rgba(15,118,110,0.5);
+      color: #fff; border-color: transparent; box-shadow: 0 8px 20px -6px rgba(79,70,229,0.5);
     }
     .drawer-sep { border: none; border-top: 1px dashed var(--border-strong); margin: 4px 0; opacity: 0.6; }
     .drawer-info {
@@ -176,30 +166,27 @@
     }
 
     /* ===== الحاوية ===== */
-    .container { max-width: 1050px; margin: 0 auto; padding: 14px 12px 52px; }
+    .container { max-width: 1050px; margin: 0 auto; padding: 16px 12px 52px; }
 
     /* ===== البحث ===== */
     .search-section {
       background: var(--surface-glass); backdrop-filter: blur(14px);
-      border: 1px solid var(--border); border-radius: var(--radius-xl);
+      border: 1px solid var(--border); border-radius: 24px;
       padding: 13px; box-shadow: var(--shadow-md); margin-bottom: 16px;
     }
     .search-box { position: relative; display: flex; align-items: center; }
-    .search-icon {
-      position: absolute; right: 15px; width: 19px; height: 19px; color: var(--primary);
-      pointer-events: none; opacity: 0.85;
-    }
+    .search-icon { position: absolute; right: 15px; width: 19px; height: 19px; color: var(--primary); pointer-events: none; opacity: 0.9; }
     .search-box input {
       width: 100%; padding: 14px 44px 14px 44px;
-      border: 1.6px solid var(--border); border-radius: 16px;
-      font-family: inherit; font-size: 15.5px; font-weight: 600;
+      border: 1.6px solid var(--border); border-radius: 17px;
+      font-family: inherit; font-size: 15px; font-weight: 600;
       background: var(--surface-2); color: var(--text); outline: none;
       transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
     }
     .search-box input::placeholder { color: var(--muted); font-weight: 500; }
     .search-box input:focus {
       border-color: var(--primary); background: var(--surface);
-      box-shadow: 0 0 0 4px rgba(15,118,110,0.13);
+      box-shadow: 0 0 0 4px rgba(79,70,229,0.14);
     }
     .clear-btn {
       position: absolute; left: 10px; background: var(--surface);
@@ -211,13 +198,13 @@
     /* ===== الحالات الفارغة ===== */
     .empty-state {
       background: var(--surface); border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-xl); padding: 36px 18px; text-align: center;
+      border-radius: 24px; padding: 36px 18px; text-align: center;
       box-shadow: var(--shadow-sm); color: var(--muted);
     }
     .empty-icon {
-      width: 70px; height: 70px; margin: 0 auto 12px; border-radius: 24px;
+      width: 72px; height: 72px; margin: 0 auto 12px; border-radius: 24px;
       display: flex; align-items: center; justify-content: center; font-size: 32px;
-      background: linear-gradient(135deg, rgba(15,118,110,0.12), rgba(20,184,166,0.12));
+      background: linear-gradient(135deg, rgba(79,70,229,0.14), rgba(236,72,153,0.12));
       border: 1px solid var(--border);
     }
     .empty-state h2 { margin: 0 0 6px; color: var(--text); font-size: 17.5px; font-weight: 800; }
@@ -226,68 +213,49 @@
     /* ===== الجدول ===== */
     .results-section {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius-xl); box-shadow: var(--shadow-md); overflow: hidden;
+      border-radius: 24px; box-shadow: var(--shadow-md); overflow: hidden;
     }
-    .results-header {
-      padding: 10px 16px; background: var(--surface-2);
-      border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--muted); font-weight: 700;
-    }
+    .results-header { padding: 10px 16px; background: var(--surface-2); border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--muted); font-weight: 700; }
     .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .data-table { width: 100%; border-collapse: collapse; min-width: 780px; }
-    .data-table th, .data-table td {
-      padding: 11px 12px; border-bottom: 1px solid var(--border);
-      text-align: right; white-space: nowrap; font-size: 13.5px;
-    }
-    .data-table th {
-      background: var(--surface-2); color: var(--muted); font-weight: 800;
-      font-size: 12.5px; border-bottom: 1.5px solid var(--border);
-    }
-    .data-table tbody tr:hover { background: rgba(15,118,110,0.035); }
+    .data-table th, .data-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; font-size: 13.5px; }
+    .data-table th { background: var(--surface-2); color: var(--muted); font-weight: 800; font-size: 12.5px; border-bottom: 1.5px solid var(--border); }
+    .data-table tbody tr:hover { background: rgba(79,70,229,0.04); }
     .cell-name { font-weight: 800; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .btn-view, .btn-edit-sm {
       background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; border: none;
       padding: 7px 12px; border-radius: 10px; font-family: inherit;
       font-size: 12.5px; font-weight: 700; cursor: pointer; margin-left: 4px;
-      box-shadow: 0 6px 14px -4px rgba(15,118,110,0.4);
+      box-shadow: 0 6px 14px -4px rgba(79,70,229,0.45);
     }
-    .btn-edit-sm {
-      background: linear-gradient(135deg, #0369a1, #0284c7);
-      box-shadow: 0 6px 14px -4px rgba(2,132,199,0.4);
-    }
+    .btn-edit-sm { background: linear-gradient(135deg, #0ea5e9, #0284c7); box-shadow: 0 6px 14px -4px rgba(2,132,199,0.45); }
 
     /* ===== النوافذ ===== */
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(3, 10, 20, 0.62);
+      position: fixed; inset: 0; background: rgba(10, 6, 24, 0.62);
       backdrop-filter: blur(6px); z-index: 80;
       display: flex; align-items: flex-end; justify-content: center; padding: 0;
     }
-    @media (min-width: 600px) {
-      .modal-overlay { align-items: center; padding: 14px; }
-    }
+    @media (min-width: 600px) { .modal-overlay { align-items: center; padding: 14px; } }
     .modal-card {
       background: var(--surface); color: var(--text); width: 100%;
       max-width: 720px; max-height: 93vh; overflow-y: auto;
       border: 1px solid var(--border); box-shadow: var(--shadow-lg);
-      border-radius: 26px 26px 0 0;
+      border-radius: 28px 28px 0 0;
       display: flex; flex-direction: column;
       animation: slideUp 0.24s cubic-bezier(.22,1,.36,1);
     }
-    @media (min-width: 600px) {
-      .modal-card { border-radius: 26px; }
-    }
-    @keyframes slideUp {
-      from { transform: translateY(24px); opacity: 0.4; }
-      to { transform: translateY(0); opacity: 1; }
-    }
+    @media (min-width: 600px) { .modal-card { border-radius: 28px; } }
+    @keyframes slideUp { from { transform: translateY(24px); opacity: 0.4; } to { transform: translateY(0); opacity: 1; } }
     .small-card { max-width: 410px; }
     .wide-card { max-width: 880px; }
     .modal-header {
       display: flex; justify-content: space-between; align-items: center;
       padding: 15px 18px;
-      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+      background: linear-gradient(135deg, #4338ca 0%, #6d28d9 55%, #9333ea 100%);
       color: #fff; position: sticky; top: 0; z-index: 5;
     }
-    .modal-header h2 { margin: 0; font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .modal-header h2 { margin: 0; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
     .modal-header .icon-btn { background: rgba(255,255,255,0.2); border: none; width: 34px; height: 34px; font-size: 15px; border-radius: 10px; }
     .modal-footer {
       display: flex; flex-wrap: wrap; gap: 8px; padding: 13px 16px;
@@ -303,42 +271,32 @@
       transition: transform 0.14s, box-shadow 0.16s;
     }
     .btn:active { transform: scale(0.97); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff;
-      box-shadow: 0 8px 20px -6px rgba(15,118,110,0.5);
-    }
+    .btn-primary { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; box-shadow: 0 8px 20px -6px rgba(79,70,229,0.55); }
     .btn-secondary { background: var(--surface-2); border: 1.4px solid var(--border-strong); color: var(--text); }
-    .btn-danger {
-      background: linear-gradient(135deg, #dc2626, #b91c1c); color: #fff;
-      box-shadow: 0 8px 20px -6px rgba(220,38,38,0.45);
-    }
+    .btn-danger { background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; box-shadow: 0 8px 20px -6px rgba(225,29,72,0.5); }
     .full-width { width: 100%; margin-top: 10px; }
 
     /* ===== بطاقة الموظف ===== */
     .card-content { padding: 18px 16px; }
     .profile-hero {
       display: flex; align-items: center; gap: 14px;
-      background: linear-gradient(135deg, rgba(15,118,110,0.10), rgba(20,184,166,0.10));
-      border: 1px solid var(--border); border-radius: 20px; padding: 14px;
-      margin-bottom: 16px;
+      background: linear-gradient(135deg, rgba(79,70,229,0.12), rgba(236,72,153,0.10));
+      border: 1px solid var(--border); border-radius: 20px; padding: 14px; margin-bottom: 16px;
     }
     .avatar-circle {
       width: 58px; height: 58px; border-radius: 50%; flex-shrink: 0;
-      background: linear-gradient(135deg, #0f766e, #14b8a6); color: #fff;
+      background: linear-gradient(135deg, #6366f1, #ec4899); color: #fff;
       display: flex; align-items: center; justify-content: center;
       font-size: 22px; font-weight: 800;
-      box-shadow: 0 10px 22px -8px rgba(15,118,110,0.6);
+      box-shadow: 0 10px 22px -8px rgba(99,102,241,0.7);
       border: 2px solid rgba(255,255,255,0.6);
     }
     .profile-info { min-width: 0; }
-    .profile-info h3 { margin: 0; font-size: 18px; font-weight: 800; color: var(--text); word-break: break-word; }
+    .profile-info h3 { margin: 0; font-size: 17.5px; font-weight: 800; color: var(--text); word-break: break-word; }
     .profile-info span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; font-weight: 600; }
 
     .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px,100%), 1fr)); gap: 8px; }
-    .info-item {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 14px; padding: 9px 12px;
-    }
+    .info-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 9px 12px; }
     .info-item .label { font-size: 11px; color: var(--muted); display: block; margin-bottom: 2px; font-weight: 700; }
     .info-item .value { font-size: 13.5px; font-weight: 800; word-break: break-word; color: var(--text); }
     .info-item.full { grid-column: 1 / -1; }
@@ -355,10 +313,7 @@
 
     /* ===== النموذج ===== */
     .form-body { padding: 15px; display: flex; flex-direction: column; gap: 14px; }
-    .form-section {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: var(--radius-lg); padding: 14px; overflow: hidden;
-    }
+    .form-section { background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px; padding: 14px; overflow: hidden; }
     .form-section h3 {
       margin: 0 0 11px; font-size: 14px; color: var(--primary); font-weight: 800;
       padding-bottom: 9px; border-bottom: 1px dashed var(--border-strong);
@@ -366,7 +321,7 @@
     }
     .step-badge {
       width: 24px; height: 24px; border-radius: 8px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff;
+      background: linear-gradient(135deg, #4f46e5, #ec4899); color: #fff;
       display: inline-flex; align-items: center; justify-content: center;
       font-size: 12px; font-weight: 800; flex-shrink: 0;
     }
@@ -381,7 +336,7 @@
       transition: border-color 0.15s, box-shadow 0.15s;
     }
     .field-group input:focus, .field-group textarea:focus, .address-general input:focus, .login-body input:focus, .search-inline:focus {
-      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,118,110,0.13);
+      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,0.14);
     }
     .field-group textarea { min-height: 76px; resize: vertical; }
 
@@ -406,17 +361,17 @@
 
     /* ===== الملاحظات ===== */
     .add-note-btn {
-      background: linear-gradient(135deg, #0369a1, #0284c7); color: #fff; border: none;
+      background: linear-gradient(135deg, #0ea5e9, #4f46e5); color: #fff; border: none;
       padding: 10px 15px; border-radius: 12px; font-family: inherit; font-size: 13px;
       font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-      box-shadow: 0 8px 18px -6px rgba(2,132,199,0.5);
+      box-shadow: 0 8px 18px -6px rgba(79,70,229,0.5);
     }
     .notes-container { display: flex; flex-direction: column; gap: 9px; margin-top: 11px; }
     .note-editor-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 11px; }
     .note-editor-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .note-editor-header span { font-size: 12px; font-weight: 800; color: var(--primary); }
     .remove-note-btn {
-      background: rgba(220,38,38,0.12); color: var(--danger); border: 1px solid rgba(220,38,38,0.25);
+      background: rgba(225,29,72,0.12); color: var(--danger); border: 1px solid rgba(225,29,72,0.25);
       padding: 5px 10px; border-radius: 9px; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
     }
     .note-editor-card .field-group { margin-bottom: 7px; }
@@ -426,7 +381,7 @@
     .admin-tabs {
       display: flex; flex-wrap: wrap; gap: 7px; padding: 11px 13px;
       background: var(--surface-2); border-bottom: 1px solid var(--border);
-      position: sticky; top: 54px; z-index: 4;
+      position: sticky; top: 56px; z-index: 4;
     }
     .admin-tab {
       padding: 8px 15px; border-radius: 999px; border: 1.4px solid var(--border-strong);
@@ -434,8 +389,8 @@
       font-size: 12.5px; font-weight: 800; cursor: pointer; transition: 0.16s;
     }
     .admin-tab.active {
-      background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff;
-      border-color: transparent; box-shadow: 0 6px 16px -4px rgba(15,118,110,0.5);
+      background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff;
+      border-color: transparent; box-shadow: 0 6px 16px -4px rgba(79,70,229,0.5);
     }
     .admin-panel { padding: 14px; }
     .audit-item {
@@ -453,16 +408,15 @@
     /* ===== نافذة التأكيد ===== */
     .confirm-card {
       max-width: 370px; width: calc(100% - 28px); padding: 24px 20px 20px;
-      text-align: center; border-radius: 24px; background: var(--surface);
-      border: 1px solid var(--border); box-shadow: var(--shadow-lg);
-      animation: slideUp 0.2s ease;
+      text-align: center; border-radius: 26px; background: var(--surface);
+      border: 1px solid var(--border); box-shadow: var(--shadow-lg); animation: slideUp 0.2s ease;
     }
     .confirm-icon {
       width: 60px; height: 60px; margin: 0 auto 12px; border-radius: 20px;
       display: flex; align-items: center; justify-content: center; font-size: 28px;
-      background: rgba(15,118,110,0.12); border: 1px solid var(--border);
+      background: rgba(79,70,229,0.12); border: 1px solid var(--border);
     }
-    .confirm-icon.danger { background: rgba(220,38,38,0.12); border-color: rgba(220,38,38,0.25); }
+    .confirm-icon.danger { background: rgba(225,29,72,0.12); border-color: rgba(225,29,72,0.25); }
     .confirm-card h3 { margin: 0 0 6px; font-size: 16.5px; font-weight: 800; }
     .confirm-card p { margin: 0 0 16px; color: var(--muted); font-size: 13px; white-space: pre-line; line-height: 1.65; }
     .confirm-actions { display: flex; gap: 8px; justify-content: center; }
@@ -470,20 +424,19 @@
 
     /* ===== انقطاع الإنترنت ===== */
     .offline-overlay {
-      position: fixed; inset: 0; background: rgba(3, 10, 20, 0.80);
+      position: fixed; inset: 0; background: rgba(10, 6, 24, 0.82);
       backdrop-filter: blur(8px); z-index: 200;
       display: flex; align-items: center; justify-content: center; padding: 18px;
     }
     .offline-box {
-      background: var(--surface); color: var(--text); border-radius: 24px;
+      background: var(--surface); color: var(--text); border-radius: 26px;
       padding: 30px 22px; text-align: center; max-width: 340px; width: 100%;
-      border: 1px solid var(--border); box-shadow: var(--shadow-lg);
-      animation: slideUp 0.22s ease;
+      border: 1px solid var(--border); box-shadow: var(--shadow-lg); animation: slideUp 0.22s ease;
     }
     .offline-icon {
-      width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 24px;
+      width: 74px; height: 74px; margin: 0 auto 14px; border-radius: 24px;
       display: flex; align-items: center; justify-content: center; font-size: 34px;
-      background: rgba(220,38,38,0.12); border: 1px solid rgba(220,38,38,0.25);
+      background: rgba(225,29,72,0.12); border: 1px solid rgba(225,29,72,0.25);
     }
     .offline-box h2 { margin: 0 0 7px; color: var(--danger); font-size: 18px; font-weight: 800; }
     .offline-box p { margin: 0 0 20px; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
@@ -491,7 +444,7 @@
     /* ===== إشعار ===== */
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; padding: 11px 18px; border-radius: 999px;
+      background: #1e1b4b; color: #fff; padding: 11px 18px; border-radius: 999px;
       font-size: 13px; font-weight: 600; z-index: 220; box-shadow: 0 12px 30px rgba(0,0,0,0.45);
       max-width: 92%; text-align: center; direction: rtl; word-break: break-word;
       border: 1px solid rgba(255,255,255,0.12);
@@ -617,8 +570,8 @@
       </div>
       <div class="card-content" id="cardContent"></div>
       <div class="modal-footer">
-        <button class="btn btn-primary" id="exportPdfBtn">💾 حفظ كـ PDF</button>
-        <button class="btn btn-primary hidden" id="editFromCardBtn" style="background:linear-gradient(135deg,#0369a1,#0284c7);">✏️ تعديل</button>
+        <button class="btn btn-primary" id="exportPdfBtn" style="background:linear-gradient(135deg,#7c3aed,#db2777);">💾 حفظ كـ PDF</button>
+        <button class="btn btn-primary hidden" id="editFromCardBtn" style="background:linear-gradient(135deg,#0ea5e9,#0284c7);">✏️ تعديل</button>
         <button class="btn btn-danger hidden" id="deleteFromCardBtn">🗑️ حذف</button>
         <button class="btn btn-secondary" id="closeCardBtn">إغلاق</button>
       </div>
@@ -1025,6 +978,79 @@
         .replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
     }
 
+    // ===== فحص الاتصال الحقيقي =====
+    function showOffline() { offlineOverlay.classList.remove("hidden"); }
+    function hideOffline() { offlineOverlay.classList.add("hidden"); }
+
+    function isNetworkError(err) {
+      if (!err) return false;
+      const code = String(err.code || "").toLowerCase();
+      const msg = String(err.message || "").toLowerCase();
+      return (
+        code.includes("unavailable") ||
+        code.includes("network-request-failed") ||
+        code.includes("deadline-exceeded") ||
+        code.includes("failed-precondition") ||
+        msg.includes("network") ||
+        msg.includes("offline") ||
+        msg.includes("timeout")
+      );
+    }
+    function handleNetworkError(err) {
+      if (!navigator.onLine || isNetworkError(err)) { showOffline(); return true; }
+      return false;
+    }
+
+    async function tryFetch(url, ms = 4500) {
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), ms);
+        await fetch(url, { mode: "no-cors", cache: "no-store", signal: ctrl.signal });
+        clearTimeout(t);
+        return true;
+      } catch { return false; }
+    }
+
+    async function pingNetwork() {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return false;
+      const ts = Date.now();
+      const urls = [
+        "https://firestore.googleapis.com/?ts=" + ts,
+        "https://www.gstatic.com/generate_204?ts=" + ts
+      ];
+      for (const u of urls) { if (await tryFetch(u)) return true; }
+      return false;
+    }
+
+    let lastOfflineState = false;
+    async function refreshConnectivity(showRestoreToast = true) {
+      const ok = await pingNetwork();
+      if (ok) {
+        if (lastOfflineState && showRestoreToast) showToast("تم استعادة الاتصال بالإنترنت ✅");
+        lastOfflineState = false;
+        hideOffline();
+      } else {
+        lastOfflineState = true;
+        showOffline();
+      }
+      return ok;
+    }
+
+    window.addEventListener("offline", () => { lastOfflineState = true; showOffline(); });
+    window.addEventListener("online", () => { refreshConnectivity(); });
+    setInterval(() => { if (document.visibilityState === "visible") refreshConnectivity(false); }, 12000);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refreshConnectivity(false); });
+
+    retryNetworkBtn.addEventListener("click", async () => {
+      retryNetworkBtn.disabled = true;
+      retryNetworkBtn.textContent = "⏳ جاري التحقق...";
+      const ok = await refreshConnectivity();
+      retryNetworkBtn.disabled = false;
+      retryNetworkBtn.textContent = "🔄 إعادة المحاولة";
+      if (ok) { showToast("تم استعادة الاتصال ✅"); setTimeout(() => location.reload(), 500); }
+      else showToast("لا يوجد اتصال إنترنت — يرجى المحاولة مرة أخرى ❌");
+    });
+
     function buildAddressString(data) {
       const parts = [];
       if (data.addressGeneral) parts.push(data.addressGeneral);
@@ -1096,27 +1122,6 @@
     }
     function initDarkMode() { if (localStorage.getItem("kader_dark") === "1") applyDarkMode(true); }
     function toggleDarkMode() { applyDarkMode(!document.body.classList.contains("dark")); closeAllMenus(); }
-
-    function updateOnlineStatus() {
-      const offline = !navigator.onLine;
-      offlineOverlay.classList.toggle("hidden", !offline);
-    }
-    window.addEventListener("online", () => {
-      updateOnlineStatus();
-      showToast("تم استعادة الاتصال بالإنترنت ✅");
-    });
-    window.addEventListener("offline", () => {
-      updateOnlineStatus();
-    });
-    retryNetworkBtn.addEventListener("click", () => {
-      if (navigator.onLine) {
-        offlineOverlay.classList.add("hidden");
-        showToast("الاتصال متوفر ✅");
-        window.location.reload();
-      } else {
-        showToast("لا يوجد اتصال إنترنت — يرجى المحاولة مرة أخرى ❌");
-      }
-    });
 
     function openDrawer() { drawer.classList.add("open"); drawerOverlay.classList.add("open"); }
     function closeDrawer() { drawer.classList.remove("open"); drawerOverlay.classList.remove("open"); }
@@ -1205,9 +1210,7 @@
         console.error("Login error:", err.code, err.message);
         loginError.textContent = "خطأ: " + (err.code || err.message);
         loginError.classList.remove("hidden");
-        if (err.code === "auth/network-request-failed" || !navigator.onLine) {
-          updateOnlineStatus();
-        }
+        handleNetworkError(err);
       } finally {
         loginSubmitBtn.disabled = false; loginSubmitBtn.textContent = "دخول";
       }
@@ -1226,11 +1229,8 @@
         } catch (e) {
           console.error("Anonymous auth error:", e.code, e.message);
           hideBootLoader();
-          if (e.code === "auth/network-request-failed" || !navigator.onLine) {
-            updateOnlineStatus();
-          } else {
-            showToast("خطأ: " + (e.code || e.message), 8000);
-          }
+          if (handleNetworkError(e)) { /* overlay shown */ }
+          else showToast("خطأ: " + (e.code || e.message), 8000);
         }
       }
     });
@@ -1244,7 +1244,7 @@
         const counterDoc = await getDoc(doc(db, "meta", "counters"));
         const count = counterDoc.exists() ? (counterDoc.data().staffCount || 0) : 0;
         counterNumber.textContent = count;
-      } catch (e) { console.warn(e); }
+      } catch (e) { console.warn(e); handleNetworkError(e); }
     }
 
     // ================= جميع السجلات =================
@@ -1272,6 +1272,7 @@
       } catch (e) {
         console.error(e);
         allStaffLoading.classList.add("hidden");
+        if (handleNetworkError(e)) { allStaffEmpty.classList.remove("hidden"); allStaffEmpty.innerHTML = `<p>لا يوجد اتصال إنترنت</p>`; return; }
         allStaffEmpty.classList.remove("hidden");
         allStaffEmpty.innerHTML = `<p>تعذر تحميل السجلات: ${escapeHtml(e.code || e.message)}</p>`;
       }
@@ -1297,7 +1298,7 @@
           <td>${escapeHtml(item.jobStatus || "-")}</td>
           <td>
             <button class="btn-view">عرض</button>
-            ${isAdmin ? '<button class="btn-edit-sm">تعديل</button><button class="btn-danger btn-view" style="background:var(--danger);box-shadow:none;">حذف</button>' : ''}
+            ${isAdmin ? '<button class="btn-edit-sm">تعديل</button><button class="btn-danger btn-view" style="background:linear-gradient(135deg,#e11d48,#be123c);box-shadow:none;">حذف</button>' : ''}
           </td>
         `;
         const btns = tr.querySelectorAll("button");
@@ -1362,7 +1363,7 @@
         renderResults(currentResults);
       } catch (e) {
         console.error(e);
-        if (e.code === "unavailable" || !navigator.onLine) updateOnlineStatus();
+        if (handleNetworkError(e)) return;
         showToast("خطأ بحث: " + (e.code || e.message), 6000);
       }
     }
@@ -1446,15 +1447,15 @@
       if (!hasNotes) return "";
 
       if (mode === "pdf") {
-        let h = `<div style="margin-top:16px;"><div style="font-size:14px;color:#0f766e;font-weight:800;margin-bottom:8px;">الملاحظات</div>`;
+        let h = `<div style="margin-top:16px;"><div style="font-size:14px;color:#4f46e5;font-weight:800;margin-bottom:8px;">الملاحظات</div>`;
         if (notesList.length) {
           notesList.forEach((n) => {
-            h += `<div style="background:#f8fafc;border:1px solid #cbd5e1;border-right:3px solid #0f766e;border-radius:12px;padding:10px 12px;margin-bottom:8px;">`;
-            if (n.title) h += `<div style="font-weight:800;color:#0f766e;margin-bottom:3px;font-size:13px;">${escapeHtml(n.title)}</div>`;
+            h += `<div style="background:#f8fafc;border:1px solid #cbd5e1;border-right:3px solid #4f46e5;border-radius:12px;padding:10px 12px;margin-bottom:8px;">`;
+            if (n.title) h += `<div style="font-weight:800;color:#4f46e5;margin-bottom:3px;font-size:13px;">${escapeHtml(n.title)}</div>`;
             h += `<div style="white-space:pre-wrap;word-break:break-word;font-size:13px;color:#0f172a;">${escapeHtml(n.text || "")}</div></div>`;
           });
         } else if (legacy) {
-          h += `<div style="background:#f8fafc;border:1px solid #cbd5e1;border-right:3px solid #0f766e;border-radius:12px;padding:10px 12px;margin-bottom:8px;"><div style="white-space:pre-wrap;word-break:break-word;font-size:13px;color:#0f172a;">${escapeHtml(legacy)}</div></div>`;
+          h += `<div style="background:#f8fafc;border:1px solid #cbd5e1;border-right:3px solid #4f46e5;border-radius:12px;padding:10px 12px;margin-bottom:8px;"><div style="white-space:pre-wrap;word-break:break-word;font-size:13px;color:#0f172a;">${escapeHtml(legacy)}</div></div>`;
         }
         h += `</div>`;
         return h;
@@ -1496,7 +1497,7 @@
     closeCardModal.addEventListener("click", () => cardModal.classList.add("hidden"));
     closeCardBtn.addEventListener("click", () => cardModal.classList.add("hidden"));
 
-    // ================= تصدير PDF (إصلاح فارغ) =================
+    // ================= تصدير PDF =================
     function buildPdfHTML(item) {
       const rows = buildCardRows(item);
       const notesHtml = buildNotesHtml(item, "pdf");
@@ -1505,25 +1506,19 @@
 
       return `
         <div style="font-family:'Cairo',Tahoma,sans-serif;direction:rtl;color:#0f172a;background:#ffffff;padding:18px 16px;width:800px;box-sizing:border-box;">
-          <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #0f766e;padding-bottom:12px;margin-bottom:16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #4f46e5;padding-bottom:12px;margin-bottom:16px;">
             <div style="text-align:right;">
-              <div style="font-size:20px;font-weight:800;color:#0f766e;margin:0;">أرشيف بيانات الكادر</div>
+              <div style="font-size:20px;font-weight:800;color:#4f46e5;margin:0;">أرشيف بيانات الكادر</div>
               <div style="font-size:12px;color:#475569;margin-top:3px;">بطاقة بيانات الموظف</div>
             </div>
-            <div style="text-align:left;font-size:11.5px;color:#475569;">
-              تاريخ التصدير: ${escapeHtml(printDate)}
-            </div>
+            <div style="text-align:left;font-size:11.5px;color:#475569;">تاريخ التصدير: ${escapeHtml(printDate)}</div>
           </div>
 
-          <div style="display:flex;align-items:center;gap:14px;background:#f0fdfa;border:1px solid #99f6e4;border-radius:16px;padding:14px;margin-bottom:16px;">
-            <div style="width:58px;height:58px;border-radius:50%;background:#0f766e;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex-shrink:0;">
-              ${initial}
-            </div>
+          <div style="display:flex;align-items:center;gap:14px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:16px;padding:14px;margin-bottom:16px;">
+            <div style="width:58px;height:58px;border-radius:50%;background:#4f46e5;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex-shrink:0;">${initial}</div>
             <div style="min-width:0;">
               <div style="font-size:19px;font-weight:800;color:#0f172a;word-break:break-word;">${escapeHtml(item.fullName || "بدون اسم")}</div>
-              <div style="font-size:12.5px;color:#475569;margin-top:3px;font-weight:600;">
-                ${escapeHtml(item.jobTitle || "")} ${item.department ? "- " + escapeHtml(item.department) : ""}
-              </div>
+              <div style="font-size:12.5px;color:#475569;margin-top:3px;font-weight:600;">${escapeHtml(item.jobTitle || "")} ${item.department ? "- " + escapeHtml(item.department) : ""}</div>
             </div>
           </div>
 
@@ -1561,107 +1556,124 @@
           const Share = cap.Plugins.Share;
           const base64 = await blobToBase64(blob);
           const dataOnly = String(base64).split(",")[1] || "";
-          const res = await Filesystem.writeFile({
-            path: filename,
-            data: dataOnly,
-            directory: "CACHE",
-            recursive: true
-          });
-          await Share.share({
-            title: "بطاقة بيانات الكادر",
-            dialogTitle: "حفظ أو مشاركة PDF",
-            files: [res.uri]
-          });
+          const res = await Filesystem.writeFile({ path: filename, data: dataOnly, directory: "CACHE", recursive: true });
+          await Share.share({ title: "بطاقة بيانات الكادر", dialogTitle: "حفظ أو مشاركة PDF", files: [res.uri] });
           return;
-        } catch (e) {
-          console.warn("Capacitor PDF save failed, fallback browser:", e);
-        }
+        } catch (e) { console.warn("Capacitor PDF save failed, fallback browser:", e); }
       }
 
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      a.style.display = "none";
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => {
-        try { a.remove(); } catch {}
-        URL.revokeObjectURL(url);
-      }, 2000);
+      a.href = url; a.download = filename; a.style.display = "none";
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { try { a.remove(); } catch {} URL.revokeObjectURL(url); }, 2000);
     }
+
+    async function ensurePdfLibs() {
+      if (window.html2canvas && window.jspdf) return true;
+      const loadScript = (src) => new Promise((resolve) => {
+        const s = document.createElement("script");
+        s.src = src; s.async = true;
+        s.onload = () => resolve(true); s.onerror = () => resolve(false);
+        document.head.appendChild(s);
+      });
+      if (!window.html2canvas) await loadScript("https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js");
+      if (!window.jspdf) await loadScript("https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js");
+      return !!(window.html2canvas && window.jspdf);
+    }
+
+    function waitFonts() {
+      return new Promise((resolve) => {
+        let done = false;
+        const finish = () => { if (!done) { done = true; resolve(); } };
+        const timer = setTimeout(finish, 2500);
+        try {
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => { clearTimeout(timer); finish(); }).catch(() => { clearTimeout(timer); finish(); });
+          } else finish();
+        } catch { finish(); }
+      });
+    }
+    const raf2 = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
     async function exportCardToPDF() {
       if (!currentCardItem) return showToast("لم يتم تحديد سجل");
-      if (typeof window.html2canvas !== "function" || !window.jspdf || !window.jspdf.jsPDF) {
-        return showToast("مكتبة PDF لم تُحمّل، تحقق من الإنترنت وأعد المحاولة", 5000);
-      }
-
-      const item = currentCardItem;
       exportPdfBtn.disabled = true;
       exportPdfBtn.textContent = "⏳ جاري الإنشاء...";
       showToast("جاري إنشاء ملف PDF...", 4000);
-
-      const stage = document.createElement("div");
-      stage.id = "pdfStage";
-      stage.style.cssText = "position:fixed;top:0;left:0;width:800px;z-index:99999;background:#ffffff;color:#0f172a;opacity:0.001;pointer-events:none;overflow:visible;";
-      stage.innerHTML = buildPdfHTML(item);
-      document.body.appendChild(stage);
-
+      let stage = null;
       try {
-        if (document.fonts && document.fonts.ready) {
-          await document.fonts.ready;
-        }
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const ready = await ensurePdfLibs();
+        if (!ready) throw new Error("مكتبة PDF غير متوفرة");
+        if (navigator.onLine === false) { showOffline(); throw new Error("لا يوجد اتصال إنترنت"); }
 
+        const item = currentCardItem;
+        stage = document.createElement("div");
+        stage.id = "pdfStage";
+        stage.style.cssText = "position:absolute;left:0;top:0;width:800px;background:#ffffff;color:#0f172a;opacity:1;z-index:-1;pointer-events:none;";
+        stage.innerHTML = buildPdfHTML(item);
+        document.body.appendChild(stage);
+
+        await waitFonts();
+        await raf2();
+
+        const height = Math.max(stage.scrollHeight, stage.offsetHeight);
         const canvas = await window.html2canvas(stage, {
           scale: 2,
-          useCORS: true,
           backgroundColor: "#ffffff",
+          useCORS: true,
+          logging: false,
           width: 800,
+          height,
           windowWidth: 800,
-          logging: false
+          windowHeight: height,
+          scrollX: 0,
+          scrollY: 0,
+          onclone: (doc) => { const el = doc.getElementById("pdfStage"); if (el) el.style.opacity = "1"; }
         });
 
-        stage.remove();
+        if (!canvas || canvas.width < 5 || canvas.height < 5) throw new Error("فشل إنشاء الصورة");
 
-        const imgData = canvas.toDataURL("image/jpeg", 0.95);
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF("p", "mm", "a4");
+        const pageW = 210, pageH = 297, marginX = 10, marginTop = 10, marginBottom = 14;
+        const maxW = pageW - marginX * 2;
+        const maxH = pageH - marginTop - marginBottom;
 
-        const pageW = 210;
-        const pageH = 297;
-        const margin = 10;
-        const maxW = pageW - margin * 2;
-        const maxH = pageH - margin * 2;
+        const imgW = canvas.width, imgH = canvas.height;
+        const pxPerMm = imgW / maxW;
+        const pageHeightPx = Math.floor(maxH * pxPerMm);
 
-        const imgW = canvas.width;
-        const imgH = canvas.height;
-
-        let pdfW = maxW;
-        let pdfH = (imgH * pdfW) / imgW;
-
-        if (pdfH > maxH) {
-          pdfH = maxH;
-          pdfW = (imgW * pdfH) / imgH;
+        if (imgH <= pageHeightPx) {
+          const hMm = imgH / pxPerMm;
+          const imgData = canvas.toDataURL("image/jpeg", 0.95);
+          pdf.addImage(imgData, "JPEG", marginX, marginTop, maxW, hMm);
+        } else {
+          let y = 0, pageIndex = 0;
+          while (y < imgH) {
+            const sliceH = Math.min(pageHeightPx, imgH - y);
+            const tmp = document.createElement("canvas");
+            tmp.width = imgW; tmp.height = sliceH;
+            const ctx = tmp.getContext("2d");
+            ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, tmp.width, tmp.height);
+            ctx.drawImage(canvas, 0, y, imgW, sliceH, 0, 0, imgW, sliceH);
+            const sliceData = tmp.toDataURL("image/jpeg", 0.95);
+            if (pageIndex > 0) pdf.addPage();
+            pdf.addImage(sliceData, "JPEG", marginX, marginTop, maxW, sliceH / pxPerMm);
+            y += sliceH; pageIndex++;
+          }
         }
-
-        const x = (pageW - pdfW) / 2;
-        const y = margin;
-
-        pdf.addImage(imgData, "JPEG", x, y, pdfW, pdfH);
 
         const safeName = String(item.fullName || "كادر").replace(/[\\/:*?"<>|]/g, "_").trim() || "كادر";
         const filename = `بطاقة_${safeName}.pdf`;
-
         const blob = pdf.output("blob");
         await saveOrSharePdf(blob, filename);
         showToast("تم إنشاء ملف PDF بنجاح ✅");
       } catch (err) {
         console.error("PDF error:", err);
-        try { stage.remove(); } catch {}
         showToast("تعذر إنشاء PDF: " + (err && err.message ? err.message : err), 6000);
       } finally {
+        if (stage) { try { stage.remove(); } catch {} }
         exportPdfBtn.disabled = false;
         exportPdfBtn.textContent = "💾 حفظ كـ PDF";
       }
@@ -1710,6 +1722,7 @@
         if (typeof onDeleted === "function") onDeleted();
       } catch (e) {
         console.error(e);
+        if (handleNetworkError(e)) return;
         showToast("تعذر الحذف: " + (e.code || e.message));
       }
     }
@@ -1755,7 +1768,7 @@
           <td>
             <button class="btn-view">عرض</button>
             <button class="btn-edit-sm">تعديل</button>
-            <button class="btn-danger btn-view" style="background:var(--danger);box-shadow:none;">حذف</button>
+            <button class="btn-danger btn-view" style="background:linear-gradient(135deg,#e11d48,#be123c);box-shadow:none;">حذف</button>
           </td>
         `;
         const buttons = tr.querySelectorAll("button");
@@ -1783,7 +1796,7 @@
           if (tokens.every((t) => r.includes(t))) res.push({ id: d.id, ...data });
         });
         renderAdminRecords(res);
-      } catch (e) { console.error(e); showToast("خطأ في البحث"); }
+      } catch (e) { console.error(e); if (!handleNetworkError(e)) showToast("خطأ في البحث"); }
     });
 
     adminLoadAllBtn.addEventListener("click", async () => {
@@ -1793,7 +1806,7 @@
         const res = [];
         snap.forEach((d) => res.push({ id: d.id, ...d.data() }));
         renderAdminRecords(res);
-      } catch (e) { showToast("تعذر تحميل السجلات"); }
+      } catch (e) { if (!handleNetworkError(e)) showToast("تعذر تحميل السجلات"); }
     });
 
     // ================= نموذج الكادر =================
@@ -1908,7 +1921,8 @@
         switchAdminTab("records");
         adminSearchBtn.click();
       } catch (err) {
-        console.error(err); showToast("تعذر الحفظ: " + (err.code || err.message), 6000);
+        console.error(err);
+        if (!handleNetworkError(err)) showToast("تعذر الحفظ: " + (err.code || err.message), 6000);
       } finally { saveStaffBtn.disabled = false; }
     });
 
@@ -1934,11 +1948,13 @@
           div.innerHTML = `<strong>${escapeHtml(actionLabel[x.action] || x.action || "")}</strong> — ${escapeHtml(x.staffName || "")}<br><span>${escapeHtml(x.details || "")}</span><br><small style="color:var(--muted);">بواسطة: ${escapeHtml(x.by || "-")} | ${escapeHtml(dt)}</small>`;
           auditListContainer.appendChild(div);
         });
-      } catch (e) { auditListContainer.innerHTML = `<p style="color:var(--danger);">تعذر تحميل السجل.</p>`; }
+      } catch (e) {
+        if (!handleNetworkError(e)) auditListContainer.innerHTML = `<p style="color:var(--danger);">تعذر تحميل السجل.</p>`;
+      }
     }
 
     initDarkMode();
-    updateOnlineStatus();
+    refreshConnectivity(false);
   </script>
 </body>
 </html>
