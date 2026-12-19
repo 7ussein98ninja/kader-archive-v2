@@ -46,47 +46,33 @@ jobs:
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
             <defs>
               <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#0f766e"/>
-                <stop offset="0.55" stop-color="#0d9488"/>
-                <stop offset="1" stop-color="#14b8a6"/>
+                <stop offset="0" stop-color="#4f46e5"/>
+                <stop offset="0.55" stop-color="#6d28d9"/>
+                <stop offset="1" stop-color="#9333ea"/>
               </linearGradient>
               <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#ffffff"/>
-                <stop offset="1" stop-color="#e6fffa"/>
+                <stop offset="1" stop-color="#ede9fe"/>
               </linearGradient>
             </defs>
             <rect width="512" height="512" rx="116" fill="url(#g)"/>
             <circle cx="435" cy="85" r="130" fill="#ffffff" opacity="0.08"/>
             <circle cx="65" cy="430" r="100" fill="#ffffff" opacity="0.07"/>
             <rect x="96" y="122" width="320" height="268" rx="34" fill="url(#card)"/>
-            <circle cx="196" cy="230" r="48" fill="#0f766e"/>
-            <path d="M118 342 C 118 290 148 264 196 264 C 244 264 274 290 274 342 Z" fill="#0f766e"/>
-            <rect x="298" y="196" width="98" height="18" rx="9" fill="#0f766e"/>
-            <rect x="298" y="232" width="76" height="14" rx="7" fill="#0f766e" opacity="0.72"/>
-            <rect x="298" y="262" width="88" height="14" rx="7" fill="#0f766e" opacity="0.56"/>
-            <rect x="298" y="292" width="64" height="14" rx="7" fill="#0f766e" opacity="0.42"/>
+            <circle cx="196" cy="230" r="48" fill="#4f46e5"/>
+            <path d="M118 342 C 118 290 148 264 196 264 C 244 264 274 290 274 342 Z" fill="#4f46e5"/>
+            <rect x="298" y="196" width="98" height="18" rx="9" fill="#6d28d9"/>
+            <rect x="298" y="232" width="76" height="14" rx="7" fill="#6d28d9" opacity="0.72"/>
+            <rect x="298" y="262" width="88" height="14" rx="7" fill="#6d28d9" opacity="0.56"/>
+            <rect x="298" y="292" width="64" height="14" rx="7" fill="#6d28d9" opacity="0.42"/>
           </svg>
           SVGEOF
 
           cat > www/splash.svg << 'SVGEOF'
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#063c3b"/>
-                <stop offset="0.5" stop-color="#0f766e"/>
-                <stop offset="1" stop-color="#14b8a6"/>
-              </linearGradient>
-              <radialGradient id="glow" cx="0.5" cy="0.5" r="0.65">
-                <stop offset="0" stop-color="#5eead4" stop-opacity="0.28"/>
-                <stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="1080" height="1080" fill="url(#bg)"/>
-            <rect width="1080" height="1080" fill="url(#glow)"/>
-            <circle cx="540" cy="540" r="150" fill="#ffffff" opacity="0.06"/>
-            <circle cx="540" cy="540" r="96" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="16"/>
-            <path d="M 540 444 A 96 96 0 0 1 636 540" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
-            <circle cx="540" cy="540" r="34" fill="#ffffff" opacity="0.35"/>
+            <rect width="1080" height="1080" fill="#4f46e5"/>
+            <circle cx="540" cy="540" r="150" fill="#ffffff" opacity="0.08"/>
+            <path d="M 540 390 A 150 150 0 1 1 390 540" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
           </svg>
           SVGEOF
 
@@ -128,7 +114,7 @@ jobs:
           done
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
 
-      - name: Replace ALL splash screens (spinner circle)
+      - name: Replace ALL splash screens (solid indigo + white ring)
         run: |
           SPLASH=www/splash.svg
           find android/app/src/main/res -name "splash.png" | while read -r f; do
@@ -149,6 +135,48 @@ jobs:
             esac
             rsvg-convert -w $w -h $h "$SPLASH" -o "$f"
           done
+
+      - name: Add Android 12+ splash ring vector + patch styles.xml
+        run: |
+          mkdir -p android/app/src/main/res/drawable
+          cat > android/app/src/main/res/drawable/splash_icon.xml << 'XMLEOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="160dp"
+              android:height="160dp"
+              android:viewportWidth="160"
+              android:viewportHeight="160">
+              <path
+                  android:fillColor="#00000000"
+                  android:strokeColor="#FFFFFF"
+                  android:strokeWidth="10"
+                  android:strokeLineCap="round"
+                  android:pathData="M80,30 A50,50 0 1,1 30,80"/>
+          </vector>
+          XMLEOF
+
+          python3 - << 'PY'
+          import re, pathlib
+          p = pathlib.Path("android/app/src/main/res/values/styles.xml")
+          if not p.exists():
+              print("styles.xml not found")
+              raise SystemExit(0)
+          s = p.read_text(encoding="utf-8")
+          if "windowSplashScreenBackground" in s:
+              print("styles already patched")
+              raise SystemExit(0)
+          add = (
+              '\n        <item name="android:windowSplashScreenBackground">#4f46e5</item>'
+              '\n        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>'
+              '\n        <item name="android:windowBackground">@drawable/splash</item>\n'
+          )
+          s2 = re.sub(
+              r'(<style name="AppTheme\.NoActionBarLaunch"[^>]*>)(.*?)(</style>)',
+              lambda m: m.group(1) + m.group(2) + add + m.group(3),
+              s, flags=re.S
+          )
+          p.write_text(s2, encoding="utf-8")
+          print("styles patched:", "windowSplashScreenBackground" in s2)
+          PY
 
       - name: Sync Capacitor
         run: npx cap sync android
