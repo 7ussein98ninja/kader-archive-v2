@@ -11,281 +11,542 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230f766e'/%3E%3Cstop offset='1' stop-color='%2314b8a6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='96' y='128' width='320' height='256' rx='32' fill='%23fff'/%3E%3Ccircle cx='196' cy='228' r='46' fill='%230f766e'/%3E%3Cpath d='M120 336C120 286 150 260 196 260C242 260 272 286 272 336Z' fill='%230f766e'/%3E%3Crect x='298' y='196' width='96' height='18' rx='9' fill='%230f766e'/%3E%3Crect x='298' y='232' width='76' height='14' rx='7' fill='%230f766e' opacity='.7'/%3E%3Crect x='298' y='262' width='88' height='14' rx='7' fill='%230f766e' opacity='.55'/%3E%3Crect x='298' y='292' width='64' height='14' rx='7' fill='%230f766e' opacity='.4'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
-      --bg: #f4f6f9; --card: #ffffff; --card-soft: #f8fafc;
-      --text: #0f172a; --muted: #64748b;
-      --primary: #0f766e; --primary-2: #0d9488; --accent: #0369a1;
-      --border: #e2e8f0; --danger: #dc2626; --success: #16a34a;
-      --shadow-sm: 0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
-      --shadow-md: 0 6px 18px rgba(15,23,42,0.08);
-      --shadow-lg: 0 24px 60px rgba(15,23,42,0.18);
+      --bg: #edf2f7;
+      --bg-grad: radial-gradient(circle at top right, rgba(20,184,166,0.18), transparent 42%), radial-gradient(circle at bottom left, rgba(14,165,233,0.14), transparent 40%), #edf2f7;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-glass: rgba(255,255,255,0.86);
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --primary-2: #0d9488;
+      --primary-3: #14b8a6;
+      --accent: #0284c7;
+      --border: rgba(15, 118, 110, 0.14);
+      --border-strong: #cbd5e1;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --shadow-sm: 0 4px 14px -4px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 12px 32px -10px rgba(15, 23, 42, 0.14);
+      --shadow-lg: 0 28px 70px -18px rgba(15, 23, 42, 0.30);
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 15px;
+      --radius-sm: 12px;
     }
     body.dark {
-      --bg: #0a1220; --card: #121c30; --card-soft: #0f1828;
-      --text: #e6edf5; --muted: #8b9bb1;
-      --primary: #2dd4bf; --primary-2: #14b8a6; --accent: #38bdf8;
-      --border: #1f2b40; --danger: #f87171; --success: #4ade80;
-      --shadow-sm: 0 1px 3px rgba(0,0,0,0.35);
-      --shadow-md: 0 8px 22px rgba(0,0,0,0.45);
-      --shadow-lg: 0 28px 70px rgba(0,0,0,0.6);
+      --bg: #070d18;
+      --bg-grad: radial-gradient(circle at top right, rgba(45,212,191,0.14), transparent 40%), radial-gradient(circle at bottom left, rgba(56,189,248,0.10), transparent 40%), #070d18;
+      --surface: #101a2e;
+      --surface-2: #0c1424;
+      --surface-glass: rgba(16,26,46,0.88);
+      --text: #eaf2fb;
+      --muted: #8da2bc;
+      --primary: #2dd4bf;
+      --primary-2: #14b8a6;
+      --primary-3: #5eead4;
+      --accent: #38bdf8;
+      --border: rgba(94, 234, 212, 0.12);
+      --border-strong: #24344d;
+      --danger: #f87171;
+      --success: #4ade80;
+      --shadow-sm: 0 4px 14px -4px rgba(0, 0, 0, 0.5);
+      --shadow-md: 0 14px 36px -10px rgba(0, 0, 0, 0.65);
+      --shadow-lg: 0 30px 80px -18px rgba(0, 0, 0, 0.8);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0;
       font-family: 'Cairo', Tahoma, sans-serif;
-      background: var(--bg); color: var(--text);
-      font-size: 15px; line-height: 1.55; min-height: 100%;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      font-size: 14.5px; line-height: 1.55; min-height: 100%;
+      -webkit-font-smoothing: antialiased;
     }
     .hidden { display: none !important; }
 
+    /* ===== شاشة البداية: دائرة تحميل فقط ===== */
+    #bootLoader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: linear-gradient(135deg, #063c3b 0%, #0f766e 48%, #14b8a6 100%);
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #bootLoader.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+    .boot-spinner-wrap {
+      position: relative; width: 88px; height: 88px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .boot-ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 5px solid rgba(255,255,255,0.18);
+      border-top-color: #ffffff;
+      border-right-color: rgba(255,255,255,0.85);
+      animation: spin 0.9s linear infinite;
+      box-shadow: 0 0 28px rgba(94,234,212,0.35);
+    }
+    .boot-core {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,255,255,0.16);
+      border: 2px solid rgba(255,255,255,0.45);
+      animation: pulseCore 1.4s ease-in-out infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulseCore { 0%,100% { transform: scale(0.86); opacity: 0.7; } 50% { transform: scale(1.08); opacity: 1; } }
+
+    /* ===== الشريط العلوي ===== */
     .topbar {
       position: sticky; top: 0; z-index: 40;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
-      color: #fff; padding: 10px 14px;
-      box-shadow: 0 4px 14px rgba(15,118,110,0.25);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(135deg, rgba(15,118,110,0.96), rgba(13,148,136,0.96) 55%, rgba(20,184,166,0.96));
+      backdrop-filter: blur(14px);
+      color: #fff; padding: 11px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 8px 24px -10px rgba(15, 118, 110, 0.55);
     }
-    .app-title { font-size: 16.5px; font-weight: 800; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .topbar-right, .topbar-left { display: flex; align-items: center; gap: 8px; }
-    .counter-badge {
+    .brand-wrap { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-logo {
+      width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0;
       background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28);
-      color: #fff; font-weight: 800; padding: 4px 12px; border-radius: 999px;
-      font-size: 14px; min-width: 42px; text-align: center; cursor: pointer; user-select: none;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
     }
-    .counter-badge:active { transform: scale(0.95); }
+    .app-title { font-size: 16px; font-weight: 800; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.1px; }
+    .counter-badge {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.30);
+      backdrop-filter: blur(8px);
+      color: #fff; font-weight: 800; padding: 5px 13px; border-radius: 999px;
+      font-size: 13.5px; min-width: 44px; text-align: center; cursor: pointer; user-select: none;
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .counter-badge:active { transform: scale(0.94); background: rgba(255,255,255,0.26); }
     .icon-btn {
-      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.2);
-      color: #fff; font-size: 18px; width: 40px; height: 40px; border-radius: 11px;
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.22);
+      color: #fff; width: 40px; height: 40px; border-radius: 12px;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 0.15s, background 0.15s;
     }
-    .icon-btn:active { transform: scale(0.95); }
+    .icon-btn:active { transform: scale(0.94); background: rgba(255,255,255,0.25); }
 
-    .drawer-overlay { position: fixed; inset: 0; background: rgba(5,15,25,0.5); backdrop-filter: blur(3px); z-index: 60; opacity: 0; pointer-events: none; transition: opacity .2s; }
+    /* ===== القائمة الجانبية ===== */
+    .drawer-overlay {
+      position: fixed; inset: 0; background: rgba(3, 10, 20, 0.55);
+      backdrop-filter: blur(5px); z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.22s;
+    }
     .drawer-overlay.open { opacity: 1; pointer-events: auto; }
     .drawer {
-      position: fixed; top: 0; left: 0; height: 100%; width: 280px; max-width: 85%;
-      background: var(--card); color: var(--text); z-index: 70;
-      transform: translateX(-105%); transition: transform .25s ease;
-      border-radius: 0 20px 20px 0; box-shadow: var(--shadow-lg);
-      display: flex; flex-direction: column;
+      position: fixed; top: 0; left: 0; height: 100%; width: 286px; max-width: 86%;
+      background: var(--surface); color: var(--text); z-index: 70;
+      transform: translateX(-105%); transition: transform 0.28s cubic-bezier(.22,1,.36,1);
+      border-radius: 0 26px 26px 0; box-shadow: var(--shadow-lg);
+      display: flex; flex-direction: column; border-left: 1px solid var(--border);
     }
     .drawer.open { transform: translateX(0); }
     .drawer-header {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 16px; background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      padding: 18px 16px;
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
       color: #fff; font-weight: 800; font-size: 16px;
     }
-    .drawer-nav { padding: 12px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+    .drawer-nav { padding: 14px; display: flex; flex-direction: column; gap: 9px; overflow-y: auto; }
     .drawer-item {
-      background: var(--card-soft); border: 1px solid var(--border); color: var(--text);
-      padding: 11px 13px; border-radius: 11px; text-align: right;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); padding: 12px 14px; border-radius: 14px; text-align: right;
       font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; gap: 9px; transition: 0.16s;
     }
     .drawer-item:active { transform: scale(0.98); }
-    .drawer-item.active { background: var(--primary); color: #fff; border-color: transparent; }
-    .drawer-sep { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
-    .drawer-info { color: var(--muted); font-size: 12px; padding: 0 6px; line-height: 1.7; }
+    .drawer-item.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff; border-color: transparent; box-shadow: 0 8px 20px -6px rgba(15,118,110,0.5);
+    }
+    .drawer-sep { border: none; border-top: 1px dashed var(--border-strong); margin: 4px 0; opacity: 0.6; }
+    .drawer-info {
+      color: var(--muted); font-size: 12px; padding: 8px 10px; line-height: 1.7;
+      background: var(--surface-2); border-radius: 12px; border: 1px solid var(--border);
+    }
 
-    .container { max-width: 1100px; margin: 0 auto; padding: 14px 12px 48px; }
+    /* ===== الحاوية ===== */
+    .container { max-width: 1050px; margin: 0 auto; padding: 14px 12px 52px; }
 
+    /* ===== البحث ===== */
     .search-section {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 12px; box-shadow: var(--shadow-md); margin-bottom: 14px;
+      background: var(--surface-glass); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: var(--radius-xl);
+      padding: 13px; box-shadow: var(--shadow-md); margin-bottom: 16px;
     }
     .search-box { position: relative; display: flex; align-items: center; }
+    .search-icon {
+      position: absolute; right: 15px; width: 19px; height: 19px; color: var(--primary);
+      pointer-events: none; opacity: 0.85;
+    }
     .search-box input {
-      width: 100%; padding: 13px 42px 13px 14px;
-      border: 1.6px solid var(--border); border-radius: 13px;
+      width: 100%; padding: 14px 44px 14px 44px;
+      border: 1.6px solid var(--border); border-radius: 16px;
       font-family: inherit; font-size: 15.5px; font-weight: 600;
-      background: var(--card-soft); color: var(--text); outline: none;
-      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      background: var(--surface-2); color: var(--text); outline: none;
+      transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
     }
-    .search-box input:focus { border-color: var(--primary); background: var(--card); box-shadow: 0 0 0 3px rgba(15,118,110,0.12); }
-    .clear-btn { position: absolute; left: 8px; background: transparent; border: none; font-size: 16px; color: var(--muted); cursor: pointer; width: 32px; height: 32px; border-radius: 50%; }
+    .search-box input::placeholder { color: var(--muted); font-weight: 500; }
+    .search-box input:focus {
+      border-color: var(--primary); background: var(--surface);
+      box-shadow: 0 0 0 4px rgba(15,118,110,0.13);
+    }
+    .clear-btn {
+      position: absolute; left: 10px; background: var(--surface);
+      border: 1px solid var(--border); font-size: 14px; color: var(--muted);
+      cursor: pointer; width: 32px; height: 32px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
 
+    /* ===== الحالات الفارغة ===== */
     .empty-state {
-      background: var(--card); border: 1px dashed var(--border); border-radius: 18px;
-      padding: 30px 16px; text-align: center; box-shadow: var(--shadow-sm); color: var(--muted);
+      background: var(--surface); border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-xl); padding: 36px 18px; text-align: center;
+      box-shadow: var(--shadow-sm); color: var(--muted);
     }
-    .empty-icon { width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; background: rgba(15,118,110,0.1); }
-    .empty-state h2 { margin: 0 0 5px; color: var(--text); font-size: 17px; font-weight: 800; }
+    .empty-icon {
+      width: 70px; height: 70px; margin: 0 auto 12px; border-radius: 24px;
+      display: flex; align-items: center; justify-content: center; font-size: 32px;
+      background: linear-gradient(135deg, rgba(15,118,110,0.12), rgba(20,184,166,0.12));
+      border: 1px solid var(--border);
+    }
+    .empty-state h2 { margin: 0 0 6px; color: var(--text); font-size: 17.5px; font-weight: 800; }
     .empty-state p { margin: 0; font-size: 13.5px; }
 
-    .results-section { background: var(--card); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-md); overflow: hidden; }
-    .results-header { padding: 9px 14px; background: var(--card-soft); border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--muted); font-weight: 700; }
+    /* ===== الجدول ===== */
+    .results-section {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-xl); box-shadow: var(--shadow-md); overflow: hidden;
+    }
+    .results-header {
+      padding: 10px 16px; background: var(--surface-2);
+      border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--muted); font-weight: 700;
+    }
     .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .data-table { width: 100%; border-collapse: collapse; min-width: 780px; }
-    .data-table th, .data-table td { padding: 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; font-size: 13.5px; }
-    .data-table th { background: var(--card-soft); color: var(--muted); font-weight: 800; font-size: 12.5px; border-bottom: 2px solid var(--border); }
+    .data-table th, .data-table td {
+      padding: 11px 12px; border-bottom: 1px solid var(--border);
+      text-align: right; white-space: nowrap; font-size: 13.5px;
+    }
+    .data-table th {
+      background: var(--surface-2); color: var(--muted); font-weight: 800;
+      font-size: 12.5px; border-bottom: 1.5px solid var(--border);
+    }
+    .data-table tbody tr:hover { background: rgba(15,118,110,0.035); }
     .cell-name { font-weight: 800; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .btn-view, .btn-edit-sm {
-      background: var(--primary); color: #fff; border: none; padding: 6px 11px;
-      border-radius: 8px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; margin-left: 4px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; border: none;
+      padding: 7px 12px; border-radius: 10px; font-family: inherit;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; margin-left: 4px;
+      box-shadow: 0 6px 14px -4px rgba(15,118,110,0.4);
     }
-    .btn-edit-sm { background: var(--accent); }
+    .btn-edit-sm {
+      background: linear-gradient(135deg, #0369a1, #0284c7);
+      box-shadow: 0 6px 14px -4px rgba(2,132,199,0.4);
+    }
 
+    /* ===== النوافذ ===== */
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(5,15,25,0.55); backdrop-filter: blur(4px);
-      z-index: 80; display: flex; align-items: center; justify-content: center; padding: 12px;
+      position: fixed; inset: 0; background: rgba(3, 10, 20, 0.62);
+      backdrop-filter: blur(6px); z-index: 80;
+      display: flex; align-items: flex-end; justify-content: center; padding: 0;
+    }
+    @media (min-width: 600px) {
+      .modal-overlay { align-items: center; padding: 14px; }
     }
     .modal-card {
-      background: var(--card); color: var(--text); border-radius: 20px; width: 100%;
-      max-width: 720px; max-height: 92vh; overflow-y: auto;
+      background: var(--surface); color: var(--text); width: 100%;
+      max-width: 720px; max-height: 93vh; overflow-y: auto;
       border: 1px solid var(--border); box-shadow: var(--shadow-lg);
-      display: flex; flex-direction: column; animation: popIn 0.2s ease;
+      border-radius: 26px 26px 0 0;
+      display: flex; flex-direction: column;
+      animation: slideUp 0.24s cubic-bezier(.22,1,.36,1);
     }
-    @keyframes popIn { from { transform: translateY(10px); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
-    .small-card { max-width: 400px; }
+    @media (min-width: 600px) {
+      .modal-card { border-radius: 26px; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .small-card { max-width: 410px; }
     .wide-card { max-width: 880px; }
     .modal-header {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 13px 16px; background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
-      color: #fff; border-radius: 20px 20px 0 0; position: sticky; top: 0; z-index: 5;
+      padding: 15px 18px;
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+      color: #fff; position: sticky; top: 0; z-index: 5;
     }
-    .modal-header h2 { margin: 0; font-size: 16px; font-weight: 800; }
-    .modal-header .icon-btn { background: rgba(255,255,255,0.2); border: none; width: 34px; height: 34px; font-size: 16px; }
+    .modal-header h2 { margin: 0; font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .modal-header .icon-btn { background: rgba(255,255,255,0.2); border: none; width: 34px; height: 34px; font-size: 15px; border-radius: 10px; }
     .modal-footer {
-      display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px;
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 13px 16px;
       border-top: 1px solid var(--border); justify-content: flex-end;
-      position: sticky; bottom: 0; background: var(--card); z-index: 4;
+      position: sticky; bottom: 0; background: var(--surface-glass); backdrop-filter: blur(10px); z-index: 4;
     }
 
-    .btn { padding: 11px 16px; border-radius: 11px; border: none; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
-    .btn:active { transform: translateY(1px); }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-secondary { background: var(--card-soft); border: 1.4px solid var(--border); color: var(--text); }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .full-width { width: 100%; margin-top: 8px; }
+    /* ===== الأزرار ===== */
+    .btn {
+      padding: 11px 17px; border-radius: 13px; border: none;
+      font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.14s, box-shadow 0.16s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff;
+      box-shadow: 0 8px 20px -6px rgba(15,118,110,0.5);
+    }
+    .btn-secondary { background: var(--surface-2); border: 1.4px solid var(--border-strong); color: var(--text); }
+    .btn-danger {
+      background: linear-gradient(135deg, #dc2626, #b91c1c); color: #fff;
+      box-shadow: 0 8px 20px -6px rgba(220,38,38,0.45);
+    }
+    .full-width { width: 100%; margin-top: 10px; }
 
-    .card-content { padding: 16px; }
-    .card-title-block { text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 12px; margin-bottom: 14px; }
-    .card-title-block h3 { margin: 0; font-size: 19px; color: var(--primary); }
-    .card-title-block span { font-size: 12.5px; color: var(--muted); }
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px,100%), 1fr)); gap: 8px; }
-    .info-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 12px; padding: 8px 11px; }
+    /* ===== بطاقة الموظف ===== */
+    .card-content { padding: 18px 16px; }
+    .profile-hero {
+      display: flex; align-items: center; gap: 14px;
+      background: linear-gradient(135deg, rgba(15,118,110,0.10), rgba(20,184,166,0.10));
+      border: 1px solid var(--border); border-radius: 20px; padding: 14px;
+      margin-bottom: 16px;
+    }
+    .avatar-circle {
+      width: 58px; height: 58px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #0f766e, #14b8a6); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 800;
+      box-shadow: 0 10px 22px -8px rgba(15,118,110,0.6);
+      border: 2px solid rgba(255,255,255,0.6);
+    }
+    .profile-info { min-width: 0; }
+    .profile-info h3 { margin: 0; font-size: 18px; font-weight: 800; color: var(--text); word-break: break-word; }
+    .profile-info span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px,100%), 1fr)); gap: 8px; }
+    .info-item {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 9px 12px;
+    }
     .info-item .label { font-size: 11px; color: var(--muted); display: block; margin-bottom: 2px; font-weight: 700; }
-    .info-item .value { font-size: 13.5px; font-weight: 800; word-break: break-word; }
+    .info-item .value { font-size: 13.5px; font-weight: 800; word-break: break-word; color: var(--text); }
     .info-item.full { grid-column: 1 / -1; }
 
-    .notes-display-section { margin-top: 14px; }
-    .notes-display-section h4 { margin: 0 0 8px; color: var(--primary); font-size: 14px; }
-    .note-display-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 12px; padding: 8px 11px; margin-bottom: 7px; }
+    .notes-display-section { margin-top: 16px; }
+    .notes-display-section h4 { margin: 0 0 9px; color: var(--primary); font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .note-display-item {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px 13px; margin-bottom: 8px;
+      border-right: 3px solid var(--primary);
+    }
     .note-display-item .note-title { font-weight: 800; color: var(--primary); margin-bottom: 3px; display: block; font-size: 13px; }
-    .note-display-item .note-text { white-space: pre-wrap; word-break: break-word; font-size: 13.5px; }
+    .note-display-item .note-text { white-space: pre-wrap; word-break: break-word; font-size: 13px; color: var(--text); }
 
-    .form-body { padding: 14px; display: flex; flex-direction: column; gap: 13px; }
-    .form-section { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px; overflow: hidden; }
-    .form-section h3 { margin: 0 0 10px; font-size: 14px; color: var(--primary); padding-bottom: 8px; border-bottom: 1px solid var(--border); font-weight: 800; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px,100%), 1fr)); gap: 10px; width: 100%; }
+    /* ===== النموذج ===== */
+    .form-body { padding: 15px; display: flex; flex-direction: column; gap: 14px; }
+    .form-section {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 14px; overflow: hidden;
+    }
+    .form-section h3 {
+      margin: 0 0 11px; font-size: 14px; color: var(--primary); font-weight: 800;
+      padding-bottom: 9px; border-bottom: 1px dashed var(--border-strong);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .step-badge {
+      width: 24px; height: 24px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; flex-shrink: 0;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(185px,100%), 1fr)); gap: 10px; width: 100%; }
     .field-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; width: 100%; }
     .field-group.full { grid-column: 1 / -1; }
-    .field-group label { font-size: 12.5px; font-weight: 800; color: var(--muted); }
-    .field-group input, .field-group textarea, .address-general input, .login-body input {
-      padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 11px;
-      background: var(--card); color: var(--text); font-family: inherit; font-size: 14.5px;
+    .field-group label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+    .field-group input, .field-group textarea, .address-general input, .login-body input, .search-inline {
+      padding: 11px 13px; border: 1.5px solid var(--border-strong); border-radius: 13px;
+      background: var(--surface); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 600;
       width: 100%; min-width: 0; max-width: 100%; outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .field-group input:focus, .field-group textarea:focus, .address-general input:focus, .login-body input:focus {
-      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,118,110,0.1);
+    .field-group input:focus, .field-group textarea:focus, .address-general input:focus, .login-body input:focus, .search-inline:focus {
+      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,118,110,0.13);
     }
     .field-group textarea { min-height: 76px; resize: vertical; }
 
+    /* ===== السكن الحالي ===== */
     .address-box {
       grid-column: 1 / -1; width: 100%; max-width: 100%; min-width: 0;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px; overflow: hidden;
     }
-    .address-box-title { display: block; font-size: 13px; font-weight: 800; margin-bottom: 8px; color: var(--primary); }
+    .address-box-title { display: block; font-size: 13px; font-weight: 800; margin-bottom: 9px; color: var(--primary); }
     .address-general { margin-bottom: 10px; }
-    .address-general label { font-size: 12.5px; color: var(--muted); font-weight: 800; display: block; margin-bottom: 4px; }
+    .address-general label { font-size: 12px; color: var(--muted); font-weight: 700; display: block; margin-bottom: 4px; }
     .address-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; width: 100%; max-width: 100%; min-width: 0; }
     .address-row-3 .sub-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; width: 100%; }
-    .address-row-3 .sub-field label { font-size: 11.5px; color: var(--muted); font-weight: 800; text-align: center; }
+    .address-row-3 .sub-field label { font-size: 11.5px; color: var(--muted); font-weight: 700; text-align: center; }
     .address-row-3 .sub-field input {
-      width: 100%; min-width: 0; max-width: 100%; padding: 9px 5px;
-      font-size: 14px; text-align: center; border: 1.5px solid var(--border);
-      border-radius: 10px; background: var(--card-soft); color: var(--text);
-      font-family: inherit; outline: none;
+      width: 100%; min-width: 0; max-width: 100%; padding: 10px 6px;
+      font-size: 14px; text-align: center; border: 1.5px solid var(--border-strong);
+      border-radius: 11px; background: var(--surface-2); color: var(--text);
+      font-family: inherit; outline: none; font-weight: 600;
     }
 
+    /* ===== الملاحظات ===== */
     .add-note-btn {
-      background: var(--accent); color: #fff; border: none;
-      padding: 9px 14px; border-radius: 10px; font-family: inherit; font-size: 13.5px;
-      font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      background: linear-gradient(135deg, #0369a1, #0284c7); color: #fff; border: none;
+      padding: 10px 15px; border-radius: 12px; font-family: inherit; font-size: 13px;
+      font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 8px 18px -6px rgba(2,132,199,0.5);
     }
-    .notes-container { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
-    .note-editor-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
-    .note-editor-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+    .notes-container { display: flex; flex-direction: column; gap: 9px; margin-top: 11px; }
+    .note-editor-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 11px; }
+    .note-editor-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .note-editor-header span { font-size: 12px; font-weight: 800; color: var(--primary); }
-    .remove-note-btn { background: var(--danger); color: #fff; border: none; padding: 5px 10px; border-radius: 8px; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .remove-note-btn {
+      background: rgba(220,38,38,0.12); color: var(--danger); border: 1px solid rgba(220,38,38,0.25);
+      padding: 5px 10px; border-radius: 9px; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
     .note-editor-card .field-group { margin-bottom: 7px; }
     .note-editor-card .field-group:last-child { margin-bottom: 0; }
 
-    .admin-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; background: var(--card-soft); border-bottom: 1px solid var(--border); }
-    .admin-tab { padding: 8px 14px; border-radius: 999px; border: 1.4px solid var(--border); background: var(--card); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
-    .admin-tab.active { background: var(--primary); color: #fff; border-color: transparent; }
+    /* ===== لوحة المدير ===== */
+    .admin-tabs {
+      display: flex; flex-wrap: wrap; gap: 7px; padding: 11px 13px;
+      background: var(--surface-2); border-bottom: 1px solid var(--border);
+      position: sticky; top: 54px; z-index: 4;
+    }
+    .admin-tab {
+      padding: 8px 15px; border-radius: 999px; border: 1.4px solid var(--border-strong);
+      background: var(--surface); color: var(--text); font-family: inherit;
+      font-size: 12.5px; font-weight: 800; cursor: pointer; transition: 0.16s;
+    }
+    .admin-tab.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff;
+      border-color: transparent; box-shadow: 0 6px 16px -4px rgba(15,118,110,0.5);
+    }
     .admin-panel { padding: 14px; }
-    .audit-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 13px; }
+    .audit-item {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 11px 13px; margin-bottom: 9px; font-size: 13px;
+      border-right: 3px solid var(--primary);
+    }
     .audit-item strong { color: var(--primary); }
 
-    .login-body { padding: 16px; display: flex; flex-direction: column; gap: 6px; }
-    .login-body label { font-size: 12.5px; font-weight: 800; margin-top: 6px; color: var(--muted); }
-    .login-error { color: var(--danger); font-size: 13px; margin: 7px 0 0; font-weight: 800; word-break: break-word; }
+    /* ===== دخول المدير ===== */
+    .login-body { padding: 18px 16px; display: flex; flex-direction: column; gap: 6px; }
+    .login-body label { font-size: 12.5px; font-weight: 700; margin-top: 7px; color: var(--muted); }
+    .login-error { color: var(--danger); font-size: 12.5px; margin: 7px 0 0; font-weight: 700; word-break: break-word; }
 
+    /* ===== نافذة التأكيد ===== */
     .confirm-card {
-      max-width: 380px; width: 100%; padding: 24px 20px 20px;
-      text-align: center; border-radius: 20px; background: var(--card);
-      border: 1px solid var(--border); box-shadow: var(--shadow-lg); animation: popIn 0.2s ease;
+      max-width: 370px; width: calc(100% - 28px); padding: 24px 20px 20px;
+      text-align: center; border-radius: 24px; background: var(--surface);
+      border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+      animation: slideUp 0.2s ease;
     }
-    .confirm-icon { width: 60px; height: 60px; margin: 0 auto 12px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; background: rgba(15,118,110,0.1); }
-    .confirm-icon.danger { background: rgba(220,38,38,0.12); }
-    .confirm-card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
-    .confirm-card p { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; white-space: pre-line; line-height: 1.65; }
+    .confirm-icon {
+      width: 60px; height: 60px; margin: 0 auto 12px; border-radius: 20px;
+      display: flex; align-items: center; justify-content: center; font-size: 28px;
+      background: rgba(15,118,110,0.12); border: 1px solid var(--border);
+    }
+    .confirm-icon.danger { background: rgba(220,38,38,0.12); border-color: rgba(220,38,38,0.25); }
+    .confirm-card h3 { margin: 0 0 6px; font-size: 16.5px; font-weight: 800; }
+    .confirm-card p { margin: 0 0 16px; color: var(--muted); font-size: 13px; white-space: pre-line; line-height: 1.65; }
     .confirm-actions { display: flex; gap: 8px; justify-content: center; }
     .confirm-actions .btn { flex: 1; }
 
-    .offline-overlay { position: fixed; inset: 0; background: rgba(5,15,25,0.78); backdrop-filter: blur(6px); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 18px; }
-    .offline-box { background: var(--card); color: var(--text); border-radius: 22px; padding: 30px 22px; text-align: center; max-width: 340px; width: 100%; border: 1px solid var(--border); box-shadow: var(--shadow-lg); }
-    .offline-icon { width: 74px; height: 74px; margin: 0 auto 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; background: rgba(220,38,38,0.12); }
-    .offline-box h2 { margin: 0 0 8px; color: var(--danger); font-size: 19px; font-weight: 800; }
+    /* ===== انقطاع الإنترنت ===== */
+    .offline-overlay {
+      position: fixed; inset: 0; background: rgba(3, 10, 20, 0.80);
+      backdrop-filter: blur(8px); z-index: 200;
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+    }
+    .offline-box {
+      background: var(--surface); color: var(--text); border-radius: 24px;
+      padding: 30px 22px; text-align: center; max-width: 340px; width: 100%;
+      border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+      animation: slideUp 0.22s ease;
+    }
+    .offline-icon {
+      width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 24px;
+      display: flex; align-items: center; justify-content: center; font-size: 34px;
+      background: rgba(220,38,38,0.12); border: 1px solid rgba(220,38,38,0.25);
+    }
+    .offline-box h2 { margin: 0 0 7px; color: var(--danger); font-size: 18px; font-weight: 800; }
     .offline-box p { margin: 0 0 20px; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
 
+    /* ===== إشعار ===== */
     .toast {
-      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: #0f172a; color: #fff; padding: 11px 18px; border-radius: 999px;
-      font-size: 13.5px; font-weight: 600; z-index: 120; box-shadow: 0 10px 28px rgba(0,0,0,0.4);
-      max-width: 92%; text-align: center; direction: ltr; word-break: break-word;
+      font-size: 13px; font-weight: 600; z-index: 220; box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      max-width: 92%; text-align: center; direction: rtl; word-break: break-word;
+      border: 1px solid rgba(255,255,255,0.12);
     }
 
-    .diag-box { background: var(--card-soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 13px; direction: rtl; }
-    .diag-item { margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
-    .diag-status { font-weight: 800; padding: 3px 9px; border-radius: 999px; font-size: 11px; }
+    /* ===== التشخيص ===== */
+    .diag-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-top: 10px; font-size: 13px; direction: rtl; }
+    .diag-item { margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; }
+    .diag-status { font-weight: 800; padding: 3px 10px; border-radius: 999px; font-size: 11px; }
     .diag-ok { background: #dcfce7; color: #166534; }
     .diag-fail { background: #fee2e2; color: #991b1b; }
-    body.dark .diag-ok { background: #166534; color: #dcfce7; }
-    body.dark .diag-fail { background: #991b1b; color: #fee2e2; }
+    body.dark .diag-ok { background: rgba(22,101,52,0.5); color: #86efac; }
+    body.dark .diag-fail { background: rgba(153,27,27,0.5); color: #fca5a5; }
   </style>
 </head>
 <body>
 
+  <!-- شاشة البداية: دائرة تحميل فقط -->
+  <div id="bootLoader">
+    <div class="boot-spinner-wrap">
+      <div class="boot-ring"></div>
+      <div class="boot-core"></div>
+    </div>
+  </div>
+
   <header class="topbar">
     <div class="topbar-right">
-      <div class="counter-badge" id="totalCounter" title="اضغط لعرض كل السجلات">0</div>
+      <div class="counter-badge" id="totalCounter" title="اضغط لعرض كل السجلات">
+        <span>👥</span><span id="counterNumber">0</span>
+      </div>
     </div>
-    <h1 class="app-title">أرشيف بيانات الكادر</h1>
+    <div class="brand-wrap">
+      <div class="brand-logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <rect x="4" y="3" width="16" height="18" rx="3" stroke="#fff" stroke-width="1.7"/>
+          <circle cx="10" cy="10" r="2.2" fill="#fff"/>
+          <path d="M6.6 16.2c.6-2 1.8-3 3.4-3s2.8 1 3.4 3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M15.2 9h2.6M15.2 12h2.2M15.2 15h1.8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+      </div>
+      <h1 class="app-title">أرشيف بيانات الكادر</h1>
+    </div>
     <div class="topbar-left">
-      <button class="icon-btn" id="menuBtn" title="القائمة">☰</button>
+      <button class="icon-btn" id="menuBtn" title="القائمة" aria-label="القائمة">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
     </div>
   </header>
 
   <div class="drawer-overlay" id="drawerOverlay"></div>
   <aside class="drawer" id="drawer">
     <div class="drawer-header">
-      <span>القائمة</span>
+      <span>القائمة الرئيسية</span>
       <button class="icon-btn" id="closeDrawerBtn">✕</button>
     </div>
     <nav class="drawer-nav">
@@ -310,7 +571,11 @@
   <main class="container">
     <section class="search-section">
       <div class="search-box">
-        <input type="text" id="searchInput" placeholder="اكتب الاسم أو الرقم الوظيفي أو رقم الهوية..." autocomplete="off" />
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none">
+          <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="ابحث بالاسم أو الرقم الوظيفي أو الهوية..." autocomplete="off" />
         <button id="clearSearchBtn" class="clear-btn" title="مسح">✕</button>
       </div>
     </section>
@@ -343,26 +608,28 @@
     </section>
   </main>
 
+  <!-- بطاقة الموظف -->
   <div class="modal-overlay hidden" id="cardModal">
     <div class="modal-card" id="printableCard">
       <div class="modal-header">
-        <h2>بطاقة بيانات الكادر</h2>
+        <h2>🪪 بطاقة بيانات الكادر</h2>
         <button class="icon-btn" id="closeCardModal">✕</button>
       </div>
       <div class="card-content" id="cardContent"></div>
       <div class="modal-footer">
         <button class="btn btn-primary" id="exportPdfBtn">💾 حفظ كـ PDF</button>
-        <button class="btn btn-primary hidden" id="editFromCardBtn" style="background:var(--accent);">✏️ تعديل</button>
+        <button class="btn btn-primary hidden" id="editFromCardBtn" style="background:linear-gradient(135deg,#0369a1,#0284c7);">✏️ تعديل</button>
         <button class="btn btn-danger hidden" id="deleteFromCardBtn">🗑️ حذف</button>
         <button class="btn btn-secondary" id="closeCardBtn">إغلاق</button>
       </div>
     </div>
   </div>
 
+  <!-- دخول المدير -->
   <div class="modal-overlay hidden" id="loginModal">
     <div class="modal-card small-card">
       <div class="modal-header">
-        <h2>دخول المدير</h2>
+        <h2>🔐 دخول المدير</h2>
         <button class="icon-btn" id="closeLoginModal">✕</button>
       </div>
       <div class="login-body">
@@ -376,6 +643,7 @@
     </div>
   </div>
 
+  <!-- تشخيص -->
   <div class="modal-overlay hidden" id="diagModal">
     <div class="modal-card small-card">
       <div class="modal-header">
@@ -386,21 +654,22 @@
     </div>
   </div>
 
+  <!-- جميع السجلات -->
   <div class="modal-overlay hidden" id="allStaffModal">
     <div class="modal-card wide-card">
       <div class="modal-header">
-        <h2>جميع السجلات</h2>
+        <h2>📋 جميع السجلات</h2>
         <button class="icon-btn" id="closeAllStaffModal">✕</button>
       </div>
       <div class="admin-panel">
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-          <input type="text" id="allStaffSearchInput" placeholder="ابحث بالاسم أو الرقم الوظيفي..." style="flex:1;min-width:160px;padding:10px 12px;border:1.5px solid var(--border);border-radius:11px;background:var(--card);color:var(--text);font-family:inherit;font-size:14.5px;outline:none;" />
+          <input type="text" id="allStaffSearchInput" class="search-inline" placeholder="ابحث بالاسم أو الرقم الوظيفي..." style="flex:1;min-width:160px;" />
           <button class="btn btn-primary" id="allStaffSearchBtn">بحث</button>
-          <button class="btn btn-secondary" id="allStaffReloadBtn">🔄 إعادة تحميل</button>
+          <button class="btn btn-secondary" id="allStaffReloadBtn">🔄 تحديث</button>
         </div>
-        <div id="allStaffLoading" class="empty-state" style="padding:20px;"><p>جاري التحميل...</p></div>
-        <div id="allStaffEmpty" class="empty-state hidden" style="padding:20px;"><p>لا توجد سجلات.</p></div>
-        <div class="table-wrap hidden" id="allStaffTableWrap" style="border:1px solid var(--border);border-radius:14px;max-height:60vh;overflow:auto;">
+        <div id="allStaffLoading" class="empty-state" style="padding:22px;"><p>جاري التحميل...</p></div>
+        <div id="allStaffEmpty" class="empty-state hidden" style="padding:22px;"><p>لا توجد سجلات.</p></div>
+        <div class="table-wrap hidden" id="allStaffTableWrap" style="border:1px solid var(--border);border-radius:16px;max-height:58vh;overflow:auto;">
           <table class="data-table" style="min-width:720px;">
             <thead><tr><th>#</th><th>الاسم</th><th>الرقم الوظيفي</th><th>القسم</th><th>نوع التعيين</th><th>إجراءات</th></tr></thead>
             <tbody id="allStaffBody"></tbody>
@@ -410,10 +679,11 @@
     </div>
   </div>
 
+  <!-- لوحة المدير -->
   <div class="modal-overlay hidden" id="adminModal">
     <div class="modal-card wide-card">
       <div class="modal-header">
-        <h2>لوحة المدير</h2>
+        <h2>🛡️ لوحة المدير</h2>
         <button class="icon-btn" id="closeAdminModal">✕</button>
       </div>
       <div class="admin-tabs">
@@ -424,14 +694,14 @@
 
       <div class="admin-panel" id="tab-records">
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-          <input type="text" id="adminSearchInput" placeholder="ابحث بالاسم أو الرقم الوظيفي أو الهوية..." style="flex:1;min-width:160px;padding:10px 12px;border:1.5px solid var(--border);border-radius:11px;background:var(--card);color:var(--text);font-family:inherit;font-size:14.5px;outline:none;" />
+          <input type="text" id="adminSearchInput" class="search-inline" placeholder="ابحث بالاسم أو الرقم الوظيفي أو الهوية..." style="flex:1;min-width:160px;" />
           <button class="btn btn-primary" id="adminSearchBtn">بحث</button>
           <button class="btn btn-secondary" id="adminLoadAllBtn">عرض الكل</button>
         </div>
-        <div id="adminRecordsEmpty" class="empty-state" style="padding:20px;">
+        <div id="adminRecordsEmpty" class="empty-state" style="padding:22px;">
           <p>اكتب للبحث أو اضغط «عرض الكل» لإدارة السجلات.</p>
         </div>
-        <div class="table-wrap hidden" id="adminTableWrap" style="border:1px solid var(--border);border-radius:14px;">
+        <div class="table-wrap hidden" id="adminTableWrap" style="border:1px solid var(--border);border-radius:16px;">
           <table class="data-table" style="min-width:720px;">
             <thead><tr><th>#</th><th>الاسم</th><th>الرقم الوظيفي</th><th>القسم</th><th>نوع التعيين</th><th>إجراءات</th></tr></thead>
             <tbody id="adminRecordsBody"></tbody>
@@ -444,7 +714,7 @@
           <input type="hidden" id="editStaffId" />
 
           <div class="form-section">
-            <h3>1) البيانات الشخصية</h3>
+            <h3><span class="step-badge">1</span> البيانات الشخصية</h3>
             <div class="form-grid">
               <div class="field-group full">
                 <label>الاسم الرباعي واللقب</label>
@@ -486,7 +756,7 @@
           </div>
 
           <div class="form-section">
-            <h3>2) البيانات الوظيفية</h3>
+            <h3><span class="step-badge">2</span> البيانات الوظيفية</h3>
             <div class="form-grid">
               <div class="field-group">
                 <label>الرقم الوظيفي</label>
@@ -528,7 +798,7 @@
           </div>
 
           <div class="form-section">
-            <h3>3) بيانات التواصل</h3>
+            <h3><span class="step-badge">3</span> بيانات التواصل</h3>
             <div class="form-grid">
               <div class="address-box">
                 <span class="address-box-title">مكان السكن الحالي</span>
@@ -558,7 +828,7 @@
           </div>
 
           <div class="form-section">
-            <h3>4) التحصيل الدراسي</h3>
+            <h3><span class="step-badge">4</span> التحصيل الدراسي</h3>
             <div class="form-grid">
               <div class="field-group">
                 <label>التحصيل الدراسي</label>
@@ -580,7 +850,7 @@
           </div>
 
           <div class="form-section">
-            <h3>5) الملاحظات</h3>
+            <h3><span class="step-badge">5</span> الملاحظات</h3>
             <button type="button" class="add-note-btn" id="addNoteBtn">➕ إضافة ملاحظة</button>
             <div class="notes-container" id="notesContainer"></div>
           </div>
@@ -598,6 +868,7 @@
     </div>
   </div>
 
+  <!-- نافذة التأكيد -->
   <div class="modal-overlay hidden" id="confirmModal">
     <div class="confirm-card">
       <div class="confirm-icon" id="confirmIcon">⚠️</div>
@@ -610,12 +881,13 @@
     </div>
   </div>
 
+  <!-- رسالة انقطاع الإنترنت -->
   <div class="offline-overlay hidden" id="offlineOverlay">
     <div class="offline-box">
       <div class="offline-icon">📶</div>
-      <h2>انقطع الاتصال بالإنترنت</h2>
-      <p>يرجى التحقق من اتصالك بالشبكة، ثم اضغط «إعادة المحاولة».</p>
-      <button class="btn btn-primary" id="retryNetworkBtn">🔄 إعادة المحاولة</button>
+      <h2>لا يوجد اتصال إنترنت</h2>
+      <p>يرجى المحاولة مرة أخرى</p>
+      <button class="btn btn-primary full-width" id="retryNetworkBtn">🔄 إعادة المحاولة</button>
     </div>
   </div>
 
@@ -651,9 +923,11 @@
     let searchDebounceTimer = null;
     let allStaffCache = [];
     let confirmResolver = null;
+    let bootDone = false;
 
     const $ = (id) => document.getElementById(id);
 
+    const bootLoader = $("bootLoader");
     const searchInput = $("searchInput");
     const clearSearchBtn = $("clearSearchBtn");
     const initialState = $("initialState");
@@ -662,6 +936,7 @@
     const resultsBody = $("resultsBody");
     const resultsCountText = $("resultsCountText");
     const totalCounter = $("totalCounter");
+    const counterNumber = $("counterNumber");
 
     const menuBtn = $("menuBtn"), drawer = $("drawer"), drawerOverlay = $("drawerOverlay"), closeDrawerBtn = $("closeDrawerBtn");
     const navSearch = $("navSearch");
@@ -700,6 +975,15 @@
 
     const confirmModal = $("confirmModal"), confirmIcon = $("confirmIcon"), confirmTitle = $("confirmTitle");
     const confirmMessage = $("confirmMessage"), confirmCancelBtn = $("confirmCancelBtn"), confirmOkBtn = $("confirmOkBtn");
+
+    // ===== شاشة البداية =====
+    function hideBootLoader() {
+      if (bootDone) return;
+      bootDone = true;
+      bootLoader.classList.add("fade-out");
+      setTimeout(() => { bootLoader.style.display = "none"; }, 500);
+    }
+    setTimeout(hideBootLoader, 4500);
 
     function showToast(msg, duration = 3000) {
       toast.textContent = msg;
@@ -813,12 +1097,25 @@
     function initDarkMode() { if (localStorage.getItem("kader_dark") === "1") applyDarkMode(true); }
     function toggleDarkMode() { applyDarkMode(!document.body.classList.contains("dark")); closeAllMenus(); }
 
-    function updateOnlineStatus() { offlineOverlay.classList.toggle("hidden", navigator.onLine); }
-    window.addEventListener("online", () => { updateOnlineStatus(); showToast("تم استعادة الاتصال ✅"); });
-    window.addEventListener("offline", updateOnlineStatus);
+    function updateOnlineStatus() {
+      const offline = !navigator.onLine;
+      offlineOverlay.classList.toggle("hidden", !offline);
+    }
+    window.addEventListener("online", () => {
+      updateOnlineStatus();
+      showToast("تم استعادة الاتصال بالإنترنت ✅");
+    });
+    window.addEventListener("offline", () => {
+      updateOnlineStatus();
+    });
     retryNetworkBtn.addEventListener("click", () => {
-      if (navigator.onLine) { offlineOverlay.classList.add("hidden"); showToast("الاتصال متوفر ✅"); }
-      else showToast("لا يزال الاتصال غير متوفر ❌");
+      if (navigator.onLine) {
+        offlineOverlay.classList.add("hidden");
+        showToast("الاتصال متوفر ✅");
+        window.location.reload();
+      } else {
+        showToast("لا يوجد اتصال إنترنت — يرجى المحاولة مرة أخرى ❌");
+      }
     });
 
     function openDrawer() { drawer.classList.add("open"); drawerOverlay.classList.add("open"); }
@@ -908,6 +1205,9 @@
         console.error("Login error:", err.code, err.message);
         loginError.textContent = "خطأ: " + (err.code || err.message);
         loginError.classList.remove("hidden");
+        if (err.code === "auth/network-request-failed" || !navigator.onLine) {
+          updateOnlineStatus();
+        }
       } finally {
         loginSubmitBtn.disabled = false; loginSubmitBtn.textContent = "دخول";
       }
@@ -918,9 +1218,20 @@
         currentUser = user;
         await checkAdminStatus(user);
         await loadCounter();
+        hideBootLoader();
       } else {
-        try { await signInAnonymously(auth); }
-        catch (e) { console.error("Anonymous auth error:", e.code, e.message); showToast("خطأ: " + (e.code || e.message), 8000); }
+        try {
+          await signInAnonymously(auth);
+          hideBootLoader();
+        } catch (e) {
+          console.error("Anonymous auth error:", e.code, e.message);
+          hideBootLoader();
+          if (e.code === "auth/network-request-failed" || !navigator.onLine) {
+            updateOnlineStatus();
+          } else {
+            showToast("خطأ: " + (e.code || e.message), 8000);
+          }
+        }
       }
     });
 
@@ -931,7 +1242,8 @@
     async function loadCounter() {
       try {
         const counterDoc = await getDoc(doc(db, "meta", "counters"));
-        if (counterDoc.exists()) totalCounter.textContent = counterDoc.data().staffCount || 0;
+        const count = counterDoc.exists() ? (counterDoc.data().staffCount || 0) : 0;
+        counterNumber.textContent = count;
       } catch (e) { console.warn(e); }
     }
 
@@ -985,7 +1297,7 @@
           <td>${escapeHtml(item.jobStatus || "-")}</td>
           <td>
             <button class="btn-view">عرض</button>
-            ${isAdmin ? '<button class="btn-edit-sm">تعديل</button><button class="btn-danger btn-view" style="background:var(--danger);">حذف</button>' : ''}
+            ${isAdmin ? '<button class="btn-edit-sm">تعديل</button><button class="btn-danger btn-view" style="background:var(--danger);box-shadow:none;">حذف</button>' : ''}
           </td>
         `;
         const btns = tr.querySelectorAll("button");
@@ -1049,7 +1361,9 @@
         currentResults = list;
         renderResults(currentResults);
       } catch (e) {
-        console.error(e); showToast("خطأ بحث: " + (e.code || e.message), 6000);
+        console.error(e);
+        if (e.code === "unavailable" || !navigator.onLine) updateOnlineStatus();
+        showToast("خطأ بحث: " + (e.code || e.message), 6000);
       }
     }
 
@@ -1120,6 +1434,11 @@
       return rows;
     }
 
+    function getInitial(name) {
+      const s = String(name || "").trim();
+      return s ? s.charAt(0) : "ك";
+    }
+
     function buildNotesHtml(item, mode) {
       const notesList = Array.isArray(item.notesList) ? item.notesList : [];
       const legacy = item.notes && String(item.notes).trim() !== "" ? item.notes : "";
@@ -1127,21 +1446,21 @@
       if (!hasNotes) return "";
 
       if (mode === "pdf") {
-        let h = `<div style="margin-top:14px;"><h4 style="margin:0 0 8px;font-size:15px;color:#0f766e;font-weight:800;">الملاحظات</h4>`;
+        let h = `<div style="margin-top:16px;"><div style="font-size:14px;color:#0f766e;font-weight:800;margin-bottom:8px;">الملاحظات</div>`;
         if (notesList.length) {
           notesList.forEach((n) => {
-            h += `<div style="background:#f7fbfc;border:1px solid #d5dde5;border-radius:10px;padding:8px 12px;margin-bottom:8px;">`;
-            if (n.title) h += `<div style="font-weight:800;color:#0f766e;margin-bottom:4px;font-size:13.5px;">${escapeHtml(n.title)}</div>`;
-            h += `<div style="white-space:pre-wrap;word-break:break-word;font-size:13.5px;">${escapeHtml(n.text || "")}</div></div>`;
+            h += `<div style="background:#f8fafc;border:1px solid #cbd5e1;border-right:3px solid #0f766e;border-radius:12px;padding:10px 12px;margin-bottom:8px;">`;
+            if (n.title) h += `<div style="font-weight:800;color:#0f766e;margin-bottom:3px;font-size:13px;">${escapeHtml(n.title)}</div>`;
+            h += `<div style="white-space:pre-wrap;word-break:break-word;font-size:13px;color:#0f172a;">${escapeHtml(n.text || "")}</div></div>`;
           });
         } else if (legacy) {
-          h += `<div style="background:#f7fbfc;border:1px solid #d5dde5;border-radius:10px;padding:8px 12px;margin-bottom:8px;"><div style="white-space:pre-wrap;word-break:break-word;font-size:13.5px;">${escapeHtml(legacy)}</div></div>`;
+          h += `<div style="background:#f8fafc;border:1px solid #cbd5e1;border-right:3px solid #0f766e;border-radius:12px;padding:10px 12px;margin-bottom:8px;"><div style="white-space:pre-wrap;word-break:break-word;font-size:13px;color:#0f172a;">${escapeHtml(legacy)}</div></div>`;
         }
         h += `</div>`;
         return h;
       }
 
-      let h = `<div class="notes-display-section"><h4>الملاحظات</h4>`;
+      let h = `<div class="notes-display-section"><h4>📝 الملاحظات</h4>`;
       if (notesList.length) {
         notesList.forEach((n) => {
           h += `<div class="note-display-item">${n.title ? `<span class="note-title">${escapeHtml(n.title)}</span>` : ""}<span class="note-text">${escapeHtml(n.text || "")}</span></div>`;
@@ -1158,9 +1477,12 @@
       const rows = buildCardRows(item);
       const notesHtml = buildNotesHtml(item, "screen");
       cardContent.innerHTML = `
-        <div class="card-title-block">
-          <h3>${escapeHtml(item.fullName || "بدون اسم")}</h3>
-          <span>${escapeHtml(item.jobTitle || "")} ${item.department ? "- " + escapeHtml(item.department) : ""}</span>
+        <div class="profile-hero">
+          <div class="avatar-circle">${escapeHtml(getInitial(item.fullName))}</div>
+          <div class="profile-info">
+            <h3>${escapeHtml(item.fullName || "بدون اسم")}</h3>
+            <span>${escapeHtml(item.jobTitle || "")} ${item.department ? "- " + escapeHtml(item.department) : ""}</span>
+          </div>
         </div>
         <div class="info-grid">
           ${rows.map((r) => `<div class="info-item ${r.full ? "full" : ""}"><span class="label">${r.label}</span><span class="value">${escapeHtml(r.display)}</span></div>`).join("")}
@@ -1174,30 +1496,47 @@
     closeCardModal.addEventListener("click", () => cardModal.classList.add("hidden"));
     closeCardBtn.addEventListener("click", () => cardModal.classList.add("hidden"));
 
-    // ================= تصدير PDF =================
+    // ================= تصدير PDF (إصلاح فارغ) =================
     function buildPdfHTML(item) {
       const rows = buildCardRows(item);
       const notesHtml = buildNotesHtml(item, "pdf");
       const printDate = new Date().toLocaleDateString("ar-IQ");
+      const initial = escapeHtml(getInitial(item.fullName));
+
       return `
-        <div style="font-family:'Cairo',Tahoma,sans-serif;direction:rtl;color:#000;background:#ffffff;padding:14px;">
-          <div style="text-align:center;border-bottom:2px solid #0f766e;padding-bottom:10px;margin-bottom:14px;">
-            <h1 style="margin:0 0 4px;font-size:19px;color:#0f766e;font-weight:800;">أرشيف بيانات الكادر</h1>
-            <div style="font-size:12px;color:#444;">بطاقة بيانات الموظف - تاريخ التصدير: ${escapeHtml(printDate)}</div>
+        <div style="font-family:'Cairo',Tahoma,sans-serif;direction:rtl;color:#0f172a;background:#ffffff;padding:18px 16px;width:800px;box-sizing:border-box;">
+          <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #0f766e;padding-bottom:12px;margin-bottom:16px;">
+            <div style="text-align:right;">
+              <div style="font-size:20px;font-weight:800;color:#0f766e;margin:0;">أرشيف بيانات الكادر</div>
+              <div style="font-size:12px;color:#475569;margin-top:3px;">بطاقة بيانات الموظف</div>
+            </div>
+            <div style="text-align:left;font-size:11.5px;color:#475569;">
+              تاريخ التصدير: ${escapeHtml(printDate)}
+            </div>
           </div>
-          <div style="text-align:center;padding:8px 0 12px;margin-bottom:14px;border-bottom:1px dashed #999;">
-            <h2 style="margin:0 0 4px;font-size:21px;font-weight:800;">${escapeHtml(item.fullName || "بدون اسم")}</h2>
-            <span style="font-size:13px;color:#555;">${escapeHtml(item.jobTitle || "")} ${item.department ? "- " + escapeHtml(item.department) : ""}</span>
+
+          <div style="display:flex;align-items:center;gap:14px;background:#f0fdfa;border:1px solid #99f6e4;border-radius:16px;padding:14px;margin-bottom:16px;">
+            <div style="width:58px;height:58px;border-radius:50%;background:#0f766e;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex-shrink:0;">
+              ${initial}
+            </div>
+            <div style="min-width:0;">
+              <div style="font-size:19px;font-weight:800;color:#0f172a;word-break:break-word;">${escapeHtml(item.fullName || "بدون اسم")}</div>
+              <div style="font-size:12.5px;color:#475569;margin-top:3px;font-weight:600;">
+                ${escapeHtml(item.jobTitle || "")} ${item.department ? "- " + escapeHtml(item.department) : ""}
+              </div>
+            </div>
           </div>
+
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             ${rows.map((r) => {
-              const style = `box-sizing:border-box;${r.full ? "flex:1 1 100%;max-width:100%;" : "flex:1 1 calc(50% - 4px);max-width:calc(50% - 4px);min-width:calc(50% - 4px);"}background:#f7fbfc;border:1px solid #d5dde5;border-radius:10px;padding:8px 12px;`;
+              const style = `box-sizing:border-box;${r.full ? "width:100%;" : "width:calc(50% - 4px);"}background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:9px 12px;`;
               return `<div style="${style}">
-                <div style="font-size:11px;color:#555;margin-bottom:2px;font-weight:700;">${r.label}</div>
-                <div style="font-size:14px;font-weight:800;word-break:break-word;">${escapeHtml(r.display)}</div>
+                <div style="font-size:11px;color:#64748b;margin-bottom:2px;font-weight:700;">${r.label}</div>
+                <div style="font-size:13.5px;font-weight:800;color:#0f172a;word-break:break-word;">${escapeHtml(r.display)}</div>
               </div>`;
             }).join("")}
           </div>
+
           ${notesHtml}
         </div>
       `;
@@ -1216,32 +1555,29 @@
       const cap = window.Capacitor;
       const isNative = cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform();
 
-      if (isNative && cap.Plugins) {
+      if (isNative && cap.Plugins && cap.Plugins.Filesystem && cap.Plugins.Share) {
         try {
           const Filesystem = cap.Plugins.Filesystem;
           const Share = cap.Plugins.Share;
-          if (Filesystem && Share) {
-            const base64 = await blobToBase64(blob);
-            const dataOnly = String(base64).split(",")[1] || "";
-            const res = await Filesystem.writeFile({
-              path: filename,
-              data: dataOnly,
-              directory: "CACHE",
-              recursive: true
-            });
-            await Share.share({
-              title: "بطاقة بيانات الكادر",
-              dialogTitle: "حفظ أو مشاركة PDF",
-              files: [res.uri]
-            });
-            return;
-          }
+          const base64 = await blobToBase64(blob);
+          const dataOnly = String(base64).split(",")[1] || "";
+          const res = await Filesystem.writeFile({
+            path: filename,
+            data: dataOnly,
+            directory: "CACHE",
+            recursive: true
+          });
+          await Share.share({
+            title: "بطاقة بيانات الكادر",
+            dialogTitle: "حفظ أو مشاركة PDF",
+            files: [res.uri]
+          });
+          return;
         } catch (e) {
-          console.warn("Capacitor PDF save failed, fallback to browser:", e);
+          console.warn("Capacitor PDF save failed, fallback browser:", e);
         }
       }
 
-      // Fallback: browser download
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -1252,43 +1588,82 @@
       setTimeout(() => {
         try { a.remove(); } catch {}
         URL.revokeObjectURL(url);
-      }, 1500);
+      }, 2000);
     }
 
     async function exportCardToPDF() {
       if (!currentCardItem) return showToast("لم يتم تحديد سجل");
-      if (typeof window.html2pdf !== "function") {
-        return showToast("مكتبة PDF لم تُحمّل بعد، تحقق من الإنترنت وحاول مرة أخرى");
+      if (typeof window.html2canvas !== "function" || !window.jspdf || !window.jspdf.jsPDF) {
+        return showToast("مكتبة PDF لم تُحمّل، تحقق من الإنترنت وأعد المحاولة", 5000);
       }
 
       const item = currentCardItem;
-      showToast("جاري إنشاء ملف PDF...", 5000);
+      exportPdfBtn.disabled = true;
+      exportPdfBtn.textContent = "⏳ جاري الإنشاء...";
+      showToast("جاري إنشاء ملف PDF...", 4000);
 
-      const holder = document.createElement("div");
-      holder.style.cssText = "position:absolute;left:-9999px;top:0;width:794px;background:#ffffff;color:#000000;direction:rtl;font-family:'Cairo',Tahoma,sans-serif;";
-      holder.innerHTML = buildPdfHTML(item);
-      document.body.appendChild(holder);
-
-      const safeName = String(item.fullName || "كادر").replace(/[\\/:*?"<>|]/g, "_").trim() || "كادر";
-      const filename = `بطاقة_${safeName}.pdf`;
-
-      const opt = {
-        margin: [6, 6, 6, 6],
-        filename,
-        image: { type: "jpeg", quality: 0.95 },
-        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff", windowWidth: 794 },
-        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
-      };
+      const stage = document.createElement("div");
+      stage.id = "pdfStage";
+      stage.style.cssText = "position:fixed;top:0;left:0;width:800px;z-index:99999;background:#ffffff;color:#0f172a;opacity:0.001;pointer-events:none;overflow:visible;";
+      stage.innerHTML = buildPdfHTML(item);
+      document.body.appendChild(stage);
 
       try {
-        const pdfBlob = await window.html2pdf().set(opt).from(holder).outputPdf("blob");
-        await saveOrSharePdf(pdfBlob, filename);
-        showToast("تم إنشاء PDF ✅");
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+        const canvas = await window.html2canvas(stage, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: "#ffffff",
+          width: 800,
+          windowWidth: 800,
+          logging: false
+        });
+
+        stage.remove();
+
+        const imgData = canvas.toDataURL("image/jpeg", 0.95);
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF("p", "mm", "a4");
+
+        const pageW = 210;
+        const pageH = 297;
+        const margin = 10;
+        const maxW = pageW - margin * 2;
+        const maxH = pageH - margin * 2;
+
+        const imgW = canvas.width;
+        const imgH = canvas.height;
+
+        let pdfW = maxW;
+        let pdfH = (imgH * pdfW) / imgW;
+
+        if (pdfH > maxH) {
+          pdfH = maxH;
+          pdfW = (imgW * pdfH) / imgH;
+        }
+
+        const x = (pageW - pdfW) / 2;
+        const y = margin;
+
+        pdf.addImage(imgData, "JPEG", x, y, pdfW, pdfH);
+
+        const safeName = String(item.fullName || "كادر").replace(/[\\/:*?"<>|]/g, "_").trim() || "كادر";
+        const filename = `بطاقة_${safeName}.pdf`;
+
+        const blob = pdf.output("blob");
+        await saveOrSharePdf(blob, filename);
+        showToast("تم إنشاء ملف PDF بنجاح ✅");
       } catch (err) {
         console.error("PDF error:", err);
+        try { stage.remove(); } catch {}
         showToast("تعذر إنشاء PDF: " + (err && err.message ? err.message : err), 6000);
       } finally {
-        holder.remove();
+        exportPdfBtn.disabled = false;
+        exportPdfBtn.textContent = "💾 حفظ كـ PDF";
       }
     }
 
@@ -1330,8 +1705,7 @@
         await deleteDoc(doc(db, "staff", item.id));
         await addAudit("delete", item.id, item.fullName || "", "حذف سجل موظف");
         await setDoc(doc(db, "meta", "counters"), { staffCount: increment(-1) }, { merge: true });
-        const cDoc = await getDoc(doc(db, "meta", "counters"));
-        if (cDoc.exists()) totalCounter.textContent = cDoc.data().staffCount || 0;
+        await loadCounter();
         showToast("تم حذف السجل ✅");
         if (typeof onDeleted === "function") onDeleted();
       } catch (e) {
@@ -1381,7 +1755,7 @@
           <td>
             <button class="btn-view">عرض</button>
             <button class="btn-edit-sm">تعديل</button>
-            <button class="btn-danger btn-view" style="background:var(--danger);">حذف</button>
+            <button class="btn-danger btn-view" style="background:var(--danger);box-shadow:none;">حذف</button>
           </td>
         `;
         const buttons = tr.querySelectorAll("button");
@@ -1527,8 +1901,7 @@
           });
           await addAudit("add", ref.id, data.fullName || "", "إضافة موظف جديد");
           await setDoc(doc(db, "meta", "counters"), { staffCount: increment(1) }, { merge: true });
-          const cDoc = await getDoc(doc(db, "meta", "counters"));
-          if (cDoc.exists()) totalCounter.textContent = cDoc.data().staffCount || 0;
+          await loadCounter();
           showToast("تمت إضافة الكادر ✅");
         }
         resetStaffForm();
