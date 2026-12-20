@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.js"></script>
   <style>
     :root {
       --bg: #f5f3ff;
@@ -534,7 +534,8 @@
       </div>
       <div class="card-content" id="cardContent"></div>
       <div class="modal-footer">
-        <button class="btn btn-primary" id="exportPdfBtn" style="background:linear-gradient(135deg,#7c3aed,#db2777);">💾 حفظ كـ PDF</button>
+        <button class="btn btn-primary" id="exportPngBtn" style="background:linear-gradient(135deg,#10b981,#059669);">🖼️ حفظ كصورة PNG</button>
+        <button class="btn btn-primary" id="exportWordBtn" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);">📝 حفظ كملف Word</button>
         <button class="btn btn-primary hidden" id="editFromCardBtn" style="background:linear-gradient(135deg,#0ea5e9,#0284c7);">✏️ تعديل</button>
         <button class="btn btn-danger hidden" id="deleteFromCardBtn">🗑️ حذف</button>
         <button class="btn btn-secondary" id="closeCardBtn">إغلاق</button>
@@ -861,7 +862,8 @@
     const navLogout = $("navLogout");
 
     const cardModal = $("cardModal"), cardContent = $("cardContent"), closeCardModal = $("closeCardModal"), closeCardBtn = $("closeCardBtn");
-    const exportPdfBtn = $("exportPdfBtn"), editFromCardBtn = $("editFromCardBtn"), deleteFromCardBtn = $("deleteFromCardBtn");
+    const exportPngBtn = $("exportPngBtn"), exportWordBtn = $("exportWordBtn");
+    const editFromCardBtn = $("editFromCardBtn"), deleteFromCardBtn = $("deleteFromCardBtn");
 
     const loginModal = $("loginModal"), closeLoginModal = $("closeLoginModal"), loginEmail = $("loginEmail"), loginPassword = $("loginPassword");
     const loginError = $("loginError"), loginSubmitBtn = $("loginSubmitBtn");
@@ -1436,130 +1438,7 @@
     closeCardModal.addEventListener("click", () => cardModal.classList.add("hidden"));
     closeCardBtn.addEventListener("click", () => cardModal.classList.add("hidden"));
 
-    // ================= تصدير PDF (نسخة جديدة بسيطة وموثوقة) =================
-    const PDF_FONT_STACK = "Cairo, Tahoma, sans-serif";
-
-    function pdfCellStyle(isFull) {
-      return `box-sizing:border-box;${isFull ? "width:100%;" : "width:calc(50% - 4px);"}background:#ffffff;border:1px solid #000000;padding:8px 10px;`;
-    }
-
-    function pdfRenderCell(label, display, isFull) {
-      return `<div style="${pdfCellStyle(isFull)}">
-        <div style="font-size:10px;font-weight:700;color:#000000;margin-bottom:2px;font-family:${PDF_FONT_STACK};">${escapeHtml(label)}</div>
-        <div style="font-size:13px;font-weight:800;color:#000000;word-break:break-word;font-family:${PDF_FONT_STACK};">${escapeHtml(display)}</div>
-      </div>`;
-    }
-
-    function pdfRowToHtml(pairs, forceWidth) {
-      const cellsHtml = pairs.map(([label, display, isFull]) => pdfRenderCell(label, display, isFull)).join("");
-      return `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;width:100%;">${cellsHtml}</div>`;
-    }
-
-    function buildPdfPage1(item) {
-      const dateStr = new Date().toLocaleDateString("ar-IQ");
-      const initial = escapeHtml(getInitial(item.fullName));
-      const items = [];
-      const keysPage1 = [
-        "fullName","motherName","birthDate","nationalId","gender","birthPlace",
-        "maritalStatus","childrenCount","wifeName","jobNumber","jobTitle","department",
-        "workplace","hireDate","startDate","jobStatus","employmentStatus","grade","phone"
-      ];
-      keysPage1.forEach((k) => {
-        const entry = CARD_FIELDS.find(f => f[1] === k);
-        if (!entry) return;
-        const [label, key, full] = entry;
-        const val = item[key];
-        const display = (val !== undefined && val !== null && String(val).trim() !== "") ? String(val) : "—";
-        items.push([label, display, !!full]);
-      });
-
-      // Pair non-full fields
-      const rows = [];
-      let i = 0;
-      while (i < items.length) {
-        const cur = items[i];
-        if (cur[2]) { rows.push([cur]); i++; continue; }
-        const next = items[i + 1];
-        if (next && !next[2]) { rows.push([cur, next]); i += 2; }
-        else { rows.push([cur]); i++; }
-      }
-
-      const rowsHtml = rows.map((row) => pdfRowToHtml(row)).join("");
-
-      return `<div style="width:800px;box-sizing:border-box;background:#ffffff;color:#000000;font-family:${PDF_FONT_STACK};direction:rtl;padding:14px 16px;">
-        <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000000;padding-bottom:10px;margin-bottom:14px;">
-          <div>
-            <div style="font-size:20px;font-weight:800;">أرشيف بيانات الكادر</div>
-            <div style="font-size:12px;font-weight:700;margin-top:2px;">بطاقة بيانات الموظف</div>
-          </div>
-          <div style="font-size:11.5px;font-weight:700;">تاريخ التصدير: ${escapeHtml(dateStr)}</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:14px;border:1px solid #000000;padding:12px 14px;margin-bottom:14px;">
-          <div style="width:58px;height:58px;border-radius:50%;border:2px solid #000000;background:#ffffff;color:#000000;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex-shrink:0;font-family:${PDF_FONT_STACK};">${initial}</div>
-          <div style="min-width:0;">
-            <div style="font-size:18px;font-weight:800;word-break:break-word;">${escapeHtml(item.fullName || "بدون اسم")}</div>
-            <div style="font-size:12.5px;font-weight:700;margin-top:2px;">${escapeHtml(item.jobTitle || "")} ${item.department ? "- " + escapeHtml(item.department) : ""}</div>
-          </div>
-        </div>
-        ${rowsHtml}
-      </div>`;
-    }
-
-    function buildPdfPage2(item) {
-      const keysPage2 = ["phoneAlt","email","qualification","university","graduationYear","specialization"];
-      const items = [];
-      keysPage2.forEach((k) => {
-        const entry = CARD_FIELDS.find(f => f[1] === k);
-        if (!entry) return;
-        const [label, key, full] = entry;
-        const val = item[key];
-        const display = (val !== undefined && val !== null && String(val).trim() !== "") ? String(val) : "—";
-        items.push([label, display, !!full]);
-      });
-
-      const rows = [];
-      let i = 0;
-      while (i < items.length) {
-        const cur = items[i];
-        if (cur[2]) { rows.push([cur]); i++; continue; }
-        const next = items[i + 1];
-        if (next && !next[2]) { rows.push([cur, next]); i += 2; }
-        else { rows.push([cur]); i++; }
-      }
-
-      const rowsHtml = rows.map((row) => pdfRowToHtml(row)).join("");
-
-      const addressStr = buildAddressString(item);
-      const addressHtml = pdfRenderCell("مكان السكن الحالي", addressStr || "—", true);
-
-      const notesList = Array.isArray(item.notesList) ? item.notesList : [];
-      const legacy = item.notes && String(item.notes).trim() !== "" ? item.notes : "";
-      let notesHtml = "";
-      if (notesList.length > 0 || legacy) {
-        notesHtml = `<div style="margin-top:12px;">
-          <div style="font-size:14px;font-weight:800;color:#000000;border-bottom:1px solid #000000;padding-bottom:6px;margin-bottom:8px;font-family:${PDF_FONT_STACK};">الملاحظات</div>`;
-        if (notesList.length > 0) {
-          notesList.forEach((n) => {
-            notesHtml += `<div style="background:#ffffff;border:1px solid #000000;padding:8px 10px;margin-bottom:8px;box-sizing:border-box;">`;
-            if (n.title) notesHtml += `<div style="font-size:12.5px;font-weight:800;color:#000000;margin-bottom:3px;font-family:${PDF_FONT_STACK};">${escapeHtml(n.title)}</div>`;
-            notesHtml += `<div style="font-size:12.5px;font-weight:600;color:#000000;white-space:pre-wrap;word-break:break-word;font-family:${PDF_FONT_STACK};">${escapeHtml(n.text || "")}</div></div>`;
-          });
-        } else if (legacy) {
-          notesHtml += `<div style="background:#ffffff;border:1px solid #000000;padding:8px 10px;margin-bottom:8px;">
-            <div style="font-size:12.5px;font-weight:600;color:#000000;white-space:pre-wrap;word-break:break-word;font-family:${PDF_FONT_STACK};">${escapeHtml(legacy)}</div>
-          </div>`;
-        }
-        notesHtml += `</div>`;
-      }
-
-      return `<div style="width:800px;box-sizing:border-box;background:#ffffff;color:#000000;font-family:${PDF_FONT_STACK};direction:rtl;padding:14px 16px;">
-        <div style="font-size:15px;font-weight:800;color:#000000;border-bottom:2px solid #000000;padding-bottom:8px;margin-bottom:12px;font-family:${PDF_FONT_STACK};">تكملة بيانات الكادر</div>
-        ${rowsHtml}
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;width:100%;">${addressHtml}</div>
-        ${notesHtml}
-      </div>`;
-    }
-
+    // ================= حفظ الملفات (PNG / Word) =================
     function blobToBase64(blob) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1569,11 +1448,10 @@
       });
     }
 
-    async function saveOrSharePdf(blob, filename) {
+    async function saveOrShareFile(blob, filename, mime) {
       const cap = window.Capacitor;
       const isNative = cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform();
 
-      // 1) Try Capacitor Filesystem + Share
       if (isNative && cap.Plugins && cap.Plugins.Filesystem && cap.Plugins.Share) {
         try {
           const Filesystem = cap.Plugins.Filesystem;
@@ -1581,70 +1459,38 @@
           const base64 = await blobToBase64(blob);
           const dataOnly = String(base64).split(",")[1] || "";
           const res = await Filesystem.writeFile({ path: filename, data: dataOnly, directory: "CACHE", recursive: true });
-          await Share.share({ title: "بطاقة بيانات الكادر", dialogTitle: "حفظ أو مشاركة PDF", files: [res.uri] });
+          await Share.share({
+            title: "بطاقة بيانات الكادر",
+            dialogTitle: "حفظ أو مشاركة الملف",
+            files: [res.uri]
+          });
           return true;
-        } catch (e) {
-          console.error("Capacitor save failed:", e);
-        }
+        } catch (e) { console.error("Capacitor save failed:", e); }
       }
 
-      // 2) Try Web Share API
       try {
         if (navigator.share) {
-          const file = new File([blob], filename, { type: "application/pdf" });
+          const file = new File([blob], filename, { type: mime });
           if (!navigator.canShare || navigator.canShare({ files: [file] })) {
             await navigator.share({ files: [file], title: "بطاقة بيانات الكادر" });
             return true;
           }
         }
-      } catch (e) {
-        console.warn("Web Share API failed:", e);
-      }
+      } catch (e) { console.warn("Web Share API failed:", e); }
 
-      // 3) Browser download
       try {
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
-        a.href = url;
-        a.download = filename;
-        a.style.display = "none";
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => {
-          try { a.remove(); } catch {}
-          URL.revokeObjectURL(url);
-        }, 2000);
+        a.href = url; a.download = filename; a.style.display = "none";
+        document.body.appendChild(a); a.click();
+        setTimeout(() => { try { a.remove(); } catch {} URL.revokeObjectURL(url); }, 2000);
         return true;
-      } catch (e) {
-        console.error("Browser download failed:", e);
-      }
+      } catch (e) { console.error("Browser download failed:", e); }
 
       return false;
     }
 
-    async function ensurePdfLibs() {
-      const loadScript = (src) => new Promise((resolve) => {
-        const s = document.createElement("script");
-        s.src = src; s.async = true;
-        s.onload = () => resolve(true); s.onerror = () => resolve(false);
-        document.head.appendChild(s);
-      });
-      if (!window.html2canvas) {
-        await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
-      }
-      if (!window.html2canvas) {
-        await loadScript("https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js");
-      }
-      if (!window.jspdf) {
-        await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
-      }
-      if (!window.jspdf) {
-        await loadScript("https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js");
-      }
-      return !!(window.html2canvas && window.jspdf);
-    }
-
-    async function waitFonts() {
+    function waitFonts() {
       return new Promise((resolve) => {
         let done = false;
         const finish = () => { if (!done) { done = true; resolve(); } };
@@ -1652,12 +1498,12 @@
         try {
           if (document.fonts && document.fonts.ready) {
             document.fonts.ready.then(() => {
-              // Also try to load Cairo explicitly
               if (document.fonts.load) {
                 Promise.all([
                   document.fonts.load("700 16px Cairo"),
                   document.fonts.load("800 16px Cairo"),
-                  document.fonts.load("600 16px Cairo")
+                  document.fonts.load("600 16px Cairo"),
+                  document.fonts.load("400 16px Cairo")
                 ]).catch(() => {}).finally(() => { clearTimeout(timer); finish(); });
               } else { clearTimeout(timer); finish(); }
             }).catch(() => { clearTimeout(timer); finish(); });
@@ -1668,127 +1514,280 @@
 
     const raf2 = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
-    async function htmlToCanvas(htmlString) {
-      const holder = document.createElement("div");
-      holder.style.cssText = "position:absolute;left:-10000px;top:0;width:800px;background:#ffffff;pointer-events:none;";
-      holder.innerHTML = htmlString;
-      document.body.appendChild(holder);
-      await raf2();
-
-      const el = holder.firstElementChild;
-      if (!el) {
-        holder.remove();
-        throw new Error("لم يتم إنشاء محتوى للصفحة");
-      }
-      const h = Math.max(el.scrollHeight, el.offsetHeight, 1);
-
-      try {
-        const canvas = await window.html2canvas(el, {
-          scale: 2,
-          backgroundColor: "#ffffff",
-          useCORS: true,
-          logging: false,
-          width: 800,
-          height: h,
-          windowWidth: 800,
-          windowHeight: h,
-          scrollX: 0,
-          scrollY: 0
-        });
-        return canvas;
-      } finally {
-        try { holder.remove(); } catch {}
-      }
+    function loadScriptCDN(src) {
+      return new Promise((resolve) => {
+        const s = document.createElement("script");
+        s.src = src; s.async = true;
+        s.onload = () => resolve(true);
+        s.onerror = () => resolve(false);
+        document.head.appendChild(s);
+      });
     }
 
-    function addCanvasToPdfAsPages(pdf, canvas, marginX, marginTop, contentW, maxContentHmm) {
-      if (!canvas || canvas.width < 5 || canvas.height < 5) return;
-      const pxPerMm = canvas.width / contentW;
-      const totalHmm = canvas.height * pxPerMm;
+    function buildCardExportHtml(item) {
+      const dateStr = new Date().toLocaleDateString("ar-IQ");
+      const initial = escapeHtml(getInitial(item.fullName));
+      const rows = buildCardRows(item);
+      const notesList = Array.isArray(item.notesList) ? item.notesList : [];
+      const legacy = item.notes && String(item.notes).trim() !== "" ? item.notes : "";
+      const hasNotes = notesList.length > 0 || legacy;
 
-      if (totalHmm <= maxContentHmm) {
-        const imgData = canvas.toDataURL("image/jpeg", 0.92);
-        pdf.addImage(imgData, "JPEG", marginX, marginTop, contentW, totalHmm);
-        return;
+      let notesHtml = "";
+      if (hasNotes) {
+        notesHtml = `<div style="margin-top:14px;">
+          <div style="font-size:14px; font-weight:800; color:#4f46e5; margin-bottom:8px;">📝 الملاحظات</div>`;
+        if (notesList.length > 0) {
+          notesList.forEach((n) => {
+            notesHtml += `<div style="background:#f8f6ff; border:1px solid #dcd6fb; border-right:3px solid #4f46e5; border-radius:12px; padding:10px 13px; margin-bottom:8px;">`;
+            if (n.title) notesHtml += `<div style="font-size:13px; font-weight:800; color:#4f46e5; margin-bottom:3px;">${escapeHtml(n.title)}</div>`;
+            notesHtml += `<div style="font-size:13px; color:#1e1b4b; white-space:pre-wrap; word-break:break-word;">${escapeHtml(n.text || "")}</div></div>`;
+          });
+        } else if (legacy) {
+          notesHtml += `<div style="background:#f8f6ff; border:1px solid #dcd6fb; border-right:3px solid #4f46e5; border-radius:12px; padding:10px 13px; margin-bottom:8px;"><div style="font-size:13px; color:#1e1b4b; white-space:pre-wrap; word-break:break-word;">${escapeHtml(legacy)}</div></div>`;
+        }
+        notesHtml += `</div>`;
       }
 
-      const pageHeightPx = Math.floor(maxContentHmm * pxPerMm);
-      let offset = 0;
-      while (offset < canvas.height) {
-        const sliceH = Math.min(pageHeightPx, canvas.height - offset);
-        const tmp = document.createElement("canvas");
-        tmp.width = canvas.width;
-        tmp.height = sliceH;
-        const ctx = tmp.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, tmp.width, tmp.height);
-        ctx.drawImage(canvas, 0, offset, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
-        const sliceData = tmp.toDataURL("image/jpeg", 0.92);
-        const sliceHmm = sliceH * pxPerMm;
-        pdf.addImage(sliceData, "JPEG", marginX, marginTop, contentW, sliceHmm);
-        offset += sliceH;
-        if (offset < canvas.height) pdf.addPage();
-      }
+      const cellsHtml = rows.map((r) => `
+        <div style="box-sizing:border-box; ${r.full ? "width:100%;" : "width:calc(50% - 4px);"} background:#f8f6ff; border:1px solid #dcd6fb; border-radius:12px; padding:9px 12px;">
+          <div style="font-size:11px; color:#6b6a8f; font-weight:700; margin-bottom:2px;">${r.label}</div>
+          <div style="font-size:13.5px; font-weight:800; color:#1e1b4b; word-break:break-word;">${escapeHtml(r.display)}</div>
+        </div>`).join("");
+
+      return `
+        <div style="width:800px; box-sizing:border-box; background:#ffffff; font-family:'Cairo', Tahoma, sans-serif; direction:rtl; color:#1e1b4b; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #4f46e5; padding-bottom:10px; margin-bottom:14px;">
+            <div>
+              <div style="font-size:20px; font-weight:800; color:#4f46e5;">أرشيف بيانات الكادر</div>
+              <div style="font-size:12px; color:#6b6a8f; margin-top:3px; font-weight:600;">بطاقة بيانات الموظف</div>
+            </div>
+            <div style="font-size:11.5px; color:#6b6a8f; font-weight:600;">تاريخ التصدير: ${escapeHtml(dateStr)}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px; background:linear-gradient(135deg, #eef2ff, #fce7f3); border:1px solid #dcd6fb; border-radius:16px; padding:14px; margin-bottom:14px;">
+            <div style="width:58px; height:58px; border-radius:50%; background:linear-gradient(135deg, #6366f1, #ec4899); color:#ffffff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; flex-shrink:0;">${initial}</div>
+            <div style="min-width:0;">
+              <div style="font-size:18px; font-weight:800; color:#1e1b4b; word-break:break-word;">${escapeHtml(item.fullName || "بدون اسم")}</div>
+              <div style="font-size:12.5px; color:#6b6a8f; margin-top:2px; font-weight:600;">${escapeHtml(item.jobTitle || "")} ${item.department ? "- " + escapeHtml(item.department) : ""}</div>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">${cellsHtml}</div>
+          ${notesHtml}
+        </div>
+      `;
     }
 
-    async function exportCardToPDF() {
+    function buildWordHtml(item) {
+      const dateStr = new Date().toLocaleDateString("ar-IQ");
+      const initial = getInitial(item.fullName);
+      const rows = buildCardRows(item);
+      const notesList = Array.isArray(item.notesList) ? item.notesList : [];
+      const legacy = item.notes && String(item.notes).trim() !== "" ? item.notes : "";
+
+      const headerHtml = `
+        <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse; width:100%; margin-bottom:12px;" dir="rtl">
+          <tr>
+            <td style="background-color:#4f46e5; color:#ffffff; padding:14px 16px; border:1px solid #4f46e5;">
+              <p style="margin:0; font-size:18pt; font-weight:bold; color:#ffffff; font-family:Cairo,Tahoma,sans-serif;">أرشيف بيانات الكادر</p>
+              <p style="margin:4px 0 0 0; font-size:10pt; color:#e0e7ff; font-family:Cairo,Tahoma,sans-serif;">بطاقة بيانات الموظف</p>
+            </td>
+            <td style="background-color:#4f46e5; color:#ffffff; padding:14px 16px; border:1px solid #4f46e5; text-align:left; vertical-align:bottom; width:220px;">
+              <p style="margin:0; font-size:9pt; color:#e0e7ff; font-family:Cairo,Tahoma,sans-serif;">تاريخ التصدير: ${escapeHtml(dateStr)}</p>
+            </td>
+          </tr>
+        </table>
+      `;
+
+      const heroHtml = `
+        <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse; width:100%; margin-bottom:14px;" dir="rtl">
+          <tr>
+            <td style="background-color:#eef2ff; border:1px solid #dcd6fb; padding:12px 14px; vertical-align:middle; width:70px;">
+              <table cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                <tr>
+                  <td style="width:52px; height:52px; background-color:#4f46e5; color:#ffffff; text-align:center; vertical-align:middle; font-size:18pt; font-weight:bold; font-family:Cairo,Tahoma,sans-serif;">${escapeHtml(initial)}</td>
+                </tr>
+              </table>
+            </td>
+            <td style="background-color:#eef2ff; border:1px solid #dcd6fb; padding:12px 14px; vertical-align:middle; text-align:right;">
+              <p style="margin:0; font-size:15pt; font-weight:bold; color:#1e1b4b; font-family:Cairo,Tahoma,sans-serif;">${escapeHtml(item.fullName || "بدون اسم")}</p>
+              <p style="margin:4px 0 0 0; font-size:10.5pt; color:#6b6a8f; font-family:Cairo,Tahoma,sans-serif;">${escapeHtml(item.jobTitle || "")} ${item.department ? "- " + escapeHtml(item.department) : ""}</p>
+            </td>
+          </tr>
+        </table>
+      `;
+
+      let fieldsRows = "";
+      let i = 0;
+      while (i < rows.length) {
+        const cur = rows[i];
+        if (cur.full) {
+          fieldsRows += `
+            <tr>
+              <td colspan="2" style="background-color:#f8f6ff; border:1px solid #dcd6fb; padding:8px 10px; text-align:right;">
+                <p style="margin:0 0 2px 0; font-size:9pt; color:#6b6a8f; font-weight:bold; font-family:Cairo,Tahoma,sans-serif;">${cur.label}</p>
+                <p style="margin:0; font-size:11pt; font-weight:bold; color:#1e1b4b; font-family:Cairo,Tahoma,sans-serif;">${escapeHtml(cur.display)}</p>
+              </td>
+            </tr>`;
+          i++;
+          continue;
+        }
+        const next = rows[i + 1];
+        if (next && !next.full) {
+          fieldsRows += `
+            <tr>
+              <td style="width:50%; background-color:#f8f6ff; border:1px solid #dcd6fb; padding:8px 10px; text-align:right;">
+                <p style="margin:0 0 2px 0; font-size:9pt; color:#6b6a8f; font-weight:bold; font-family:Cairo,Tahoma,sans-serif;">${cur.label}</p>
+                <p style="margin:0; font-size:11pt; font-weight:bold; color:#1e1b4b; font-family:Cairo,Tahoma,sans-serif;">${escapeHtml(cur.display)}</p>
+              </td>
+              <td style="width:50%; background-color:#f8f6ff; border:1px solid #dcd6fb; padding:8px 10px; text-align:right;">
+                <p style="margin:0 0 2px 0; font-size:9pt; color:#6b6a8f; font-weight:bold; font-family:Cairo,Tahoma,sans-serif;">${next.label}</p>
+                <p style="margin:0; font-size:11pt; font-weight:bold; color:#1e1b4b; font-family:Cairo,Tahoma,sans-serif;">${escapeHtml(next.display)}</p>
+              </td>
+            </tr>`;
+          i += 2;
+        } else {
+          fieldsRows += `
+            <tr>
+              <td style="width:50%; background-color:#f8f6ff; border:1px solid #dcd6fb; padding:8px 10px; text-align:right;">
+                <p style="margin:0 0 2px 0; font-size:9pt; color:#6b6a8f; font-weight:bold; font-family:Cairo,Tahoma,sans-serif;">${cur.label}</p>
+                <p style="margin:0; font-size:11pt; font-weight:bold; color:#1e1b4b; font-family:Cairo,Tahoma,sans-serif;">${escapeHtml(cur.display)}</p>
+              </td>
+              <td style="width:50%; background-color:#f8f6ff; border:1px solid #dcd6fb; padding:8px 10px;">&nbsp;</td>
+            </tr>`;
+          i++;
+        }
+      }
+
+      const fieldsTable = `
+        <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse; width:100%; margin-bottom:14px;" dir="rtl">
+          ${fieldsRows}
+        </table>
+      `;
+
+      let notesHtml = "";
+      if (notesList.length > 0 || legacy) {
+        notesHtml += `<p style="margin:14px 0 6px 0; font-size:13pt; font-weight:bold; color:#4f46e5; font-family:Cairo,Tahoma,sans-serif; border-bottom:1px solid #4f46e5; padding-bottom:4px;">الملاحظات</p>`;
+        if (notesList.length > 0) {
+          notesList.forEach((n) => {
+            notesHtml += `<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse; width:100%; margin-bottom:8px;" dir="rtl">
+              <tr>
+                <td style="background-color:#f8f6ff; border:1px solid #dcd6fb; padding:8px 10px; text-align:right;">
+                  ${n.title ? `<p style="margin:0 0 3px 0; font-size:10pt; font-weight:bold; color:#4f46e5; font-family:Cairo,Tahoma,sans-serif;">${escapeHtml(n.title)}</p>` : ""}
+                  <p style="margin:0; font-size:10.5pt; color:#1e1b4b; font-family:Cairo,Tahoma,sans-serif;">${escapeHtml(n.text || "").replace(/\n/g, "<br/>")}</p>
+                </td>
+              </tr>
+            </table>`;
+          });
+        } else if (legacy) {
+          notesHtml += `<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse; width:100%; margin-bottom:8px;" dir="rtl">
+            <tr>
+              <td style="background-color:#f8f6ff; border:1px solid #dcd6fb; padding:8px 10px; text-align:right;">
+                <p style="margin:0; font-size:10.5pt; color:#1e1b4b; font-family:Cairo,Tahoma,sans-serif;">${escapeHtml(legacy).replace(/\n/g, "<br/>")}</p>
+              </td>
+            </tr>
+          </table>`;
+        }
+      }
+
+      return `<!DOCTYPE html>
+<html dir="rtl">
+<head>
+<meta charset="UTF-8" />
+</head>
+<body dir="rtl" style="font-family:Cairo,Tahoma,sans-serif; direction:rtl;">
+  ${headerHtml}
+  ${heroHtml}
+  ${fieldsTable}
+  ${notesHtml}
+</body>
+</html>`;
+    }
+
+    async function exportCardToPNG() {
       if (!currentCardItem) return showToast("لم يتم تحديد سجل");
-      exportPdfBtn.disabled = true;
-      exportPdfBtn.textContent = "⏳ جاري الإنشاء...";
-      showToast("جاري إنشاء ملف PDF...", 4000);
-
+      exportPngBtn.disabled = true;
+      exportPngBtn.textContent = "⏳ جاري الإنشاء...";
+      showToast("جاري إنشاء الصورة...", 3500);
+      let holder = null;
       try {
-        const ready = await ensurePdfLibs();
-        if (!ready) throw new Error("مكتبة PDF غير متوفرة (html2canvas / jsPDF)");
-        if (navigator.onLine === false) { showOffline(); throw new Error("لا يوجد اتصال إنترنت"); }
-
-        const item = currentCardItem;
+        if (!window.html2canvas) {
+          const ok = await loadScriptCDN("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+          if (!ok || !window.html2canvas) throw new Error("مكتبة html2canvas غير متوفرة");
+        }
         await waitFonts();
+        const item = currentCardItem;
+        const html = buildCardExportHtml(item);
 
-        const page1Html = buildPdfPage1(item);
-        const page2Html = buildPdfPage2(item);
+        holder = document.createElement("div");
+        holder.style.cssText = "position:absolute;left:-10000px;top:0;width:800px;background:#ffffff;pointer-events:none;";
+        holder.innerHTML = html;
+        document.body.appendChild(holder);
+        await raf2();
 
-        const canvas1 = await htmlToCanvas(page1Html);
-        const canvas2 = await htmlToCanvas(page2Html);
+        const el = holder.firstElementChild;
+        if (!el) throw new Error("فشل إنشاء المحتوى");
+        const height = Math.max(el.scrollHeight, el.offsetHeight, 1);
 
-        if (!canvas1 || canvas1.width < 5 || canvas1.height < 5) {
-          throw new Error("فشل التقاط الصفحة الأولى");
-        }
+        const canvas = await window.html2canvas(el, {
+          scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false,
+          width: 800, height, windowWidth: 800, windowHeight: height, scrollX: 0, scrollY: 0
+        });
 
-        const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF("p", "mm", "a4");
-        const pageW = 210, pageH = 297;
-        const marginX = 10, marginTop = 10, marginBottom = 14;
-        const contentW = pageW - marginX * 2;
-        const maxContentHmm = pageH - marginTop - marginBottom;
+        if (!canvas || canvas.width < 5 || canvas.height < 5) throw new Error("فشل التقاط الصورة");
 
-        // Page 1
-        addCanvasToPdfAsPages(pdf, canvas1, marginX, marginTop, contentW, maxContentHmm);
-
-        // Page 2 (always new page)
-        if (canvas2 && canvas2.width >= 5 && canvas2.height >= 5) {
-          pdf.addPage();
-          addCanvasToPdfAsPages(pdf, canvas2, marginX, marginTop, contentW, maxContentHmm);
-        }
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png", 1));
+        if (!blob) throw new Error("فشل توليد ملف PNG");
 
         const safeName = String(item.fullName || "كادر").replace(/[\\/:*?"<>|]/g, "_").trim() || "كادر";
-        const filename = `بطاقة_${safeName}.pdf`;
-        const blob = pdf.output("blob");
-
-        const saved = await saveOrSharePdf(blob, filename);
-        if (saved) showToast("تم إنشاء ملف PDF بنجاح ✅");
-        else showToast("تعذر حفظ PDF - حاول مرة أخرى", 5000);
+        const filename = `بطاقة_${safeName}.png`;
+        const saved = await saveOrShareFile(blob, filename, "image/png");
+        showToast(saved ? "تم حفظ الصورة بنجاح ✅" : "تعذر الحفظ - حاول مرة أخرى", 4500);
       } catch (err) {
-        console.error("PDF error:", err);
-        const msg = (err && err.message) ? err.message : String(err);
-        showToast("خطأ PDF: " + msg, 8000);
+        console.error("PNG error:", err);
+        showToast("خطأ PNG: " + (err && err.message ? err.message : err), 7000);
       } finally {
-        exportPdfBtn.disabled = false;
-        exportPdfBtn.textContent = "💾 حفظ كـ PDF";
+        if (holder) { try { holder.remove(); } catch {} }
+        exportPngBtn.disabled = false;
+        exportPngBtn.textContent = "🖼️ حفظ كصورة PNG";
       }
     }
 
-    exportPdfBtn.addEventListener("click", exportCardToPDF);
+    async function exportCardToWord() {
+      if (!currentCardItem) return showToast("لم يتم تحديد سجل");
+      exportWordBtn.disabled = true;
+      exportWordBtn.textContent = "⏳ جاري الإنشاء...";
+      showToast("جاري إنشاء ملف Word...", 3500);
+      try {
+        if (!window.htmlDocx) {
+          const ok = await loadScriptCDN("https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.js");
+          if (!ok || !window.htmlDocx) throw new Error("مكتبة Word غير متوفرة");
+        }
+        await waitFonts();
+        const item = currentCardItem;
+        const content = buildWordHtml(item);
+
+        const blob = window.htmlDocx.asBlob(content, {
+          orientation: "portrait",
+          margins: { top: 720, right: 720, bottom: 720, left: 720 }
+        });
+
+        if (!blob || blob.size < 100) throw new Error("فشل توليد ملف Word");
+
+        const safeName = String(item.fullName || "كادر").replace(/[\\/:*?"<>|]/g, "_").trim() || "كادر";
+        const filename = `بطاقة_${safeName}.docx`;
+        const mime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+        const saved = await saveOrShareFile(blob, filename, mime);
+        showToast(saved ? "تم حفظ ملف Word بنجاح ✅" : "تعذر الحفظ - حاول مرة أخرى", 4500);
+      } catch (err) {
+        console.error("Word error:", err);
+        showToast("خطأ Word: " + (err && err.message ? err.message : err), 7000);
+      } finally {
+        exportWordBtn.disabled = false;
+        exportWordBtn.textContent = "📝 حفظ كملف Word";
+      }
+    }
+
+    exportPngBtn.addEventListener("click", exportCardToPNG);
+    exportWordBtn.addEventListener("click", exportCardToWord);
 
     editFromCardBtn.addEventListener("click", () => {
       if (!isAdmin || !currentCardItem) return;
