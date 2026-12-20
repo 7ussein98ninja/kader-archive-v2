@@ -67,7 +67,6 @@
     }
     .hidden { display: none !important; }
 
-    /* ===== شاشة البداية: دائرة تحميل فقط (مطابقة لـ splash أندرويد) ===== */
     #bootLoader {
       position: fixed; inset: 0; z-index: 9999;
       background: #4f46e5;
@@ -92,7 +91,6 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes pulseCore { 0%,100% { transform: scale(0.86); opacity: 0.7; } 50% { transform: scale(1.08); opacity: 1; } }
 
-    /* ===== الشريط العلوي ===== */
     .topbar {
       position: sticky; top: 0; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -116,18 +114,15 @@
       color: #fff; font-weight: 800; padding: 5px 13px; border-radius: 999px;
       font-size: 13.5px; min-width: 48px; text-align: center; cursor: pointer; user-select: none;
       display: inline-flex; align-items: center; gap: 5px;
-      transition: transform 0.15s, background 0.15s;
     }
     .counter-badge:active { transform: scale(0.94); background: rgba(255,255,255,0.26); }
     .icon-btn {
       background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.22);
       color: #fff; width: 40px; height: 40px; border-radius: 12px;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-      transition: transform 0.15s, background 0.15s;
     }
     .icon-btn:active { transform: scale(0.94); background: rgba(255,255,255,0.25); }
 
-    /* ===== القائمة الجانبية ===== */
     .drawer-overlay {
       position: fixed; inset: 0; background: rgba(10, 6, 24, 0.55);
       backdrop-filter: blur(5px); z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.22s;
@@ -165,10 +160,8 @@
       background: var(--surface-2); border-radius: 12px; border: 1px solid var(--border);
     }
 
-    /* ===== الحاوية ===== */
     .container { max-width: 1050px; margin: 0 auto; padding: 16px 12px 52px; }
 
-    /* ===== البحث ===== */
     .search-section {
       background: var(--surface-glass); backdrop-filter: blur(14px);
       border: 1px solid var(--border); border-radius: 24px;
@@ -181,13 +174,9 @@
       border: 1.6px solid var(--border); border-radius: 17px;
       font-family: inherit; font-size: 15px; font-weight: 600;
       background: var(--surface-2); color: var(--text); outline: none;
-      transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
     }
     .search-box input::placeholder { color: var(--muted); font-weight: 500; }
-    .search-box input:focus {
-      border-color: var(--primary); background: var(--surface);
-      box-shadow: 0 0 0 4px rgba(79,70,229,0.14);
-    }
+    .search-box input:focus { border-color: var(--primary); background: var(--surface); box-shadow: 0 0 0 4px rgba(79,70,229,0.14); }
     .clear-btn {
       position: absolute; left: 10px; background: var(--surface);
       border: 1px solid var(--border); font-size: 14px; color: var(--muted);
@@ -195,7 +184,6 @@
       display: inline-flex; align-items: center; justify-content: center;
     }
 
-    /* ===== الحالات الفارغة ===== */
     .empty-state {
       background: var(--surface); border: 1px dashed var(--border-strong);
       border-radius: 24px; padding: 36px 18px; text-align: center;
@@ -210,11 +198,7 @@
     .empty-state h2 { margin: 0 0 6px; color: var(--text); font-size: 17.5px; font-weight: 800; }
     .empty-state p { margin: 0; font-size: 13.5px; }
 
-    /* ===== الجدول ===== */
-    .results-section {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 24px; box-shadow: var(--shadow-md); overflow: hidden;
-    }
+    .results-section { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; box-shadow: var(--shadow-md); overflow: hidden; }
     .results-header { padding: 10px 16px; background: var(--surface-2); border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--muted); font-weight: 700; }
     .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .data-table { width: 100%; border-collapse: collapse; min-width: 780px; }
@@ -230,7 +214,6 @@
     }
     .btn-edit-sm { background: linear-gradient(135deg, #0ea5e9, #0284c7); box-shadow: 0 6px 14px -4px rgba(2,132,199,0.45); }
 
-    /* ===== النوافذ ===== */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(10, 6, 24, 0.62);
       backdrop-filter: blur(6px); z-index: 80;
@@ -263,12 +246,10 @@
       position: sticky; bottom: 0; background: var(--surface-glass); backdrop-filter: blur(10px); z-index: 4;
     }
 
-    /* ===== الأزرار ===== */
     .btn {
       padding: 11px 17px; border-radius: 13px; border: none;
       font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: transform 0.14s, box-shadow 0.16s;
     }
     .btn:active { transform: scale(0.97); }
     .btn-primary { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; box-shadow: 0 8px 20px -6px rgba(79,70,229,0.55); }
@@ -276,7 +257,6 @@
     .btn-danger { background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; box-shadow: 0 8px 20px -6px rgba(225,29,72,0.5); }
     .full-width { width: 100%; margin-top: 10px; }
 
-    /* ===== بطاقة الموظف ===== */
     .card-content { padding: 18px 16px; }
     .profile-hero {
       display: flex; align-items: center; gap: 14px;
@@ -311,7 +291,6 @@
     .note-display-item .note-title { font-weight: 800; color: var(--primary); margin-bottom: 3px; display: block; font-size: 13px; }
     .note-display-item .note-text { white-space: pre-wrap; word-break: break-word; font-size: 13px; color: var(--text); }
 
-    /* ===== النموذج ===== */
     .form-body { padding: 15px; display: flex; flex-direction: column; gap: 14px; }
     .form-section { background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px; padding: 14px; overflow: hidden; }
     .form-section h3 {
@@ -333,14 +312,12 @@
       padding: 11px 13px; border: 1.5px solid var(--border-strong); border-radius: 13px;
       background: var(--surface); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 600;
       width: 100%; min-width: 0; max-width: 100%; outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
     }
     .field-group input:focus, .field-group textarea:focus, .address-general input:focus, .login-body input:focus, .search-inline:focus {
       border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,0.14);
     }
     .field-group textarea { min-height: 76px; resize: vertical; }
 
-    /* ===== السكن الحالي ===== */
     .address-box {
       grid-column: 1 / -1; width: 100%; max-width: 100%; min-width: 0;
       background: var(--surface); border: 1px solid var(--border);
@@ -359,7 +336,6 @@
       font-family: inherit; outline: none; font-weight: 600;
     }
 
-    /* ===== الملاحظات ===== */
     .add-note-btn {
       background: linear-gradient(135deg, #0ea5e9, #4f46e5); color: #fff; border: none;
       padding: 10px 15px; border-radius: 12px; font-family: inherit; font-size: 13px;
@@ -377,7 +353,6 @@
     .note-editor-card .field-group { margin-bottom: 7px; }
     .note-editor-card .field-group:last-child { margin-bottom: 0; }
 
-    /* ===== لوحة المدير ===== */
     .admin-tabs {
       display: flex; flex-wrap: wrap; gap: 7px; padding: 11px 13px;
       background: var(--surface-2); border-bottom: 1px solid var(--border);
@@ -400,12 +375,10 @@
     }
     .audit-item strong { color: var(--primary); }
 
-    /* ===== دخول المدير ===== */
     .login-body { padding: 18px 16px; display: flex; flex-direction: column; gap: 6px; }
     .login-body label { font-size: 12.5px; font-weight: 700; margin-top: 7px; color: var(--muted); }
     .login-error { color: var(--danger); font-size: 12.5px; margin: 7px 0 0; font-weight: 700; word-break: break-word; }
 
-    /* ===== نافذة التأكيد ===== */
     .confirm-card {
       max-width: 370px; width: calc(100% - 28px); padding: 24px 20px 20px;
       text-align: center; border-radius: 26px; background: var(--surface);
@@ -422,7 +395,6 @@
     .confirm-actions { display: flex; gap: 8px; justify-content: center; }
     .confirm-actions .btn { flex: 1; }
 
-    /* ===== انقطاع الإنترنت ===== */
     .offline-overlay {
       position: fixed; inset: 0; background: rgba(10, 6, 24, 0.82);
       backdrop-filter: blur(8px); z-index: 200;
@@ -441,7 +413,6 @@
     .offline-box h2 { margin: 0 0 7px; color: var(--danger); font-size: 18px; font-weight: 800; }
     .offline-box p { margin: 0 0 20px; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
 
-    /* ===== إشعار ===== */
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: #1e1b4b; color: #fff; padding: 11px 18px; border-radius: 999px;
@@ -450,7 +421,6 @@
       border: 1px solid rgba(255,255,255,0.12);
     }
 
-    /* ===== التشخيص ===== */
     .diag-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-top: 10px; font-size: 13px; direction: rtl; }
     .diag-item { margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; }
     .diag-status { font-weight: 800; padding: 3px 10px; border-radius: 999px; font-size: 11px; }
@@ -462,7 +432,6 @@
 </head>
 <body>
 
-  <!-- شاشة البداية: دائرة تحميل فقط -->
   <div id="bootLoader">
     <div class="boot-spinner-wrap">
       <div class="boot-ring"></div>
@@ -514,10 +483,6 @@
       <button class="drawer-item" id="navDarkMode">🌙 تبديل الوضع الليلي</button>
       <button class="drawer-item" id="navReload">🔄 إعادة تحميل التطبيق</button>
       <button class="drawer-item" id="navDiagnose">🩺 تشخيص الاتصال</button>
-      <div class="drawer-info">
-        <p>📌 الجدول يظهر عند الكتابة في البحث فقط.</p>
-        <p>📌 اضغط على العداد بالأعلى لعرض كل السجلات.</p>
-      </div>
     </nav>
   </aside>
 
@@ -561,7 +526,6 @@
     </section>
   </main>
 
-  <!-- بطاقة الموظف -->
   <div class="modal-overlay hidden" id="cardModal">
     <div class="modal-card" id="printableCard">
       <div class="modal-header">
@@ -578,7 +542,6 @@
     </div>
   </div>
 
-  <!-- دخول المدير -->
   <div class="modal-overlay hidden" id="loginModal">
     <div class="modal-card small-card">
       <div class="modal-header">
@@ -596,7 +559,6 @@
     </div>
   </div>
 
-  <!-- تشخيص -->
   <div class="modal-overlay hidden" id="diagModal">
     <div class="modal-card small-card">
       <div class="modal-header">
@@ -607,7 +569,6 @@
     </div>
   </div>
 
-  <!-- جميع السجلات -->
   <div class="modal-overlay hidden" id="allStaffModal">
     <div class="modal-card wide-card">
       <div class="modal-header">
@@ -632,7 +593,6 @@
     </div>
   </div>
 
-  <!-- لوحة المدير -->
   <div class="modal-overlay hidden" id="adminModal">
     <div class="modal-card wide-card">
       <div class="modal-header">
@@ -821,7 +781,6 @@
     </div>
   </div>
 
-  <!-- نافذة التأكيد -->
   <div class="modal-overlay hidden" id="confirmModal">
     <div class="confirm-card">
       <div class="confirm-icon" id="confirmIcon">⚠️</div>
@@ -834,7 +793,6 @@
     </div>
   </div>
 
-  <!-- رسالة انقطاع الإنترنت -->
   <div class="offline-overlay hidden" id="offlineOverlay">
     <div class="offline-box">
       <div class="offline-icon">📶</div>
@@ -977,7 +935,6 @@
         .replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
     }
 
-    // ===== فحص الاتصال الحقيقي =====
     function showOffline() { offlineOverlay.classList.remove("hidden"); }
     function hideOffline() { offlineOverlay.classList.add("hidden"); }
 
@@ -1246,7 +1203,6 @@
       } catch (e) { console.warn(e); handleNetworkError(e); }
     }
 
-    // ================= جميع السجلات =================
     totalCounter.addEventListener("click", openAllStaffModal);
     closeAllStaffModal.addEventListener("click", () => allStaffModal.classList.add("hidden"));
     allStaffReloadBtn.addEventListener("click", () => reloadAllStaff());
@@ -1322,7 +1278,6 @@
     });
     allStaffSearchInput.addEventListener("keydown", (e) => { if (e.key === "Enter") allStaffSearchBtn.click(); });
 
-    // ================= البحث العام =================
     searchInput.addEventListener("input", () => {
       clearTimeout(searchDebounceTimer);
       const val = searchInput.value.trim();
@@ -1423,6 +1378,11 @@
       ["التخصص", "specialization"]
     ];
 
+    function getInitial(name) {
+      const s = String(name || "").trim();
+      return s ? s.charAt(0) : "ك";
+    }
+
     function buildCardRows(item) {
       const rows = CARD_FIELDS.map(([label, key, full]) => {
         const val = item[key];
@@ -1432,11 +1392,6 @@
       const addressStr = buildAddressString(item);
       rows.push({ label: "مكان السكن الحالي", display: addressStr || "—", full: true });
       return rows;
-    }
-
-    function getInitial(name) {
-      const s = String(name || "").trim();
-      return s ? s.charAt(0) : "ك";
     }
 
     function buildNotesHtml(item) {
@@ -1481,119 +1436,128 @@
     closeCardModal.addEventListener("click", () => cardModal.classList.add("hidden"));
     closeCardBtn.addEventListener("click", () => cardModal.classList.add("hidden"));
 
-    // ================= تصدير PDF (أبيض وأسود + بدون قص المربعات) =================
-    const PDF_FONT = "'Cairo', Tahoma, sans-serif";
+    // ================= تصدير PDF (نسخة جديدة بسيطة وموثوقة) =================
+    const PDF_FONT_STACK = "Cairo, Tahoma, sans-serif";
 
-    function getPdfFieldRows(item) {
-      const items = CARD_FIELDS.map(([label, key, full]) => {
+    function pdfCellStyle(isFull) {
+      return `box-sizing:border-box;${isFull ? "width:100%;" : "width:calc(50% - 4px);"}background:#ffffff;border:1px solid #000000;padding:8px 10px;`;
+    }
+
+    function pdfRenderCell(label, display, isFull) {
+      return `<div style="${pdfCellStyle(isFull)}">
+        <div style="font-size:10px;font-weight:700;color:#000000;margin-bottom:2px;font-family:${PDF_FONT_STACK};">${escapeHtml(label)}</div>
+        <div style="font-size:13px;font-weight:800;color:#000000;word-break:break-word;font-family:${PDF_FONT_STACK};">${escapeHtml(display)}</div>
+      </div>`;
+    }
+
+    function pdfRowToHtml(pairs, forceWidth) {
+      const cellsHtml = pairs.map(([label, display, isFull]) => pdfRenderCell(label, display, isFull)).join("");
+      return `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;width:100%;">${cellsHtml}</div>`;
+    }
+
+    function buildPdfPage1(item) {
+      const dateStr = new Date().toLocaleDateString("ar-IQ");
+      const initial = escapeHtml(getInitial(item.fullName));
+      const items = [];
+      const keysPage1 = [
+        "fullName","motherName","birthDate","nationalId","gender","birthPlace",
+        "maritalStatus","childrenCount","wifeName","jobNumber","jobTitle","department",
+        "workplace","hireDate","startDate","jobStatus","employmentStatus","grade","phone"
+      ];
+      keysPage1.forEach((k) => {
+        const entry = CARD_FIELDS.find(f => f[1] === k);
+        if (!entry) return;
+        const [label, key, full] = entry;
         const val = item[key];
         const display = (val !== undefined && val !== null && String(val).trim() !== "") ? String(val) : "—";
-        return { label, display, full: !!full };
+        items.push([label, display, !!full]);
       });
-      const addressStr = buildAddressString(item);
-      items.push({ label: "مكان السكن الحالي", display: addressStr || "—", full: true });
 
+      // Pair non-full fields
       const rows = [];
       let i = 0;
       while (i < items.length) {
         const cur = items[i];
-        if (cur.full) {
-          rows.push({ cells: [cur], forceNewPage: false });
-          i++;
-          continue;
-        }
+        if (cur[2]) { rows.push([cur]); i++; continue; }
         const next = items[i + 1];
-        if (next && !next.full) {
-          const force = (cur.label === "هاتف بديل" || cur.label === "البريد الإلكتروني" ||
-                         next.label === "هاتف بديل" || next.label === "البريد الإلكتروني");
-          rows.push({ cells: [cur, next], forceNewPage: force });
-          i += 2;
-        } else {
-          const force = (cur.label === "هاتف بديل" || cur.label === "البريد الإلكتروني");
-          rows.push({ cells: [cur], forceNewPage: force });
-          i++;
-        }
+        if (next && !next[2]) { rows.push([cur, next]); i += 2; }
+        else { rows.push([cur]); i++; }
       }
-      return rows;
-    }
 
-    function pdfBlockHeader() {
-      const dateStr = new Date().toLocaleDateString("ar-IQ");
-      return `
-      <div style="width:800px;box-sizing:border-box;background:#ffffff;color:#000000;font-family:${PDF_FONT};direction:rtl;padding:10px 16px 0 16px;">
-        <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000000;padding-bottom:10px;">
+      const rowsHtml = rows.map((row) => pdfRowToHtml(row)).join("");
+
+      return `<div style="width:800px;box-sizing:border-box;background:#ffffff;color:#000000;font-family:${PDF_FONT_STACK};direction:rtl;padding:14px 16px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000000;padding-bottom:10px;margin-bottom:14px;">
           <div>
             <div style="font-size:20px;font-weight:800;">أرشيف بيانات الكادر</div>
             <div style="font-size:12px;font-weight:700;margin-top:2px;">بطاقة بيانات الموظف</div>
           </div>
           <div style="font-size:11.5px;font-weight:700;">تاريخ التصدير: ${escapeHtml(dateStr)}</div>
         </div>
-      </div>`;
-    }
-
-    function pdfBlockProfile(item) {
-      const initial = escapeHtml(getInitial(item.fullName));
-      return `
-      <div style="width:800px;box-sizing:border-box;background:#ffffff;color:#000000;font-family:${PDF_FONT};direction:rtl;padding:10px 16px 0 16px;">
-        <div style="display:flex;align-items:center;gap:14px;border:1px solid #000000;border-radius:14px;padding:12px 14px;">
-          <div style="width:58px;height:58px;border-radius:50%;border:2px solid #000000;background:#ffffff;color:#000000;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex-shrink:0;">${initial}</div>
+        <div style="display:flex;align-items:center;gap:14px;border:1px solid #000000;padding:12px 14px;margin-bottom:14px;">
+          <div style="width:58px;height:58px;border-radius:50%;border:2px solid #000000;background:#ffffff;color:#000000;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex-shrink:0;font-family:${PDF_FONT_STACK};">${initial}</div>
           <div style="min-width:0;">
             <div style="font-size:18px;font-weight:800;word-break:break-word;">${escapeHtml(item.fullName || "بدون اسم")}</div>
             <div style="font-size:12.5px;font-weight:700;margin-top:2px;">${escapeHtml(item.jobTitle || "")} ${item.department ? "- " + escapeHtml(item.department) : ""}</div>
           </div>
         </div>
+        ${rowsHtml}
       </div>`;
     }
 
-    function pdfBlockRow(cells) {
-      const cellHtml = (c) => `
-        <div style="flex:1;min-width:0;border:1px solid #000000;border-radius:12px;padding:8px 10px;box-sizing:border-box;">
-          <div style="font-size:10.5px;font-weight:700;margin-bottom:2px;">${escapeHtml(c.label)}</div>
-          <div style="font-size:13px;font-weight:800;word-break:break-word;">${escapeHtml(c.display)}</div>
-        </div>`;
-      const content = cells.length === 1 ? cellHtml(cells[0]) : cellHtml(cells[0]) + cellHtml(cells[1]);
-      return `
-      <div style="width:800px;box-sizing:border-box;background:#ffffff;color:#000000;font-family:${PDF_FONT};direction:rtl;padding:8px 16px 0 16px;">
-        <div style="display:flex;gap:8px;">${content}</div>
-      </div>`;
-    }
-
-    function pdfBlockNotesTitle() {
-      return `
-      <div style="width:800px;box-sizing:border-box;background:#ffffff;color:#000000;font-family:${PDF_FONT};direction:rtl;padding:12px 16px 0 16px;">
-        <div style="font-size:15px;font-weight:800;border-bottom:1px solid #000000;padding-bottom:6px;">الملاحظات</div>
-      </div>`;
-    }
-
-    function pdfBlockNote(n) {
-      let html = `<div style="width:800px;box-sizing:border-box;background:#ffffff;color:#000000;font-family:${PDF_FONT};direction:rtl;padding:8px 16px 0 16px;"><div style="border:1px solid #000000;border-radius:12px;padding:8px 10px;">`;
-      if (n.title) html += `<div style="font-size:12.5px;font-weight:800;margin-bottom:3px;">${escapeHtml(n.title)}</div>`;
-      html += `<div style="font-size:12.5px;font-weight:600;white-space:pre-wrap;word-break:break-word;">${escapeHtml(n.text || "")}</div>`;
-      html += `</div></div>`;
-      return html;
-    }
-
-    function getPdfBlocks(item) {
-      const blocks = [];
-      blocks.push({ html: pdfBlockHeader(), forceNewPage: false });
-      blocks.push({ html: pdfBlockProfile(item), forceNewPage: false });
-
-      const rows = getPdfFieldRows(item);
-      rows.forEach((r) => {
-        blocks.push({ html: pdfBlockRow(r.cells), forceNewPage: !!r.forceNewPage });
+    function buildPdfPage2(item) {
+      const keysPage2 = ["phoneAlt","email","qualification","university","graduationYear","specialization"];
+      const items = [];
+      keysPage2.forEach((k) => {
+        const entry = CARD_FIELDS.find(f => f[1] === k);
+        if (!entry) return;
+        const [label, key, full] = entry;
+        const val = item[key];
+        const display = (val !== undefined && val !== null && String(val).trim() !== "") ? String(val) : "—";
+        items.push([label, display, !!full]);
       });
+
+      const rows = [];
+      let i = 0;
+      while (i < items.length) {
+        const cur = items[i];
+        if (cur[2]) { rows.push([cur]); i++; continue; }
+        const next = items[i + 1];
+        if (next && !next[2]) { rows.push([cur, next]); i += 2; }
+        else { rows.push([cur]); i++; }
+      }
+
+      const rowsHtml = rows.map((row) => pdfRowToHtml(row)).join("");
+
+      const addressStr = buildAddressString(item);
+      const addressHtml = pdfRenderCell("مكان السكن الحالي", addressStr || "—", true);
 
       const notesList = Array.isArray(item.notesList) ? item.notesList : [];
       const legacy = item.notes && String(item.notes).trim() !== "" ? item.notes : "";
+      let notesHtml = "";
       if (notesList.length > 0 || legacy) {
-        blocks.push({ html: pdfBlockNotesTitle(), forceNewPage: false });
+        notesHtml = `<div style="margin-top:12px;">
+          <div style="font-size:14px;font-weight:800;color:#000000;border-bottom:1px solid #000000;padding-bottom:6px;margin-bottom:8px;font-family:${PDF_FONT_STACK};">الملاحظات</div>`;
         if (notesList.length > 0) {
-          notesList.forEach((n) => blocks.push({ html: pdfBlockNote({ title: n.title || "", text: n.text || "" }), forceNewPage: false }));
+          notesList.forEach((n) => {
+            notesHtml += `<div style="background:#ffffff;border:1px solid #000000;padding:8px 10px;margin-bottom:8px;box-sizing:border-box;">`;
+            if (n.title) notesHtml += `<div style="font-size:12.5px;font-weight:800;color:#000000;margin-bottom:3px;font-family:${PDF_FONT_STACK};">${escapeHtml(n.title)}</div>`;
+            notesHtml += `<div style="font-size:12.5px;font-weight:600;color:#000000;white-space:pre-wrap;word-break:break-word;font-family:${PDF_FONT_STACK};">${escapeHtml(n.text || "")}</div></div>`;
+          });
         } else if (legacy) {
-          blocks.push({ html: pdfBlockNote({ title: "", text: legacy }), forceNewPage: false });
+          notesHtml += `<div style="background:#ffffff;border:1px solid #000000;padding:8px 10px;margin-bottom:8px;">
+            <div style="font-size:12.5px;font-weight:600;color:#000000;white-space:pre-wrap;word-break:break-word;font-family:${PDF_FONT_STACK};">${escapeHtml(legacy)}</div>
+          </div>`;
         }
+        notesHtml += `</div>`;
       }
-      return blocks;
+
+      return `<div style="width:800px;box-sizing:border-box;background:#ffffff;color:#000000;font-family:${PDF_FONT_STACK};direction:rtl;padding:14px 16px;">
+        <div style="font-size:15px;font-weight:800;color:#000000;border-bottom:2px solid #000000;padding-bottom:8px;margin-bottom:12px;font-family:${PDF_FONT_STACK};">تكملة بيانات الكادر</div>
+        ${rowsHtml}
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;width:100%;">${addressHtml}</div>
+        ${notesHtml}
+      </div>`;
     }
 
     function blobToBase64(blob) {
@@ -1609,6 +1573,7 @@
       const cap = window.Capacitor;
       const isNative = cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform();
 
+      // 1) Try Capacitor Filesystem + Share
       if (isNative && cap.Plugins && cap.Plugins.Filesystem && cap.Plugins.Share) {
         try {
           const Filesystem = cap.Plugins.Filesystem;
@@ -1617,150 +1582,207 @@
           const dataOnly = String(base64).split(",")[1] || "";
           const res = await Filesystem.writeFile({ path: filename, data: dataOnly, directory: "CACHE", recursive: true });
           await Share.share({ title: "بطاقة بيانات الكادر", dialogTitle: "حفظ أو مشاركة PDF", files: [res.uri] });
-          return;
-        } catch (e) { console.warn("Capacitor PDF save failed, fallback browser:", e); }
+          return true;
+        } catch (e) {
+          console.error("Capacitor save failed:", e);
+        }
       }
 
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url; a.download = filename; a.style.display = "none";
-      document.body.appendChild(a); a.click();
-      setTimeout(() => { try { a.remove(); } catch {} URL.revokeObjectURL(url); }, 2000);
+      // 2) Try Web Share API
+      try {
+        if (navigator.share) {
+          const file = new File([blob], filename, { type: "application/pdf" });
+          if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: "بطاقة بيانات الكادر" });
+            return true;
+          }
+        }
+      } catch (e) {
+        console.warn("Web Share API failed:", e);
+      }
+
+      // 3) Browser download
+      try {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          try { a.remove(); } catch {}
+          URL.revokeObjectURL(url);
+        }, 2000);
+        return true;
+      } catch (e) {
+        console.error("Browser download failed:", e);
+      }
+
+      return false;
     }
 
     async function ensurePdfLibs() {
-      if (window.html2canvas && window.jspdf) return true;
       const loadScript = (src) => new Promise((resolve) => {
         const s = document.createElement("script");
         s.src = src; s.async = true;
         s.onload = () => resolve(true); s.onerror = () => resolve(false);
         document.head.appendChild(s);
       });
-      if (!window.html2canvas) await loadScript("https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js");
-      if (!window.jspdf) await loadScript("https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js");
+      if (!window.html2canvas) {
+        await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+      }
+      if (!window.html2canvas) {
+        await loadScript("https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js");
+      }
+      if (!window.jspdf) {
+        await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+      }
+      if (!window.jspdf) {
+        await loadScript("https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js");
+      }
       return !!(window.html2canvas && window.jspdf);
     }
 
-    function waitFonts() {
+    async function waitFonts() {
       return new Promise((resolve) => {
         let done = false;
         const finish = () => { if (!done) { done = true; resolve(); } };
-        const timer = setTimeout(finish, 2500);
+        const timer = setTimeout(finish, 3000);
         try {
           if (document.fonts && document.fonts.ready) {
-            document.fonts.ready.then(() => { clearTimeout(timer); finish(); }).catch(() => { clearTimeout(timer); finish(); });
-          } else finish();
-        } catch { finish(); }
+            document.fonts.ready.then(() => {
+              // Also try to load Cairo explicitly
+              if (document.fonts.load) {
+                Promise.all([
+                  document.fonts.load("700 16px Cairo"),
+                  document.fonts.load("800 16px Cairo"),
+                  document.fonts.load("600 16px Cairo")
+                ]).catch(() => {}).finally(() => { clearTimeout(timer); finish(); });
+              } else { clearTimeout(timer); finish(); }
+            }).catch(() => { clearTimeout(timer); finish(); });
+          } else { clearTimeout(timer); finish(); }
+        } catch { clearTimeout(timer); finish(); }
       });
     }
+
     const raf2 = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+    async function htmlToCanvas(htmlString) {
+      const holder = document.createElement("div");
+      holder.style.cssText = "position:absolute;left:-10000px;top:0;width:800px;background:#ffffff;pointer-events:none;";
+      holder.innerHTML = htmlString;
+      document.body.appendChild(holder);
+      await raf2();
+
+      const el = holder.firstElementChild;
+      if (!el) {
+        holder.remove();
+        throw new Error("لم يتم إنشاء محتوى للصفحة");
+      }
+      const h = Math.max(el.scrollHeight, el.offsetHeight, 1);
+
+      try {
+        const canvas = await window.html2canvas(el, {
+          scale: 2,
+          backgroundColor: "#ffffff",
+          useCORS: true,
+          logging: false,
+          width: 800,
+          height: h,
+          windowWidth: 800,
+          windowHeight: h,
+          scrollX: 0,
+          scrollY: 0
+        });
+        return canvas;
+      } finally {
+        try { holder.remove(); } catch {}
+      }
+    }
+
+    function addCanvasToPdfAsPages(pdf, canvas, marginX, marginTop, contentW, maxContentHmm) {
+      if (!canvas || canvas.width < 5 || canvas.height < 5) return;
+      const pxPerMm = canvas.width / contentW;
+      const totalHmm = canvas.height * pxPerMm;
+
+      if (totalHmm <= maxContentHmm) {
+        const imgData = canvas.toDataURL("image/jpeg", 0.92);
+        pdf.addImage(imgData, "JPEG", marginX, marginTop, contentW, totalHmm);
+        return;
+      }
+
+      const pageHeightPx = Math.floor(maxContentHmm * pxPerMm);
+      let offset = 0;
+      while (offset < canvas.height) {
+        const sliceH = Math.min(pageHeightPx, canvas.height - offset);
+        const tmp = document.createElement("canvas");
+        tmp.width = canvas.width;
+        tmp.height = sliceH;
+        const ctx = tmp.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, tmp.width, tmp.height);
+        ctx.drawImage(canvas, 0, offset, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
+        const sliceData = tmp.toDataURL("image/jpeg", 0.92);
+        const sliceHmm = sliceH * pxPerMm;
+        pdf.addImage(sliceData, "JPEG", marginX, marginTop, contentW, sliceHmm);
+        offset += sliceH;
+        if (offset < canvas.height) pdf.addPage();
+      }
+    }
 
     async function exportCardToPDF() {
       if (!currentCardItem) return showToast("لم يتم تحديد سجل");
       exportPdfBtn.disabled = true;
       exportPdfBtn.textContent = "⏳ جاري الإنشاء...";
       showToast("جاري إنشاء ملف PDF...", 4000);
-      let stage = null;
+
       try {
         const ready = await ensurePdfLibs();
-        if (!ready) throw new Error("مكتبة PDF غير متوفرة");
+        if (!ready) throw new Error("مكتبة PDF غير متوفرة (html2canvas / jsPDF)");
         if (navigator.onLine === false) { showOffline(); throw new Error("لا يوجد اتصال إنترنت"); }
 
         const item = currentCardItem;
-        const blocks = getPdfBlocks(item);
-
-        stage = document.createElement("div");
-        stage.style.cssText = "position:absolute;left:-10000px;top:0;width:800px;background:#ffffff;z-index:-1;pointer-events:none;";
-        document.body.appendChild(stage);
-
         await waitFonts();
+
+        const page1Html = buildPdfPage1(item);
+        const page2Html = buildPdfPage2(item);
+
+        const canvas1 = await htmlToCanvas(page1Html);
+        const canvas2 = await htmlToCanvas(page2Html);
+
+        if (!canvas1 || canvas1.width < 5 || canvas1.height < 5) {
+          throw new Error("فشل التقاط الصفحة الأولى");
+        }
 
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF("p", "mm", "a4");
         const pageW = 210, pageH = 297;
         const marginX = 10, marginTop = 10, marginBottom = 14;
         const contentW = pageW - marginX * 2;
-        const maxY = pageH - marginBottom;
-        const gap = 1.5;
-        let currentY = marginTop;
-        let pageIndex = 0;
+        const maxContentHmm = pageH - marginTop - marginBottom;
 
-        for (const block of blocks) {
-          stage.innerHTML = block.html;
-          await raf2();
-          const el = stage.firstElementChild;
-          if (!el) continue;
-          const blockHeight = Math.max(el.scrollHeight, el.offsetHeight, 1);
-          if (blockHeight <= 1) continue;
+        // Page 1
+        addCanvasToPdfAsPages(pdf, canvas1, marginX, marginTop, contentW, maxContentHmm);
 
-          const canvas = await window.html2canvas(el, {
-            scale: 2,
-            backgroundColor: "#ffffff",
-            useCORS: true,
-            logging: false,
-            width: 800,
-            height: blockHeight,
-            windowWidth: 800,
-            windowHeight: blockHeight,
-            scrollX: 0,
-            scrollY: 0
-          });
-          if (!canvas || canvas.width < 5 || canvas.height < 5) continue;
-
-          const pxPerMm = canvas.width / contentW;
-          const blockHmm = canvas.height * pxPerMm;
-
-          if (block.forceNewPage && currentY > marginTop + 1) {
-            pdf.addPage(); pageIndex++; currentY = marginTop;
-          }
-
-          const maxContentHmm = maxY - marginTop;
-          if (blockHmm > maxContentHmm) {
-            const pageHeightPx = Math.floor(maxContentHmm * pxPerMm);
-            let offset = 0;
-            let first = true;
-            while (offset < canvas.height) {
-              const sliceH = Math.min(pageHeightPx, canvas.height - offset);
-              if (first) {
-                if (currentY > marginTop + 1) { pdf.addPage(); pageIndex++; currentY = marginTop; }
-              } else {
-                pdf.addPage(); pageIndex++; currentY = marginTop;
-              }
-              const tmp = document.createElement("canvas");
-              tmp.width = canvas.width;
-              tmp.height = sliceH;
-              const ctx = tmp.getContext("2d");
-              ctx.fillStyle = "#ffffff";
-              ctx.fillRect(0, 0, tmp.width, tmp.height);
-              ctx.drawImage(canvas, 0, offset, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
-              const data = tmp.toDataURL("image/jpeg", 0.95);
-              const hMm = sliceH * pxPerMm;
-              pdf.addImage(data, "JPEG", marginX, currentY, contentW, hMm);
-              currentY += hMm + gap;
-              offset += sliceH;
-              first = false;
-            }
-            currentY = maxY + 1;
-          } else {
-            if (currentY + blockHmm > maxY && currentY > marginTop + 1) {
-              pdf.addPage(); pageIndex++; currentY = marginTop;
-            }
-            const imgData = canvas.toDataURL("image/jpeg", 0.95);
-            pdf.addImage(imgData, "JPEG", marginX, currentY, contentW, blockHmm);
-            currentY += blockHmm + gap;
-          }
+        // Page 2 (always new page)
+        if (canvas2 && canvas2.width >= 5 && canvas2.height >= 5) {
+          pdf.addPage();
+          addCanvasToPdfAsPages(pdf, canvas2, marginX, marginTop, contentW, maxContentHmm);
         }
 
         const safeName = String(item.fullName || "كادر").replace(/[\\/:*?"<>|]/g, "_").trim() || "كادر";
         const filename = `بطاقة_${safeName}.pdf`;
         const blob = pdf.output("blob");
-        await saveOrSharePdf(blob, filename);
-        showToast("تم إنشاء ملف PDF بنجاح ✅");
+
+        const saved = await saveOrSharePdf(blob, filename);
+        if (saved) showToast("تم إنشاء ملف PDF بنجاح ✅");
+        else showToast("تعذر حفظ PDF - حاول مرة أخرى", 5000);
       } catch (err) {
         console.error("PDF error:", err);
-        showToast("تعذر إنشاء PDF: " + (err && err.message ? err.message : err), 6000);
+        const msg = (err && err.message) ? err.message : String(err);
+        showToast("خطأ PDF: " + msg, 8000);
       } finally {
-        if (stage) { try { stage.remove(); } catch {} }
         exportPdfBtn.disabled = false;
         exportPdfBtn.textContent = "💾 حفظ كـ PDF";
       }
@@ -1814,7 +1836,6 @@
       }
     }
 
-    // ================= لوحة المدير =================
     function openAdminModal(initialTab = "records") {
       if (!isAdmin) return openAdminOrLogin("records");
       adminModal.classList.remove("hidden");
@@ -1896,7 +1917,6 @@
       } catch (e) { if (!handleNetworkError(e)) showToast("تعذر تحميل السجلات"); }
     });
 
-    // ================= نموذج الكادر =================
     function resetStaffForm() {
       staffForm.reset();
       editStaffId.value = "";
