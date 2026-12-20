@@ -71,8 +71,6 @@ jobs:
           cat > www/splash.svg << 'SVGEOF'
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" preserveAspectRatio="xMidYMid slice">
             <rect width="1080" height="1080" fill="#4f46e5"/>
-            <circle cx="540" cy="540" r="150" fill="#ffffff" opacity="0.08"/>
-            <path d="M 540 390 A 150 150 0 1 1 390 540" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
           </svg>
           SVGEOF
 
@@ -114,7 +112,7 @@ jobs:
           done
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
 
-      - name: Replace ALL splash screens (solid indigo + white ring)
+      - name: Replace ALL splash screens (solid indigo only, no ring)
         run: |
           SPLASH=www/splash.svg
           find android/app/src/main/res -name "splash.png" | while read -r f; do
@@ -136,22 +134,13 @@ jobs:
             rsvg-convert -w $w -h $h "$SPLASH" -o "$f"
           done
 
-      - name: Add Android 12+ splash ring vector + patch styles.xml
+      - name: Disable Android 12+ static splash icon + patch styles.xml
         run: |
           mkdir -p android/app/src/main/res/drawable
-          cat > android/app/src/main/res/drawable/splash_icon.xml << 'XMLEOF'
-          <vector xmlns:android="http://schemas.android.com/apk/res/android"
-              android:width="160dp"
-              android:height="160dp"
-              android:viewportWidth="160"
-              android:viewportHeight="160">
-              <path
-                  android:fillColor="#00000000"
-                  android:strokeColor="#FFFFFF"
-                  android:strokeWidth="10"
-                  android:strokeLineCap="round"
-                  android:pathData="M80,30 A50,50 0 1,1 30,80"/>
-          </vector>
+          cat > android/app/src/main/res/drawable/transparent_splash_icon.xml << 'XMLEOF'
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+            <solid android:color="#00000000"/>
+          </shape>
           XMLEOF
 
           python3 - << 'PY'
@@ -166,7 +155,8 @@ jobs:
               raise SystemExit(0)
           add = (
               '\n        <item name="android:windowSplashScreenBackground">#4f46e5</item>'
-              '\n        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>'
+              '\n        <item name="android:windowSplashScreenAnimatedIcon">@drawable/transparent_splash_icon</item>'
+              '\n        <item name="android:windowSplashScreenAnimationDuration">0</item>'
               '\n        <item name="android:windowBackground">@drawable/splash</item>\n'
           )
           s2 = re.sub(
